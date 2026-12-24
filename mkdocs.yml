@@ -51,6 +51,7 @@ nav:
 markdown_extensions:
   - admonition
   - attr_list
+  - sane_lists
   - tables
   - toc:
       permalink: true
@@ -58,7 +59,9 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.highlight:
-      anchor_linenums: true
+      anchor_linenums: false
+      line_spans: __span
+      line_anchors: ""
   - pymdownx.superfences
 
 extra_css:

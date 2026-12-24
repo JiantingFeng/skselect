@@ -144,7 +144,14 @@ def test_keyword_only_metric_options_are_not_estimator_arguments():
 
 
 @pytest.mark.parametrize(
-    "path", ["README.md", "docs/index.md", "docs/quickstart.md", "docs/agents.md"]
+    "path",
+    [
+        "README.md",
+        "docs/index.md",
+        "docs/quickstart.md",
+        "docs/agents.md",
+        "docs/real_data.md",
+    ],
 )
 def test_documented_recipes_run_independently(path, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)

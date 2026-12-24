@@ -4,9 +4,13 @@
 
 Each example runs independently. The first three need only the core installation. The remaining recipes identify the extras they use.
 
-## Install from source {#install}
+<a id="install"></a>
 
-Run these commands at the root of the source tree. The library supports Python 3.12 or later.
+## Install the package
+
+**From a private release.** Sign in to GitHub, open the repository's Releases tab and download the wheel. In a Python 3.12+ environment, install it with `python -m pip install ./skselect-0.1.0-py3-none-any.whl`. The separate `skselect-docs.zip` contains the offline site.
+
+**From source.** Run the following commands in the project root.
 
 ```bash
 uv sync --locked --no-dev
@@ -21,7 +25,9 @@ To run every recipe, replace the first command with `uv sync --locked --all-extr
 | `dataframes` | Select columns in pandas and Polars tables |
 | `plotting` | Call `plot_importance()` |
 
-## 1. Reuse a selection on new rows {#select}
+<a id="select"></a>
+
+## 1. Reuse a selection on new rows
 
 Set `return_selector=True` to keep the fitted selector. Use `transform` on held-out rows. This example explicitly requests regression because the diabetes dataset has integer-valued responses that could be interpreted as class labels.
 
@@ -43,7 +49,9 @@ print(sel.selected_features_, sel.get_support(indices=True))
 
 When no estimator is supplied, `backend="auto"` tries XGBoost, LightGBM and then scikit-learn's histogram gradient boosting estimator, in that order. Pin the backend, seed and data split when comparing runs.
 
-## 2. Select within each fold {#pipeline}
+<a id="pipeline"></a>
+
+## 2. Select within each fold
 
 The selector and final model can use different estimators. Here a ridge classifier ranks columns, and a separate pipeline standardizes the retained columns before logistic regression. The selector clones the ranking estimator.
 
@@ -72,7 +80,9 @@ print(grid.best_estimator_.named_steps["select"].selected_features_)
 
 Use the `select__` and `model__` prefixes for tuning. Reserve a test set or outer cross-validation loop to evaluate the chosen configuration. The pipeline keeps at least one column by default, which can add a feature that failed the statistical cutoff.
 
-## 3. Measure a score drop on validation data {#validation}
+<a id="validation"></a>
+
+## 3. Measure a score drop on validation data
 
 `permutation` needs an explicit validation set. Higher scores must mean better predictions. Use a scorer name such as `"roc_auc"`, `"neg_log_loss"` or `"neg_root_mean_squared_error"`. To specify prediction type or loss direction, pass a scorer built with `make_scorer`.
 
@@ -95,7 +105,9 @@ print(sel.importances_, sel.importances_std_)
 
 The validation rows have influenced selection. Keep them separate from the final test set. Never pass the same validation rows to every outer fold. The [method guide](methods.md#permutation) explains how the score affects the uncertainty calculation.
 
-## 4. Compare correlated features {#correlated}
+<a id="correlated"></a>
+
+## 4. Compare correlated features
 
 Requires `xgboost`. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare CPI and Knockoff+ using the same training rows.
 
@@ -115,7 +127,9 @@ for method in ("cpi", "knockoffs"):
 
 CPI evaluates held-out losses. Knockoffs uses only the training rows and may return an empty selection. With `knockoff_offset=1` and `fdr=0.10`, any nonempty discovery set must contain at least ten columns. This bound concerns discoveries, including false positives.
 
-## 5. Preserve named columns and categories {#frames}
+<a id="frames"></a>
+
+## 5. Preserve named columns and categories
 
 Requires `dataframes`. The selector stores training names and category mappings. Even if new columns arrive in another order, the output follows training order. A Polars `LazyFrame` is collected before fitting or transforming.
 
@@ -142,7 +156,9 @@ for frame in (pd.DataFrame(data), pl.DataFrame(data)):
 
 Preserving the original frame also preserves its category values and missing entries. Encoded numeric output represents unknown categories as `NaN`. If the final model needs imputation or encoding, add it to the prediction pipeline. For mixed NumPy arrays pass explicit types such as `feature_types=["q", "c", "q"]`.
 
-## 6. Combine two backends {#stages}
+<a id="stages"></a>
+
+## 6. Combine two backends
 
 Requires `xgboost` and `lightgbm`. LightGBM first keeps about 35% of the columns. XGBoost then measures their conditional importance. The last 300 rows are reserved for CPI and never enter the gain ranking.
 
@@ -161,7 +177,9 @@ assert not (sel.get_support() & ~sel.stage1_support_).any()
 
 If the second method is Knockoffs and there are at least 300 training rows, `sample_split="auto"` gives roughly 35% of the rows to stage one and 65% to stage two. This split is independent of `stage1_keep_ratio`, which counts columns.
 
-## 7. Inspect and plot the result {#report}
+<a id="report"></a>
+
+## 7. Inspect and plot the result
 
 Plotting requires `plotting`. Both `summary()` and `report()` work without pandas. The last line writes a PNG in the current directory.
 

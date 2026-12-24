@@ -1638,24 +1638,25 @@
       },
       {
         "method": "knockoffs",
-        "mean": 0.768666527980029,
-        "fold_sd": 0.09605177443290619,
+        "mean": 0.6524724360307884,
+        "fold_sd": 0.10570798294078637,
         "mean_selected": 1.0,
         "empty_before_floor": 5,
         "frequency": {
-          "band_11": 3,
-          "band_12": 1,
-          "band_51": 1
+          "band_11": 2,
+          "band_36": 1,
+          "band_48": 1,
+          "band_27": 1
         },
         "folds": [
           {
             "fold": 1,
             "n_train": 166,
             "n_test": 42,
-            "score": 0.8590909090909091,
+            "score": 0.6386363636363637,
             "raw_count": 0,
             "selected": [
-              "band_11"
+              "band_36"
             ]
           },
           {
@@ -1672,30 +1673,30 @@
             "fold": 3,
             "n_train": 166,
             "n_test": 42,
-            "score": 0.6361556064073226,
-            "raw_count": 0,
-            "selected": [
-              "band_12"
-            ]
-          },
-          {
-            "fold": 4,
-            "n_train": 167,
-            "n_test": 41,
-            "score": 0.8660287081339713,
+            "score": 0.725400457665904,
             "raw_count": 0,
             "selected": [
               "band_11"
             ]
           },
           {
+            "fold": 4,
+            "n_train": 167,
+            "n_test": 41,
+            "score": 0.6674641148325359,
+            "raw_count": 0,
+            "selected": [
+              "band_48"
+            ]
+          },
+          {
             "fold": 5,
             "n_train": 167,
             "n_test": 41,
-            "score": 0.7320574162679426,
+            "score": 0.4808612440191388,
             "raw_count": 0,
             "selected": [
-              "band_51"
+              "band_27"
             ]
           }
         ]

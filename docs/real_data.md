@@ -4,7 +4,16 @@ How much predictive accuracy remains after selection? This page compares four re
 
 The true conditional signal set is unknown in these datasets. We report predictive scores and the columns that survive. Use the [synthetic benchmarks](benchmarks.md) to measure power and false discoveries against known labels.
 
-## Run the examples {#run}
+<a id="stability"></a>
+
+## Which columns survived each fold?
+
+Compare the same five training folds across methods. A filled square marks a column that passed the selector. An outlined plus marks a column added solely to satisfy the one-column minimum. A dash means the model did not use that column. The [fold-level records](../benchmarks/results/real_data.json) also include every held-out score.
+
+
+<a id="run"></a>
+
+## Run the examples
 
 From the source directory, install the table and XGBoost extras. The default command reads two datasets bundled with scikit-learn. The second command also downloads Sonar from UCI and Ozone from OpenML. The script checks both files against pinned SHA-256 hashes before parsing them.
 
@@ -16,7 +25,9 @@ uv run --no-sync python examples/real_data.py --dataset all --output real_data.j
 
 For one dataset, use `--dataset diabetes`, `--dataset wisconsin`, `--dataset sonar` or `--dataset ozone`. Download the [script](../examples/real_data.py) and [fold-level outputs](../benchmarks/results/real_data.json). The output contains no raw observations.
 
-## Four examples {#examples}
+<a id="examples"></a>
+
+## Four examples
 
 ### Diabetes · regression
 
@@ -64,7 +75,9 @@ The difference between gain and all columns was small compared with variation ac
 
 Sort order is preserved. Five expanding training sets contain 38, 71, 104, 137 and 170 complete days. Each is followed by the next 33 complete days for testing. XGBoost computes the gain or shadow-feature scores. The final predictor is scikit-learn's histogram gradient boosting regressor. The Boruta variant uses 30 rounds and native TreeSHAP. The paper used random forests. Same-day weather measurements make this a retrospective prediction exercise. Complete-case filtering and serial dependence limit generalization.
 
-## Held-out results {#scores}
+<a id="scores"></a>
+
+## Held-out results
 
 Each row summarizes five folds. RMSE is in outcome units and lower is better. ROC AUC is unitless and higher is better. The ± value is the sample standard deviation across folds. Overlapping training sets preclude treating those five scores as independent estimates for a confidence interval.
 
@@ -79,7 +92,7 @@ Each row summarizes five folds. RMSE is in outcome units and lower is better. RO
 | Sonar | All columns | ROC AUC | 0.8453 ± 0.0600 | 60.0 | — |
 | Sonar | Gain | ROC AUC | 0.8516 ± 0.0503 | 17.2 | 0/5 |
 | Sonar | CPI | ROC AUC | 0.6574 ± 0.0356 | 1.0 | 5/5 |
-| Sonar | Knockoff+ | ROC AUC | 0.7687 ± 0.0961 | 1.0 | 5/5 |
+| Sonar | Knockoff+ | ROC AUC | 0.6525 ± 0.1057 | 1.0 | 5/5 |
 | Ozone | All columns | RMSE | 5.30 ± 0.92 | 12.0 | — |
 | Ozone | Gain | RMSE | 5.95 ± 1.01 | 3.8 | 0/5 |
 | Ozone | Boruta-SHAP | RMSE | 6.27 ± 2.20 | 5.0 | 1/5 |
@@ -88,7 +101,9 @@ Each row summarizes five folds. RMSE is in outcome units and lower is better. RO
 
 Diabetes uses shuffled five-fold splits. Wisconsin and Sonar use stratified shuffled five-fold splits. All three use seed 42 for splitting and a scikit-learn histogram gradient booster for selection. CPI uses a quarter of each outer training fold for internal validation. Its BH target and the Knockoff+ target are both 0.10. There is no tuning on outer test scores.
 
-## Which datasets did the papers use? {#literature}
+<a id="literature"></a>
+
+## Which datasets did the papers use?
 
 The following source map distinguishes the authors' analyses from the examples above. Each worked example fits new models. No published numerical result is claimed as a replication.
 

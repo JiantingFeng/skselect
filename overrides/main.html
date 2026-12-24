@@ -6,3 +6,13 @@
   <link rel="alternate" type="text/markdown" href="{{ page.url | replace(".html", ".md") | url }}">
   {% endif %}
 {% endblock %}
+{% block content %}
+  {% if page and page.url and page.url != "404.html" %}
+    <a class="sk-source" href="{{ page.url | replace(".html", ".md") | url }}">Markdown ↗</a>
+  {% endif %}
+  {{ super() }}
+  {% if page and page.url == "real_data.html" %}
+    <script src="assets/real-data.js"></script>
+    <script src="javascripts/folds.js"></script>
+  {% endif %}
+{% endblock %}

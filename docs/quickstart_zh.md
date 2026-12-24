@@ -2,7 +2,11 @@
 
 从首个例子开始，只需 Python 3.12+、NumPy、SciPy 和 scikit-learn。下面每段 Python 都能独立运行。分类和回归共用同一套接口。
 
-## 选择安装方式 {#install}
+<a id="install"></a>
+
+## 选择安装方式
+
+从私有仓库的 Releases 页面下载 wheel 文件后，在下载目录运行 `python -m pip install ./skselect-0.1.0-py3-none-any.whl` 即可安装。离线网页在 `skselect-docs.zip` 中，解压后打开 `index.html`。
 
 在源码根目录中运行以下命令，安装核心依赖并进入解释器。
 
@@ -19,7 +23,9 @@ uv run --no-sync python
 | `dataframes` | 读写 pandas、Polars 表格 |
 | `plotting` | 调用 `plot_importance()` |
 
-## 1. 筛选并复用同一组列 {#select}
+<a id="select"></a>
+
+## 1. 筛选并复用同一组列
 
 `select_features` 适合先查看数据。`return_selector=True` 同时返回拟合后的选择器。验证集和未来数据只调用 `transform`。
 
@@ -41,7 +47,9 @@ print(sel.selected_features_, sel.get_support(indices=True))
 
 默认 `backend="auto"` 优先使用已安装的 XGBoost，其次是 LightGBM，最后使用 scikit-learn 的直方图梯度提升模型。需要比较结果时，固定后端、随机种子和数据划分。
 
-## 2. 在每一折内筛选 {#pipeline}
+<a id="pipeline"></a>
+
+## 2. 在每一折内筛选
 
 最终模型和筛选器使用的模型可以不同。下面用岭回归的系数评估列，再做标准化和逻辑回归。传入的评估器会被克隆。
 
@@ -70,7 +78,9 @@ print(grid.best_estimator_.named_steps["select"].selected_features_)
 
 参数前缀为 `select__`、`model__`。搜索后再估计泛化性能，另用测试集或外层交叉验证。流水线默认至少保留一列，这可能改变统计筛选结果。
 
-## 3. 按指定评分衡量置换影响 {#validation}
+<a id="validation"></a>
+
+## 3. 按指定评分衡量置换影响
 
 `permutation` 需要一份独立的验证数据。评分方向统一为越大越好。可以用 `"roc_auc"`、`"neg_log_loss"`、`"neg_root_mean_squared_error"`，或用 `make_scorer` 显式声明预测类型和损失方向。
 
@@ -93,7 +103,9 @@ print(sel.importances_, sel.importances_std_)
 
 验证数据已经参与筛选。不要把同一份数据当作最终测试集，也不要把一份固定验证集传给所有外层折。见[评分与检验差别](methods.md#permutation)。
 
-## 4. 比较相关特征 {#correlated}
+<a id="correlated"></a>
+
+## 4. 比较相关特征
 
 需要 `xgboost`。先生成 6 个信号、6 个代理和 18 个噪声列。用同一份数据比较 CPI 和 Knockoff+。在此例中，后者可能返回空集。
 
@@ -113,7 +125,9 @@ for method in ("cpi", "knockoffs"):
 
 CPI 用验证行计算损失，Knockoffs 只使用训练行。`knockoff_offset=1` 且 `fdr=0.10` 时，非空发现集至少包含 10 列。这是发现数下界，无法从中推断真实信号数。
 
-## 5. 保留列名和类别 {#frames}
+<a id="frames"></a>
+
+## 5. 保留列名和类别
 
 需要 `dataframes`。拟合时记录列名和类别映射。下例打乱测试列的顺序，选择器仍按训练时的顺序返回列。Polars 的 `LazyFrame` 会先被收集为 `DataFrame`。
 
@@ -140,7 +154,9 @@ for frame in (pd.DataFrame(data), pl.DataFrame(data)):
 
 保留原表时会保留原始类别和缺失值。默认数值输出会把训练时未见类别编码为 `NaN`。内部插补用于评估模型，若下游模型不接受缺失值或原始类别，请在下游流水线中配置插补和编码。混合类型的 NumPy 数组宜显式指定 `feature_types=["q", "c", "q"]`。
 
-## 6. 用不同后端分两步筛选 {#stages}
+<a id="stages"></a>
+
+## 6. 用不同后端分两步筛选
 
 需要 `xgboost` 和 `lightgbm`。先用 LightGBM 保留约 35% 的候选列，再用 XGBoost 评估其增量信息。这里将最后 300 行留给 CPI，第一步的增益排序不使用这些行。
 
@@ -159,7 +175,9 @@ assert not (sel.get_support() & ~sel.stage1_support_).any()
 
 若第二步是 Knockoffs 且训练行数至少为 300，默认 `sample_split="auto"` 让两步分别使用约 35% 和 65% 的训练行。它与控制候选列数量的 `stage1_keep_ratio` 是不同参数。
 
-## 7. 检查结果和画图 {#report}
+<a id="report"></a>
+
+## 7. 检查结果和画图
 
 绘图需要 `plotting`。不安装 pandas 也可以读取 `report()` 和 `summary()`。
 

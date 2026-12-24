@@ -14,7 +14,9 @@ Choose a method by the question you need to answer. A model may use a feature fo
 
 `method="auto"` uses CPI for $p\leq 80$. For $p>80$, it first ranks columns by gain, keeps $\min(p,\max(30,\operatorname{round}(0.35p)))$ candidates and runs CPI on them. The internal holdout is reserved before this screen. Use [two explicit stages](#stages) to change the ratio or the selection models.
 
-## What counts as a false discovery? {#errors}
+<a id="errors"></a>
+
+## What counts as a false discovery?
 
 Suppose the rows of $(X,Y)$ are independent draws, $X$ has $p$ columns and $X_{-j}$ contains every column except $j$. One possible null hypothesis is conditional independence,
 
@@ -46,7 +48,9 @@ $$
 
 > **Check the mask before interpreting discoveries.** `raw_support_` records the method's decision. `get_support()` includes requested lower and upper column counts. Forcing extra columns or truncating a discovery set can change its error properties.
 
-## Gain and attribution {#gain}
+<a id="gain"></a>
+
+## Gain and attribution
 
 The gain score for a tree ensemble sums the objective improvements at nodes splitting on column $j$,
 
@@ -64,7 +68,9 @@ $$
 
 Here $C=1$ for regression and binary outputs. Other scikit-learn estimators use histogram split gain, `feature_importances_`, absolute coefficients scaled by column standard deviation, or a three-shuffle prediction-sensitivity score. Only the XGBoost and LightGBM paths compute native TreeSHAP. See [references 3, 10, 11 and 15](references.md).
 
-## Permutation importance {#permutation}
+<a id="permutation"></a>
+
+## Permutation importance
 
 For a higher-is-better validation score $M$, shuffle column $j$ independently in each of $R$ repeats. Let $X^{(j,r)}$ denote the perturbed validation matrix.
 
@@ -81,7 +87,9 @@ $$
 
 Keep columns above `threshold` (default zero) whose adjusted p-values are at most `alpha`. For a custom loss, use [a negative scorer](quickstart.md#validation). Background: [Breiman (2001)](https://doi.org/10.1023/A:1010933404324) and [Fisher et al. (2019)](https://www.jmlr.org/papers/v20/18-760.html).
 
-## Null importance {#null}
+<a id="null"></a>
+
+## Null importance
 
 Fit the original model to obtain $I_j$. Refit a clone after each of $K$ independent target permutations to obtain $I_j^{(k)}$. The selection rule and reported tail fraction are
 
@@ -95,7 +103,9 @@ $$
 
 Defaults are $K=50$ and $u=0.95$. Selection uses the quantile. The tail fractions are unadjusted diagnostics. Shuffling the entire target removes associations with all predictors, so the reference distribution represents a global null. See [Altmann et al. (2010)](https://doi.org/10.1093/bioinformatics/btq134).
 
-## Recursive feature elimination {#rfe}
+<a id="rfe"></a>
+
+## Recursive feature elimination
 
 Begin with all columns. At step $k$, fit on the remaining subset $A_k$, score it on validation rows, then remove the least important columns. A fractional `step` rounds the product of the fraction and the current width, with at least one removal. An integer step removes a fixed count. The final subset is the smallest visited one within the score tolerance $\epsilon$,
 
@@ -105,7 +115,9 @@ $$
 
 `rfe_history_` contains feature counts, indices, validation scores and available best iterations. The repeated use of validation rows makes the peak score optimistic. Use an outer test fold for performance. See [Guyon et al. (2002)](https://doi.org/10.1023/A:1012487302797).
 
-## Boruta with shadow features {#boruta}
+<a id="boruta"></a>
+
+## Boruta with shadow features
 
 Independently shuffle every column to create shadows. Shuffle the order of the $2p$ columns before training and undo that permutation when reading scores. At round $k$, compare each original score with a quantile $u_s$ of the shadows, by default their maximum.
 
@@ -118,7 +130,9 @@ Compare $H_j$ with $B\sim\operatorname{Binomial}(K,1/2)$. Adjust the upper and l
 
 The binomial tail calculation is exact for that reference law. Reusing rows across rounds and competing against a maximum do not guarantee independent fair-coin wins. Interpret the labels as screening decisions. See [Kursa & Rudnicki (2010)](https://doi.org/10.18637/jss.v036.i11).
 
-## Gaussian knockoffs {#knockoffs}
+<a id="knockoffs"></a>
+
+## Gaussian knockoffs
 
 A model-X knockoff $\widetilde X$ should be independent of the response conditional on $X$, and the joint distribution of $(X,\widetilde X)$ should be invariant to swapping any subset of feature pairs. The feature statistic must change sign for each swapped pair while leaving the others unchanged. These conditions are central to the [model-X guarantee](https://arxiv.org/pdf/1610.02351#page=13).
 
@@ -171,6 +185,8 @@ $$
 \widetilde Z=Z(I-\widehat\Sigma^{-1}S)+VL^\top .
 $$
 
+The sampler uses the symmetric square root $L=Q\sqrt{D_+}Q^\top$ of the conditional covariance, with negative numerical eigenvalues clipped to zero. The two factors of $Q$ cancel arbitrary eigenvector sign choices. This stabilizes a fixed random draw across linear algebra libraries. Small floating-point and learner differences may remain.
+
 Restore the original scales. Fit once on the randomly reordered augmented matrix and restore the original pair order. The contrast is $W_j=|I_j|-|\widetilde I_j|$. For offset $a\in\{0,1\}$, search the observed nonzero magnitudes $\mathcal T=\{|W_j|: W_j\ne0\}$,
 
 $$
@@ -178,13 +194,24 @@ T_a=\min\left\{t\in\mathcal T:
 \frac{a+\#\{j:W_j\leq-t\}}{\max(1,\#\{j:W_j\geq t\})}\leq q\right\}.
 $$
 
-Select $W_j\geq T_a$. With no admissible threshold, set $T_a=+\infty$ and select nothing. Under the required assumptions, $a=1$ targets FDR while $a=0$ targets a modified criterion. See [Barber & Candès (2015)](https://doi.org/10.1214/15-AOS1337).
+Select $W_j\geq T_a$. With no admissible threshold, set $T_a=+\infty$ and select nothing. Write $R$ for the number selected and $V$ for the number of selected nulls. Under the required assumptions, the two filters target different error rates [Barber & Candès (2015)](https://doi.org/10.1214/15-AOS1337).
+
+$$
+\begin{aligned}
+a=1\quad &\operatorname{FDR}=\mathbb E\left[\frac{V}{\max(1,R)}\right]\leq q,\\
+a=0\quad &\operatorname{mFDR}=\mathbb E\left[\frac{V}{R+1/q}\right]\leq q.
+\end{aligned}
+$$
+
+The [calibration table](benchmarks.md#calibration) reports both ratios for the offset-zero filter.
 
 **Why zero columns?** With $a=1$, the numerator is at least one. A nonempty raw result needs at least $\lceil 1/q\rceil$ discoveries. At $q=0.05$ that means at least 20 selected columns. It does not require 20 known true signals. Changing the offset changes the error criterion.
 
 **What the implementation can claim.** The package estimates the feature distribution from the data. An estimated covariance, non-Gaussian dependence, categorical rounding and asymmetric learners can violate the ideal assumptions. The threshold is implemented directly, but finite-sample FDR control is not guaranteed for arbitrary inputs. See [Robust inference with knockoffs](https://doi.org/10.1214/19-AOS1852).
 
-## Conditional permutation importance {#cpi}
+<a id="cpi"></a>
+
+## Conditional permutation importance
 
 Fit a predictor $\hat f$ on training rows. For each column $j$, fit a second model $\hat m_j$ predicting $X_j$ from $X_{-j}$ on those same training rows. For a quantitative feature, form residuals on validation rows and shuffle them,
 
@@ -208,7 +235,9 @@ $$
 
 The search covers 30 log-spaced penalties from $10^{-4}$ through $10^3$. With missing or categorical conditioning columns, `"auto"` falls back to a shallow tree unless `nan_strategy="impute"` requests the ridge path. When $X_j$ itself is categorical, a shallow classifier estimates category probabilities and the method samples from them. Missing entries of the perturbed column stay in place.
 
-### Paired loss test {#paired}
+<a id="paired"></a>
+
+### Paired loss test
 
 Use squared error for regression and negative log probability for classification. Average changes over $R$ draws for each of $m$ validation rows before estimating variability.
 
@@ -222,7 +251,9 @@ For positive means and nonzero sample standard deviation the one-sided p-value i
 
 These p-values are approximate. A misspecified conditional model, dependence across rows or a predictor insensitive to a relevant column can distort inference. See [Chamma et al. (2023)](https://proceedings.neurips.cc/paper_files/paper/2023/hash/d60e14c19cd6e0fc38556ad29ac8fbc9-Abstract-Conference.html). [Watson & Wright (2021)](https://doi.org/10.1007/s10994-021-06030-6) use a related knockoff-based construction under the same acronym.
 
-## Two stages {#stages}
+<a id="stages"></a>
+
+## Two stages
 
 Stage one builds a candidate set $C$. Stage two tests or ranks only those columns and maps its results back to the original order. A discarded column cannot return. Conditioning on $C\setminus\{j\}$ can also change the null hypothesis compared with conditioning on all other columns.
 

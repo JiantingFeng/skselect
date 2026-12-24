@@ -339,3 +339,44 @@ body[data-md-color-scheme] {
   .sk-hero { display: block; }
   .sk-lab, .arithmatex, pre, tr { break-inside: avoid; }
 }
+
+/* Accessible Markdown links and a fold-by-fold view of the real experiments. */
+.md-typeset .sk-source {
+  float: right;
+  margin: .25rem 0 .3rem .6rem;
+  padding: .17rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: .28rem;
+  color: var(--quiet);
+  font: 500 .64rem/1.5 var(--md-code-font-family);
+  text-decoration: none;
+}
+.md-typeset .sk-source:hover { color: var(--link); border-color: currentColor; }
+.sk-folds { border: 1px solid var(--line); border-radius: .55rem; padding: 1rem; background: var(--surface); }
+.sk-filters { display: flex; flex-wrap: wrap; gap: .7rem; }
+.sk-filters label { flex: 1; display: grid; gap: .18rem; font-size: .7rem; color: var(--quiet); }
+.sk-filters select {
+  width: 100%;
+  padding: .4rem .45rem;
+  font: 550 .78rem var(--md-text-font-family);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  cursor: pointer;
+}
+.sk-folds p { font-size: .73rem; color: var(--quiet); margin: .65rem 0; }
+.sk-matrix { width: 100%; table-layout: fixed; font-size: .7rem; }
+.sk-matrix :is(td,th) { text-align: center; border-top: 1px solid var(--line); padding: .25rem .1rem; }
+.sk-matrix th:first-child { text-align: left; width: 44%; font-weight: 500; }
+.sk-matrix thead th { color: var(--quiet); font-weight: 550; }
+.sk-matrix td { font: 600 .87rem/1.15 var(--md-code-font-family); color: var(--quiet); }
+.sk-matrix td[data-state=selected] { color: var(--signal); }
+.sk-matrix td[data-state=fallback] { color: var(--proxy); outline: 1px solid var(--proxy); outline-offset: -3px; }
+.sk-folds button { font-size: .73rem; font-weight: 550; color: var(--link); padding: .6rem 0 0; cursor: pointer; }
+@media (max-width: 34rem) {
+  .md-typeset .sk-source { display: inline-block; float: none; margin: 0 0 .62rem; }
+  .sk-folds { padding: .7rem; }
+  .sk-filters { gap: .4rem; }
+  .sk-filters select { min-width: 0; padding: .38rem .18rem; font-size: .72rem; }
+}

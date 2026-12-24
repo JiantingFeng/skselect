@@ -73,6 +73,7 @@ def test_masks_reproduce_every_summary_cell():
 
 def test_folds_match_reported_scores_and_unforced_counts():
     results = json.loads((RESULTS / "real_data.json").read_text())
+    report = (RESULTS.parents[1] / "docs/real_data.md").read_text()
     assert {r["dataset"] for r in results} == {
         "diabetes",
         "wisconsin",
@@ -91,6 +92,10 @@ def test_folds_match_reported_scores_and_unforced_counts():
                 len(f["selected"]) for f in folds
             )
             assert row["empty_before_floor"] == sum(f["raw_count"] == 0 for f in folds)
+            precision = 2 if dataset["metric"] == "rmse" else 4
+            interval = f"{row['mean']:.{precision}f} ± {row['fold_sd']:.{precision}f}"
+            empty = "—" if row["method"] == "all" else f"{row['empty_before_floor']}/5"
+            assert f"| {interval} | {row['mean_selected']:.1f} | {empty} |" in report
             for fold in folds:
                 assert len(fold["selected"]) == max(1, fold["raw_count"])
                 assert fold["n_train"] + fold["n_test"] <= dataset["n"]

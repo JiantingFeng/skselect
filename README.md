@@ -4,6 +4,16 @@ Feature selection for scikit-learn pipelines, XGBoost and LightGBM. Fit a select
 
 [Quickstart](docs/quickstart.md) · [Real data](docs/real_data.md) · [Methods](docs/methods.md) · [API reference](docs/api_reference.md) · [Benchmarks](docs/benchmarks.md) · [References](docs/references.md) · [For agents](llms.txt) · [中文入门](docs/quickstart_zh.md)
 
+## Install from a private release
+
+Download the wheel from the repository's **Releases** tab. In an active Python 3.12+ environment, run the following command from the download directory.
+
+```bash
+python -m pip install ./skselect-0.1.0-py3-none-any.whl
+```
+
+For the interactive guide, extract `skselect-docs.zip` and open `index.html`. No web server or public package index is required to read the guide.
+
 ## Install from source
 
 Run these commands in the project root. The core requires Python 3.12+, NumPy, SciPy and scikit-learn. Parallel execution uses joblib and threadpoolctl installed with scikit-learn. Selection algorithms are implemented in the package. XGBoost and LightGBM supply their own TreeSHAP scores.
@@ -87,8 +97,11 @@ uv run --no-sync ty check src/skselect
 uv run --no-sync mypy src/skselect
 uv run --no-sync pytest -q --cov=skselect --cov-fail-under=90
 uv run --no-sync python examples/quickstart_demo.py
+uv run --no-sync python examples/real_data.py
 uv run --no-sync python tools/build_docs.py
+uv run --no-sync python tools/check_docs.py
 uv build
+uv run --no-sync python tools/check_dist.py
 ```
 
 Open `site/index.html` directly. The site includes local fonts, search, equations, datasets and Markdown. Use `site/llms.txt` as an index or `site/llms-full.txt` for the complete English guide. The repository also has an [agent index](llms.txt). The [benchmark script](benchmarks/run_benchmark.py) refreshes the files in `benchmarks/results/` when run explicitly. Building the docs reads existing data.

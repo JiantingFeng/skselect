@@ -13,6 +13,7 @@ root = Path(__file__).resolve().parents[1]
 project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
 version = project["version"]
 assert skselect.__version__ == version
+assert f"## {version}" in (root / "CHANGELOG.md").read_text().splitlines()
 if os.getenv("GITHUB_REF_TYPE") == "tag":
     assert os.environ["GITHUB_REF_NAME"] == f"v{version}", (
         "Tag must match package version"

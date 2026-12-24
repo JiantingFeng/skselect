@@ -2,7 +2,9 @@
 
 Import the seven public functions and classes from `skselect`. The [quickstart](quickstart.md) includes runnable examples. [Generated signatures](#signatures) show exact defaults from the package.
 
-## Function or estimator? {#entry}
+<a id="entry"></a>
+
+## Function or estimator?
 
 | Entry point | Use it when | Result |
 | --- | --- | --- |
@@ -14,7 +16,9 @@ Import the seven public functions and classes from `skselect`. The [quickstart](
 | `TwoStageFeatureSelector(...)` | Changing the screening ratio or combining backends | A transformer with fitted `stage1_` and `stage2_` |
 | `make_collinear_synthetic(...)` | Testing selection against known labels | `(X, y, meta)` |
 
-## Convenience functions {#functions}
+<a id="functions"></a>
+
+## Convenience functions
 
 ### select_features
 
@@ -26,7 +30,9 @@ Pass `X_val` and `y_val` together. Extra keywords go to the selector constructor
 
 `estimator` is the final predictor. `selector_estimator` is the optional evaluation model. The fitted pipeline exposes `named_steps["select"]` and `named_steps["model"]`. Use `select__` and `model__` in a parameter grid. Set `method="two_stage"` for two stages. The pipeline defaults to `min_features_to_select=1`. A zero minimum can yield an empty matrix that a downstream model cannot fit.
 
-## FeatureSelector {#selector}
+<a id="selector"></a>
+
+## FeatureSelector
 
 ### Common parameters
 
@@ -104,7 +110,9 @@ Use dense arrays or pandas and Polars frames. A Polars `LazyFrame` is collected.
 | `fitted_estimator_` | A method's internal scoring model if available. It can have a different input layout, such as twice the original width. Fit a separate predictor on the transformed columns. |
 | `extras_` | Method diagnostics including `null_distributions`, `boruta_hits`, `knockoff_diag_s` or `cpi_sample_deltas` where applicable |
 
-## TwoStageFeatureSelector {#two-stage}
+<a id="two-stage"></a>
+
+## TwoStageFeatureSelector
 
 The defaults pair `stage1_method="null_importance"` with `stage2_method="knockoffs"`. Each method can instead be a configured `FeatureSelector`, which is cloned. Configure string methods through `stage1_estimator`, `stage2_estimator`, `stage1_backend`, `stage2_backend` and the dictionaries `stage1_params` and `stage2_params`.
 
@@ -114,13 +122,17 @@ The defaults pair `stage1_method="null_importance"` with `stage2_method="knockof
 
 Use `stage1_support_` to identify candidates, `stage1_` and `stage2_` for fitted selectors, and `effective_method_` for the resolved chain. In the full-width diagnostic arrays, screened-out columns receive score zero, p-value one and missing dispersion where those arrays exist. These entries are placeholders for untested columns.
 
-## Synthetic data {#synthetic}
+<a id="synthetic"></a>
+
+## Synthetic data
 
 `make_collinear_synthetic` returns a numeric matrix, a one-dimensional response and a dictionary. The first `n_informative` columns generate the response through linear, sinusoidal, quadratic and interaction terms. Each of the next `n_redundant_collinear` columns is correlated with a signal by `rho`. The remaining columns are independent Gaussian noise.
 
 The dictionary keys are `signal_indices`, `collinear_indices`, `noise_indices`, `feature_roles`, `rho` and `task`. The generator requires at least four signals and $0\leq\rho<1$. Use `task="classification"` for a binary response.
 
-## Generated signatures {#signatures}
+<a id="signatures"></a>
+
+## Generated signatures
 
 ::: skselect.select_features
 

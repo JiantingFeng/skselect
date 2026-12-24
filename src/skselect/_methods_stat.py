@@ -266,7 +266,10 @@ def _generate_gaussian_knockoffs(
     c_cond = 2.0 * s_mat - s_mat @ corr_inv @ s_mat
     c_cond = 0.5 * (c_cond + c_cond.T)
     eigvals, eigvecs = np.linalg.eigh(c_cond)
-    l_mat = eigvecs * np.sqrt(np.maximum(eigvals, 0.0))
+    # A bare Q sqrt(D) factor changes the seeded sample if a different LAPACK
+    # implementation flips eigenvectors or rotates a repeated eigenspace.
+    # The symmetric PSD square root Q sqrt(D) Q.T is invariant to both.
+    l_mat = (eigvecs * np.sqrt(np.maximum(eigvals, 0.0))) @ eigvecs.T
 
     noise = rng.standard_normal(z_act.shape)
     z_tilde = z_act @ a_mat + noise @ l_mat.T

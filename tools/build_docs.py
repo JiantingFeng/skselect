@@ -30,6 +30,10 @@ def stage_sources() -> None:
     copyfile(ROOT / "docs/references.bib", DOCS / "references.bib")
     for page in (ROOT / "docs").glob("*.md"):
         text = page.read_text()
+        # GitHub supports explicit anchors. Zensical expects heading attributes.
+        text = re.sub(
+            r'^<a id="([\w-]+)"></a>\n\n(#+ .+)$', r"\2 {#\1}", text, flags=re.M
+        )
         for prefix in ("examples/", "benchmarks/results/", "benchmarks/"):
             text = text.replace(f"](../{prefix}", "](downloads/")
         text = text.replace("](../llms.txt)", "](llms.txt)")
@@ -101,6 +105,10 @@ def prepare_results() -> None:
     (DOCS / "assets/benchmark-data.js").write_text(
         "window.skselectResults = " + json.dumps(rows, allow_nan=False) + ";\n"
     )
+    real_data = json.loads((RESULTS / "real_data.json").read_text())
+    (DOCS / "assets/real-data.js").write_text(
+        "window.skselectFolds = " + json.dumps(real_data, allow_nan=False) + ";\n"
+    )
 
 
 def export_markdown() -> None:
@@ -109,7 +117,10 @@ def export_markdown() -> None:
     index = index.replace("](examples/", "](downloads/").replace(
         "](benchmarks/results/", "](downloads/"
     )
-    index += "\n## Complete guide\n\n- [All pages](llms-full.txt)\n"
+    index = index.replace(
+        "## Optional",
+        "## Complete guide\n\n- [English pages](llms-full.txt)\n\n## Optional",
+    )
     (SITE / "llms.txt").write_text(index)
     pages = list(dict.fromkeys(re.findall(r"\]\(([\w-]+\.md)\)", index)))
     if set(pages) != {p.name for p in DOCS.glob("*.md")}:

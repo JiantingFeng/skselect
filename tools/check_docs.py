@@ -69,6 +69,7 @@ def main() -> None:
             assert f"### skselect.{name}\n" in full, name
     assert (SITE / "search.js").stat().st_size > 1000
     assert (SITE / "vendor/katex.min.js").is_file()
+    assert '<ol start="9">' in (SITE / "references.html").read_text()
     assert len(list((SITE / "vendor/fonts").glob("ibm-plex*.woff2"))) == 3
     print(f"Verified {len(pages)} offline pages, navigation and agent exports.")
 

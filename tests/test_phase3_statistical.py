@@ -46,6 +46,25 @@ def test_inhouse_gaussian_knockoff_exchangeability(solver: str) -> None:
     assert rel_zt < 0.08
 
 
+def test_knockoff_sample_is_invariant_to_eigenvector_signs(monkeypatch) -> None:
+    X = np.random.default_rng(123).standard_normal((250, 12))
+    X[:, 2] = X[:, 1] + 0.3 * X[:, 2]
+
+    def sample() -> np.ndarray:
+        return _generate_gaussian_knockoffs(X, rng=np.random.default_rng(55))[0]
+
+    original = sample()
+    eigh = np.linalg.eigh
+
+    def signed_eigh(matrix):
+        values, vectors = eigh(matrix)
+        vectors[:, ::2] *= -1
+        return values, vectors
+
+    monkeypatch.setattr(np.linalg, "eigh", signed_eigh)
+    np.testing.assert_allclose(sample(), original, rtol=1e-12, atol=1e-12)
+
+
 def test_knockoff_threshold_exact_math() -> None:
     W = np.array([10.0, 9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0, 1.0, -0.5, -0.2])
     t_plus = _knockoff_threshold(W, fdr=0.1, offset=1)
@@ -76,7 +95,15 @@ def test_knockoffs_global_null_and_signal_multi_backend() -> None:
         random_state=5,
     ).fit(X, y)
     assert float(sel_xgb.support_[:10].mean()) >= 0.7
-    assert int(sel_xgb.support_[10:].sum()) <= 3
+    # An FDR target is not a deterministic cap on false positives for one draw.
+    # Verify the first admissible threshold on this particular realization.
+    w = sel_xgb.knockoff_w_
+    eligible = [
+        t
+        for t in np.unique(np.abs(w))
+        if t > 0 and np.count_nonzero(w <= -t) <= 0.2 * max(1, np.count_nonzero(w >= t))
+    ]
+    np.testing.assert_array_equal(sel_xgb.raw_support_, w >= min(eligible))
 
     sel_lgb = LGBMFeatureSelector(
         method="knockoffs",
@@ -94,6 +121,37 @@ def test_knockoffs_global_null_and_signal_multi_backend() -> None:
         random_state=5,
     ).fit(X, y)
     assert float(sel_ridge.support_[:10].mean()) >= 0.8
+
+
+def test_knockoff_error_criteria_over_independent_datasets() -> None:
+    """Smoke-test both filters on 32 paired, independently generated problems."""
+    q = 0.2
+    errors = np.empty((32, 2))
+    power = np.empty((32, 2))
+    plus_false_counts = []
+    for seed in range(32):
+        rng = np.random.default_rng(seed)
+        X = rng.standard_normal((800, 24))
+        y = X[:, :10] @ np.tile([2.5, -2.5], 5) + 0.4 * rng.standard_normal(800)
+        sel = XGBFeatureSelector(method="knockoffs", fdr=q, random_state=seed).fit(X, y)
+        w = sel.knockoff_w_
+        for offset in (0, 1):
+            chosen = w >= _knockoff_threshold(w, fdr=q, offset=offset)
+            false_count = int(chosen[10:].sum())
+            size = int(chosen.sum())
+            power[seed, offset] = chosen[:10].mean()
+            if offset:
+                np.testing.assert_array_equal(chosen, sel.raw_support_)
+                plus_false_counts.append(false_count)
+                errors[seed, offset] = false_count / max(1, size)
+            else:
+                errors[seed, offset] = false_count / (size + 1.0 / q)
+    # Allow for Monte Carlo variation in each diagnostic. This is a regression
+    # check for this generator, not a distribution-free statistical guarantee.
+    mcse = errors.std(axis=0, ddof=1) / np.sqrt(len(errors))
+    assert np.all(errors.mean(axis=0) <= q + 2 * mcse)
+    assert np.all(power.mean(axis=0) >= 0.7)
+    assert np.mean(plus_false_counts) <= 3
 
 
 def test_boruta_shap_statuses_multi_backend() -> None:

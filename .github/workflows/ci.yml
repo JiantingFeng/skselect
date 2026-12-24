@@ -134,7 +134,20 @@ jobs:
         run: |
           (cd dist && sha256sum --check SHA256SUMS)
           test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GH_REPO/contents/CHANGELOG.md?ref=$GITHUB_SHA" > changes.md
+          awk -v version="${GITHUB_REF_NAME#v}" \
+            '/^## / { keep = ($2 == version); next } keep' changes.md > notes.md
+          test -s notes.md
+          {
+            echo
+            echo '### Install and read'
+            echo
+            echo 'Download the wheel into an empty directory and run `python -m pip install ./skselect-*.whl`.'
+            echo 'Extract `skselect-docs.zip` and open `index.html` to browse offline.'
+            echo 'Download all four assets to verify them with `sha256sum --check SHA256SUMS`.'
+          } >> notes.md
           gh release create "$GITHUB_REF_NAME" --verify-tag \
             --title "skselect $GITHUB_REF_NAME" \
-            --notes "Private Python distributions and offline documentation. Extract skselect-docs.zip and open index.html. Verify downloads with SHA256SUMS." \
+            --notes-file notes.md \
             dist/*.whl dist/*.tar.gz dist/skselect-docs.zip dist/SHA256SUMS
