@@ -1,0 +1,3089 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="./methods.html">
+      
+      
+        <link rel="next" href="./benchmarks.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>API reference - skselect</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+        <script src="./vendor/iframe-worker.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="./stylesheets/skselect.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <link rel="describedby" href="./llms.txt">
+  
+  <link rel="alternate" type="text/markdown" href="./api_reference.md">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./index.html" title="skselect" class="md-header__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            skselect
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./index.html" class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./quickstart.html" class="md-tabs__link">
+        
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./real_data.html" class="md-tabs__link">
+        
+  
+  Real data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./methods.html" class="md-tabs__link">
+        
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="api_reference.html" class="md-tabs__link">
+        
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./benchmarks.html" class="md-tabs__link">
+        
+  
+  Benchmarks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./references.html" class="md-tabs__link">
+        
+  
+  References
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./agents.html" class="md-tabs__link">
+        
+  
+  For agents
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./index.html" title="skselect" class="md-nav__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    skselect
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./real_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./methods.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Methods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="api_reference.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function or estimator?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convenience functions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Convenience functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        select_features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make_selection_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_selection_pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FeatureSelector
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FeatureSelector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Common parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-specific-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method-specific options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input-encoding-and-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input, encoding and output
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fitted-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fitted attributes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TwoStageFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Synthetic data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Generated signatures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generated signatures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#skselect.select_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        select_features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.make_selection_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_selection_pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.FeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.XGBFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        XGBFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.LGBMFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LGBMFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.TwoStageFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TwoStageFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.make_collinear_synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_collinear_synthetic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./benchmarks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./references.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  References
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function or estimator?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convenience functions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Convenience functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        select_features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make_selection_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_selection_pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FeatureSelector
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FeatureSelector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Common parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-specific-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method-specific options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input-encoding-and-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input, encoding and output
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fitted-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fitted attributes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TwoStageFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Synthetic data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Generated signatures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generated signatures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#skselect.select_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        select_features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.make_selection_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_selection_pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.FeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.XGBFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        XGBFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.LGBMFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LGBMFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.TwoStageFeatureSelector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TwoStageFeatureSelector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skselect.make_collinear_synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        make_collinear_synthetic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+  
+    <a class="sk-source" href="./api_reference.md">Markdown ↗</a>
+  
+  
+                  
+
+
+<h1 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>Import the seven public functions and classes from <code>skselect</code>. The <a href="quickstart.html">quickstart</a> includes runnable examples. <a href="#signatures">Generated signatures</a> show exact defaults from the package.</p>
+<h2 id="entry">Function or estimator?<a class="headerlink" href="#entry" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Use it when</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>select_features(X, y, method="auto", ...)</code></td>
+<td>Exploring training data</td>
+<td>Reduced input, or a tuple with the fitted selector</td>
+</tr>
+<tr>
+<td><code>make_selection_pipeline(estimator, ...)</code></td>
+<td>Evaluating a model with fold-local selection</td>
+<td>An unfitted scikit-learn <code>Pipeline</code></td>
+</tr>
+<tr>
+<td><code>FeatureSelector(estimator=None, *, method="auto", ...)</code></td>
+<td>Fitting once and transforming other data</td>
+<td>A scikit-learn transformer</td>
+</tr>
+<tr>
+<td><code>XGBFeatureSelector(...)</code></td>
+<td>Using the XGBoost default estimator</td>
+<td>Same interface with the XGBoost backend</td>
+</tr>
+<tr>
+<td><code>LGBMFeatureSelector(...)</code></td>
+<td>Using the LightGBM default estimator</td>
+<td>Same interface with the LightGBM backend</td>
+</tr>
+<tr>
+<td><code>TwoStageFeatureSelector(...)</code></td>
+<td>Changing the screening ratio or combining backends</td>
+<td>A transformer with fitted <code>stage1_</code> and <code>stage2_</code></td>
+</tr>
+<tr>
+<td><code>make_collinear_synthetic(...)</code></td>
+<td>Testing selection against known labels</td>
+<td><code>(X, y, meta)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="functions">Convenience functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<h3 id="select_features">select_features<a class="headerlink" href="#select_features" title="Permanent link">&para;</a></h3>
+<p>Pass <code>X</code>, <code>y</code> and optionally the method as positional arguments. All other options are keyword-only. <code>return_selector=False</code> returns the reduced data. With <code>True</code>, unpack <code>X_selected, selector</code>. The default <code>preserve_dataframe=True</code> keeps the original pandas or Polars columns where possible.</p>
+<p>Pass <code>X_val</code> and <code>y_val</code> together. Extra keywords go to the selector constructor. <code>method="two_stage"</code> creates a <code>TwoStageFeatureSelector</code>. Shared <code>backend</code> sets both backend defaults. The shared estimator, significance levels and count limits apply to stage two. Explicit stage settings take precedence. A preconfigured stage instance supplies its own settings.</p>
+<h3 id="make_selection_pipeline">make_selection_pipeline<a class="headerlink" href="#make_selection_pipeline" title="Permanent link">&para;</a></h3>
+<p><code>estimator</code> is the final predictor. <code>selector_estimator</code> is the optional evaluation model. The fitted pipeline exposes <code>named_steps["select"]</code> and <code>named_steps["model"]</code>. Use <code>select__</code> and <code>model__</code> in a parameter grid. Set <code>method="two_stage"</code> for two stages. The pipeline defaults to <code>min_features_to_select=1</code>. A zero minimum can yield an empty matrix that a downstream model cannot fit.</p>
+<h2 id="selector">FeatureSelector<a class="headerlink" href="#selector" title="Permanent link">&para;</a></h2>
+<h3 id="common-parameters">Common parameters<a class="headerlink" href="#common-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estimator</code></td>
+<td><code>None</code></td>
+<td>A cloneable, unfitted estimator. Supplied estimators determine the backend.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>"auto"</code></td>
+<td><code>auto</code>, <code>gain</code>, <code>permutation</code>, <code>null_importance</code>, <code>rfe</code>, <code>boruta_shap</code>, <code>knockoffs</code> or <code>cpi</code>. The method is keyword-only.</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td><code>"auto"</code></td>
+<td>When no estimator is supplied, automatic priority is XGBoost, LightGBM, then scikit-learn HistGB. Set <code>"xgboost"</code>, <code>"lightgbm"</code> or <code>"sklearn"</code> explicitly to pin it.</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td><code>None</code></td>
+<td>Infer from the supplied estimator or target. Specify <code>"regression"</code> for integer-valued regression outcomes or <code>"classification"</code> for discrete labels.</td>
+</tr>
+<tr>
+<td><code>importance_type</code></td>
+<td><code>"shap"</code></td>
+<td><code>"shap"</code> or <code>"gain"</code> for null importance, RFE, Boruta and knockoffs. See <a href="methods.html#gain">backend-specific scores</a>.</td>
+</tr>
+<tr>
+<td><code>scoring</code></td>
+<td><code>None</code></td>
+<td>Permutation and RFE use negative log loss for classification and negative RMSE for regression by default. Accepts a scorer name, an estimator scorer or a two-argument metric. Higher is better.</td>
+</tr>
+<tr>
+<td><code>n_jobs</code></td>
+<td><code>-1</code></td>
+<td>Outer worker count. Use <code>1</code> for serial selection when cross-validation is already parallelized.</td>
+</tr>
+<tr>
+<td><code>random_state</code></td>
+<td><code>None</code></td>
+<td>Integer seed for splits, randomized procedures and default models.</td>
+</tr>
+<tr>
+<td><code>min_features_to_select</code></td>
+<td><code>0</code></td>
+<td>Add top-ranked columns if fewer survive. RFE visits subsets down to at least one column.</td>
+</tr>
+<tr>
+<td><code>max_features</code></td>
+<td><code>None</code></td>
+<td>Cap the number retained. Must be no smaller than the minimum.</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td><code>None</code></td>
+<td>Strict score cutoff for gain (default mean), permutation or CPI (default zero). The latter two also require a passing p-value.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="method-specific-options">Method-specific options<a class="headerlink" href="#method-specific-options" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_iter</code></td>
+<td><code>50</code></td>
+<td>Target shuffles in null importance or shadow rounds in Boruta</td>
+</tr>
+<tr>
+<td><code>n_repeats</code></td>
+<td><code>10</code></td>
+<td>Repeated perturbations per column in permutation and CPI</td>
+</tr>
+<tr>
+<td><code>quantile</code></td>
+<td><code>0.95</code></td>
+<td>Column-specific quantile of the shuffled-target distribution</td>
+</tr>
+<tr>
+<td><code>shadow_quantile</code></td>
+<td><code>1.0</code></td>
+<td>Shadow score quantile for Boruta. One uses the maximum.</td>
+</tr>
+<tr>
+<td><code>include_tentative</code></td>
+<td><code>False</code></td>
+<td>Include undecided Boruta features</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>0.1</code></td>
+<td>RFE removal fraction in <span class="arithmatex">\((0,1)\)</span> or positive integer count</td>
+</tr>
+<tr>
+<td><code>early_stopping_rounds</code></td>
+<td><code>None</code></td>
+<td>Per-round RFE patience for supported boosting estimators</td>
+</tr>
+<tr>
+<td><code>rfe_tolerance</code></td>
+<td><code>0.0001</code></td>
+<td>Absolute validation score tolerance for selecting the smallest visited subset</td>
+</tr>
+<tr>
+<td><code>val_fraction</code></td>
+<td><code>0.25</code></td>
+<td>Internal validation fraction for RFE, CPI and auto if no explicit validation pair is supplied</td>
+</tr>
+<tr>
+<td><code>fdr</code></td>
+<td><code>0.10</code></td>
+<td>Target for knockoffs and BH-adjusted CPI. See <a href="methods.html#errors">assumptions</a>.</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td><code>0.05</code></td>
+<td>Cutoff for permutation, Boruta and CPI with corrections other than BH</td>
+</tr>
+<tr>
+<td><code>p_adjust</code></td>
+<td><code>None</code></td>
+<td><code>"bonferroni"</code> for Boruta and <code>"bh"</code> for permutation and CPI by default. <code>"none"</code> skips adjustment.</td>
+</tr>
+<tr>
+<td><code>knockoff_solver</code></td>
+<td><code>"mvr"</code></td>
+<td>Pairing rule. Alternatives are <code>"sdp"</code> and <code>"equi"</code>.</td>
+</tr>
+<tr>
+<td><code>knockoff_offset</code></td>
+<td><code>1</code></td>
+<td><code>1</code> gives Knockoff+, <code>0</code> gives the original filter. They target different error criteria.</td>
+</tr>
+<tr>
+<td><code>cpi_conditional_model</code></td>
+<td><code>"auto"</code></td>
+<td><code>"ridge"</code>, <code>"tree"</code>, <code>"xgb"</code>, <code>"lgbm"</code>, <code>"sklearn"</code> or a cloneable regressor for numeric targets. Categorical targets use a conditional classifier.</td>
+</tr>
+<tr>
+<td><code>nan_strategy</code></td>
+<td><code>"auto"</code></td>
+<td>With automatic CPI, use tree fallback for incomplete conditioning data or request <code>"impute"</code>. <code>"tree_fallback"</code> also selects the automatic fallback.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="input-encoding-and-output">Input, encoding and output<a class="headerlink" href="#input-encoding-and-output" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feature_types</code></td>
+<td><code>None</code></td>
+<td>Infer from table dtypes or provide one <code>"q"</code> (quantitative) or <code>"c"</code> (categorical) per column. Set this explicitly for mixed object arrays.</td>
+</tr>
+<tr>
+<td><code>enable_categorical</code></td>
+<td><code>True</code></td>
+<td>Enable backend categorical handling where supported. Category values are internally encoded even when the learner treats the codes as numeric.</td>
+</tr>
+<tr>
+<td><code>preserve_dataframe</code></td>
+<td><code>False</code></td>
+<td>A selector returns a numeric NumPy array by default. Set this flag to preserve input columns and native dtypes.</td>
+</tr>
+</tbody>
+</table>
+<p>Use dense arrays or pandas and Polars frames. A Polars <code>LazyFrame</code> is collected. Named columns must be unique. With named training and evaluation frames the selector checks names and reorders columns to match training. Arrays use positional order. Unseen categories become <code>NaN</code> in the encoded representation. An original frame retains its raw values. Call <code>set_output(transform="pandas")</code> or <code>set_output(transform="polars")</code> to choose a table output.</p>
+<h3 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fit(X, y, X_val=None, y_val=None, **fit_params)</code></td>
+<td>The fitted selector. Validation arguments must be supplied together. <code>permutation</code> requires both.</td>
+</tr>
+<tr>
+<td><code>transform(X)</code></td>
+<td>Selected columns in original training order</td>
+</tr>
+<tr>
+<td><code>fit_transform(X, y, ...)</code></td>
+<td>Fit followed by transformation of the training rows</td>
+</tr>
+<tr>
+<td><code>get_support(indices=False)</code></td>
+<td>Boolean mask, or zero-based positions with <code>indices=True</code></td>
+</tr>
+<tr>
+<td><code>get_feature_names_out()</code></td>
+<td>Selected names. Arrays receive <code>x0</code>, <code>x1</code> and so on.</td>
+</tr>
+<tr>
+<td><code>summary()</code></td>
+<td>Ranked pandas table, or a list of dictionaries without pandas</td>
+</tr>
+<tr>
+<td><code>report(top_n=20)</code></td>
+<td>Plain text. Pass <code>None</code> for all rows.</td>
+</tr>
+<tr>
+<td><code>plot_importance(top_n=20, ax=None, title=None)</code></td>
+<td>A Matplotlib axes object. Requires the <code>plotting</code> extra.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fitted-attributes">Fitted attributes<a class="headerlink" href="#fitted-attributes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feature_names_in_</code>, <code>n_features_in_</code></td>
+<td>Original columns and width</td>
+</tr>
+<tr>
+<td><code>selected_features_</code>, <code>dropped_features_</code>, <code>n_features_selected_</code></td>
+<td>Final names and retained count</td>
+</tr>
+<tr>
+<td><code>raw_support_</code>, <code>support_</code></td>
+<td>Before and after count constraints</td>
+</tr>
+<tr>
+<td><code>backend_</code>, <code>task_</code>, <code>effective_method_</code></td>
+<td>Resolved backend, task and method. Wide auto uses <code>"two_stage_cpi"</code>.</td>
+</tr>
+<tr>
+<td><code>importances_</code>, <code>importances_std_</code></td>
+<td>One score per original column and an optional dispersion. CPI reports variation across validation rows. Permutation reports variation across repeats.</td>
+</tr>
+<tr>
+<td><code>p_values_</code>, <code>p_values_adj_</code></td>
+<td>Optional raw and adjusted values. Null importance copies its unadjusted tail fractions. Boruta reports the upper tail.</td>
+</tr>
+<tr>
+<td><code>ranking_</code>, <code>rfe_history_</code></td>
+<td>RFE rank and validation path. Each entry has <code>n_features</code>, <code>val_score</code>, <code>support_indices</code> and <code>best_iteration</code>.</td>
+</tr>
+<tr>
+<td><code>boruta_status_</code>, <code>null_thresholds_</code></td>
+<td>Shadow labels or shuffled-target cutoffs</td>
+</tr>
+<tr>
+<td><code>knockoff_w_</code>, <code>knockoff_threshold_</code></td>
+<td>Signed score contrasts and the threshold, possibly infinity</td>
+</tr>
+<tr>
+<td><code>fitted_estimator_</code></td>
+<td>A method's internal scoring model if available. It can have a different input layout, such as twice the original width. Fit a separate predictor on the transformed columns.</td>
+</tr>
+<tr>
+<td><code>extras_</code></td>
+<td>Method diagnostics including <code>null_distributions</code>, <code>boruta_hits</code>, <code>knockoff_diag_s</code> or <code>cpi_sample_deltas</code> where applicable</td>
+</tr>
+</tbody>
+</table>
+<h2 id="two-stage">TwoStageFeatureSelector<a class="headerlink" href="#two-stage" title="Permanent link">&para;</a></h2>
+<p>The defaults pair <code>stage1_method="null_importance"</code> with <code>stage2_method="knockoffs"</code>. Each method can instead be a configured <code>FeatureSelector</code>, which is cloned. Configure string methods through <code>stage1_estimator</code>, <code>stage2_estimator</code>, <code>stage1_backend</code>, <code>stage2_backend</code> and the dictionaries <code>stage1_params</code> and <code>stage2_params</code>.</p>
+<ul>
+<li><code>stage1_keep_ratio=0.3</code> keeps a fraction of the highest-scoring columns, even when the first-stage mask would select fewer. With <code>None</code>, use the mask. <code>min_stage1_features=5</code> sets a floor capped at the original width.</li>
+<li><code>sample_split="auto"</code> splits training rows 35/65 for second-stage knockoffs when at least 300 rows are available. A float in <span class="arithmatex">\((0,1)\)</span> sets the fraction given to stage one, and <code>None</code> reuses rows.</li>
+<li><code>task</code>, <code>enable_categorical</code>, <code>feature_types</code>, <code>preserve_dataframe</code>, <code>n_jobs</code> and <code>random_state</code> have the common meanings above.</li>
+</ul>
+<p>Use <code>stage1_support_</code> to identify candidates, <code>stage1_</code> and <code>stage2_</code> for fitted selectors, and <code>effective_method_</code> for the resolved chain. In the full-width diagnostic arrays, screened-out columns receive score zero, p-value one and missing dispersion where those arrays exist. These entries are placeholders for untested columns.</p>
+<h2 id="synthetic">Synthetic data<a class="headerlink" href="#synthetic" title="Permanent link">&para;</a></h2>
+<p><code>make_collinear_synthetic</code> returns a numeric matrix, a one-dimensional response and a dictionary. The first <code>n_informative</code> columns generate the response through linear, sinusoidal, quadratic and interaction terms. Each of the next <code>n_redundant_collinear</code> columns is correlated with a signal by <code>rho</code>. The remaining columns are independent Gaussian noise.</p>
+<p>The dictionary keys are <code>signal_indices</code>, <code>collinear_indices</code>, <code>noise_indices</code>, <code>feature_roles</code>, <code>rho</code> and <code>task</code>. The generator requires at least four signals and <span class="arithmatex">\(0\leq\rho&lt;1\)</span>. Use <code>task="classification"</code> for a binary response.</p>
+<h2 id="signatures">Generated signatures<a class="headerlink" href="#signatures" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="skselect.select_features" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">skselect.select_features</span>
+
+
+<a href="#skselect.select_features" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">select_features</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">X</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="n">y</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">X_val</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">y_val</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">fdr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="n">max_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-14">    <span class="n">min_features_to_select</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-0-15">    <span class="n">preserve_dataframe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-16">    <span class="n">return_selector</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-17">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-18">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-19">    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-0-20"><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span>
+</span><span id="__span-0-21">    <span class="n">Any</span>
+</span><span id="__span-0-22">    <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">FeatureSelector</span> <span class="o">|</span> <span class="n">TwoStageFeatureSelector</span><span class="p">]</span>
+</span><span id="__span-0-23"><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>One-line feature selection preserving Pandas/Polars DataFrames by default.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>X</code>
+            </td>
+            <td>
+                  <code>ndarray, pandas.DataFrame, or polars.DataFrame</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Training feature matrix.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y</code>
+            </td>
+            <td>
+                  <code>array - like</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>1D target vector.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Selection algorithm: <code>"auto"</code>, <code>"gain"</code>, <code>"permutation"</code>,
+<code>"null_importance"</code>, <code>"rfe"</code>, <code>"boruta_shap"</code>, <code>"knockoffs"</code>,
+<code>"cpi"</code>, or <code>"two_stage"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>estimator</code>
+            </td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Unfitted XGBoost, LightGBM, or scikit-learn estimator.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>backend</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Default backend when <code>estimator is None</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>task</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"classification"</code> or <code>"regression"</code> (inferred automatically).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>X_val</code>
+            </td>
+            <td>
+                  <code>optional</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Validation split (required for <code>method="permutation"</code>; optional for
+<code>"rfe"</code> and <code>"cpi"</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y_val</code>
+            </td>
+            <td>
+                  <code>optional</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Validation split (required for <code>method="permutation"</code>; optional for
+<code>"rfe"</code> and <code>"cpi"</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fdr</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target false discovery rate for <code>"knockoffs"</code> and <code>"cpi"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.10</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Significance threshold for hypothesis tests.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.05</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_features</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper cap on selected feature count.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_features_to_select</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lower bound on selected feature count.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>preserve_dataframe</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Preserve Pandas or Polars DataFrame type on output.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>return_selector</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, return <code>(X_selected, fitted_selector)</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_jobs</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Outer parallelism worker count.</p>
+              </div>
+            </td>
+            <td>
+                  <code>-1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>random_state</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Deterministic random seed.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Additional keyword arguments forwarded to <code>FeatureSelector</code> or
+<code>TwoStageFeatureSelector</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>X_selected or (X_selected, <span title="skselect.selector">selector</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Reduced feature matrix, optionally paired with the fitted selector.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="skselect.make_selection_pipeline" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">skselect.make_selection_pipeline</span>
+
+
+<a href="#skselect.make_selection_pipeline" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">make_selection_pipeline</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">selector_estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">fdr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">min_features_to_select</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">max_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="o">**</span><span class="n">selector_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-0-14"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pipeline</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Build a scikit-learn <code>Pipeline</code> with leak-free feature selection.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>estimator</code>
+            </td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Downstream XGBoost, LightGBM, or scikit-learn estimator.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Selection method, including <code>"two_stage"</code> for a two-stage selector.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>selector_estimator</code>
+            </td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Estimator used for feature selection (defaults to <code>backend</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>backend</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Default selection backend when <code>selector_estimator is None</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fdr</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target false discovery rate for <code>"knockoffs"</code> and <code>"cpi"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.10</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Significance threshold for hypothesis tests.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.05</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_features_to_select</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Safety floor guaranteeing at least one feature enters <code>estimator</code>
+during cross-validation or grid search.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_features</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper cap on selected feature count.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_jobs</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Outer parallelism worker count for the selector step.</p>
+              </div>
+            </td>
+            <td>
+                  <code>-1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>random_state</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Deterministic random seed for the selector step.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**selector_kwargs</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Additional parameters for the selector. For <code>"two_stage"</code>, explicit
+stage settings take precedence over shared defaults.</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>Pipeline</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pipeline with steps <code>[("select", selector), ("model", estimator)]</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="skselect.FeatureSelector" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">skselect.FeatureSelector</span>
+
+
+<a href="#skselect.FeatureSelector" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">FeatureSelector</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">importance_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shap"</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">scoring</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">n_repeats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">shadow_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="n">include_tentative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-14">    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-15">    <span class="n">early_stopping_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-16">    <span class="n">rfe_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0001</span><span class="p">,</span>
+</span><span id="__span-0-17">    <span class="n">fdr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-18">    <span class="n">knockoff_solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mvr"</span><span class="p">,</span>
+</span><span id="__span-0-19">    <span class="n">knockoff_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-20">    <span class="n">cpi_conditional_model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-21">    <span class="n">nan_strategy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-22">    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-23">    <span class="n">p_adjust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-24">    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-25">    <span class="n">val_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+</span><span id="__span-0-26">    <span class="n">min_features_to_select</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-0-27">    <span class="n">max_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-28">    <span class="n">enable_categorical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-29">    <span class="n">feature_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-30">    <span class="n">preserve_dataframe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-31">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-32">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-33"><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="sklearn.feature_selection.SelectorMixin">SelectorMixin</span></code>, <code><span title="sklearn.base.BaseEstimator">BaseEstimator</span></code></p>
+
+
+
+        <p>Unified, self-contained feature selector for XGBoost, LightGBM, and sklearn.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>estimator</code>
+            </td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Unfitted XGBoost, LightGBM, or scikit-learn estimator. Cloned via
+<code>sklearn.base.clone</code> so the passed instance is never mutated. When
+<code>None</code>, a regularized default model is created for <code>backend</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One of <code>"auto"</code>, <code>"gain"</code>, <code>"permutation"</code>, <code>"null_importance"</code>,
+<code>"rfe"</code>, <code>"boruta_shap"</code>, <code>"knockoffs"</code>, or <code>"cpi"</code>.
+When <code>"auto"</code>, uses <code>"cpi"</code> for <code>P &lt;= 80</code> features and an internal
+fast <code>gain -&gt; cpi</code> two-stage screen for <code>P &gt; 80</code> features.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>backend</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Backend used when <code>estimator is None</code>: <code>"auto"</code>, <code>"xgboost"</code>,
+<code>"lightgbm"</code>, or <code>"sklearn"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>task</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"classification"</code> or <code>"regression"</code>. Inferred automatically when
+<code>None</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>importance_type</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Importance metric for <code>null_importance</code>, <code>rfe</code>, <code>boruta_shap</code>,
+and <code>knockoffs</code>: <code>"shap"</code> (native zero-dependency TreeSHAP) or
+<code>"gain"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;shap&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scoring</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Higher-is-better metric for <code>permutation</code> and <code>rfe</code>. Defaults to
+<code>"neg_log_loss"</code> (classification) or <code>"neg_root_mean_squared_error"</code>
+(regression).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_iter</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of Monte Carlo rounds for <code>null_importance</code> and
+<code>boruta_shap</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>50</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_repeats</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of permutation repeats per feature for <code>permutation</code> and
+<code>cpi</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>quantile</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cutoff quantile for <code>null_importance</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>shadow_quantile</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Shadow importance quantile baseline for <code>boruta_shap</code> (<code>1.0</code> = max
+shadow importance; <code>0.99</code> = 99th percentile).</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_tentative</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether <code>boruta_shap</code> includes <code>"Tentative"</code> features in
+<code>support_</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>step</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> or <span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pruning step size for <code>rfe</code> (fraction in <code>(0, 1)</code> or integer count).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>early_stopping_rounds</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional early stopping patience per round in <code>rfe</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rfe_tolerance</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Parsimony tolerance for selecting the smallest <code>rfe</code> subset within
+<code>max_score - rfe_tolerance</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1e-4</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fdr</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target false discovery rate for <code>knockoffs</code> and BH-adjusted <code>cpi</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>knockoff_solver</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>In-house second-order Gaussian knockoff solver: <code>"mvr"</code>, <code>"sdp"</code>,
+or <code>"equi"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;mvr&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>knockoff_offset</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>1</code> for Knockoff+ or <code>0</code> for Knockoff. The estimated Gaussian
+feature distribution makes the FDR target approximate.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cpi_conditional_model</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> or <span title="sklearn.base.BaseEstimator">BaseEstimator</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Conditional model for <code>cpi</code>: <code>"auto"</code> (in-house SVD-GCV Ridge for
+clean numeric data, shallow tree fallback when NaNs/categoricals exist),
+<code>"ridge"</code>, <code>"tree"</code>, <code>"xgb"</code>, <code>"lgbm"</code>, <code>"sklearn"</code>, or a
+custom scikit-learn estimator.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>nan_strategy</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Strategy for <code>NaN</code> handling in <code>cpi</code>: <code>"auto"</code>,
+<code>"tree_fallback"</code>, or <code>"impute"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;auto&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Significance threshold for hypothesis tests (<code>permutation</code>,
+<code>boruta_shap</code>, and non-BH <code>cpi</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.05</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>p_adjust</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Multiple-testing correction (<code>"bh"</code>, <code>"bonferroni"</code>, or <code>"none"</code>).
+Defaults to <code>"bonferroni"</code> for <code>boruta_shap</code> and <code>"bh"</code> otherwise.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>threshold</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional explicit importance threshold override.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>val_fraction</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Internal validation split ratio when <code>X_val</code>/<code>y_val</code> are omitted in
+<code>rfe</code> and <code>cpi</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_features_to_select</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Minimum selected features guaranteed after fitting.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_features</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maximum selected features retained after fitting.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>enable_categorical</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Enable native categorical feature encoding and backend handling.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>feature_types</code>
+            </td>
+            <td>
+                  <code>sequence of str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit per-feature type markers (<code>"q"</code> or <code>"c"</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>preserve_dataframe</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, preserve Pandas / Polars DataFrame return type in
+<code>transform</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_jobs</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Outer parallelism worker count (inner estimators are locked to 1
+thread to prevent oversubscription).</p>
+              </div>
+            </td>
+            <td>
+                  <code>-1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>random_state</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Deterministic seed controlling all stochastic components.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="skselect.XGBFeatureSelector" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">skselect.XGBFeatureSelector</span>
+
+
+<a href="#skselect.XGBFeatureSelector" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">XGBFeatureSelector</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">importance_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shap"</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">scoring</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">n_repeats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">shadow_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">include_tentative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-14">    <span class="n">early_stopping_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-15">    <span class="n">rfe_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0001</span><span class="p">,</span>
+</span><span id="__span-0-16">    <span class="n">fdr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-17">    <span class="n">knockoff_solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mvr"</span><span class="p">,</span>
+</span><span id="__span-0-18">    <span class="n">knockoff_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-19">    <span class="n">cpi_conditional_model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-20">    <span class="n">nan_strategy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-21">    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-22">    <span class="n">p_adjust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-23">    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-24">    <span class="n">val_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+</span><span id="__span-0-25">    <span class="n">min_features_to_select</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-0-26">    <span class="n">max_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-27">    <span class="n">enable_categorical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-28">    <span class="n">feature_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-29">    <span class="n">preserve_dataframe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-30">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-31">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-32"><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="skselect.FeatureSelector (skselect.selector.FeatureSelector)" href="#skselect.FeatureSelector">FeatureSelector</a></code></p>
+
+
+
+        <p>Convenience <code>FeatureSelector</code> defaulting to the XGBoost backend.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="skselect.LGBMFeatureSelector" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">skselect.LGBMFeatureSelector</span>
+
+
+<a href="#skselect.LGBMFeatureSelector" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">LGBMFeatureSelector</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">importance_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shap"</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">scoring</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">n_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">n_repeats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">shadow_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">include_tentative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-14">    <span class="n">early_stopping_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-15">    <span class="n">rfe_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0001</span><span class="p">,</span>
+</span><span id="__span-0-16">    <span class="n">fdr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-0-17">    <span class="n">knockoff_solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mvr"</span><span class="p">,</span>
+</span><span id="__span-0-18">    <span class="n">knockoff_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-19">    <span class="n">cpi_conditional_model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-20">    <span class="n">nan_strategy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-21">    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-22">    <span class="n">p_adjust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-23">    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-24">    <span class="n">val_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+</span><span id="__span-0-25">    <span class="n">min_features_to_select</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-0-26">    <span class="n">max_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-27">    <span class="n">enable_categorical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-28">    <span class="n">feature_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-29">    <span class="n">preserve_dataframe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-30">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-31">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-32"><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="skselect.FeatureSelector (skselect.selector.FeatureSelector)" href="#skselect.FeatureSelector">FeatureSelector</a></code></p>
+
+
+
+        <p>Convenience <code>FeatureSelector</code> defaulting to the LightGBM backend.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="skselect.TwoStageFeatureSelector" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">skselect.TwoStageFeatureSelector</span>
+
+
+<a href="#skselect.TwoStageFeatureSelector" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">TwoStageFeatureSelector</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="n">stage1_method</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-0-4">    <span class="o">|</span> <span class="n">FeatureSelector</span> <span class="o">=</span> <span class="s2">"null_importance"</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">stage2_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">FeatureSelector</span> <span class="o">=</span> <span class="s2">"knockoffs"</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">stage1_estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">stage2_estimator</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">stage1_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">stage2_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-10">    <span class="n">stage1_keep_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
+</span><span id="__span-0-11">    <span class="n">min_stage1_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-0-12">    <span class="n">stage1_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-13">    <span class="n">stage2_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-14">    <span class="n">sample_split</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-15">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-16">    <span class="n">enable_categorical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-17">    <span class="n">feature_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-18">    <span class="n">preserve_dataframe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-19">    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-20">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-21"><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="sklearn.feature_selection.SelectorMixin">SelectorMixin</span></code>, <code><span title="sklearn.base.BaseEstimator">BaseEstimator</span></code></p>
+
+
+
+        <p>Chain a coarse filter (Stage 1) with a second selector (Stage 2).</p>
+<p>Supports mixing backends freely—for example, fast LightGBM <code>gain</code> or
+<code>null_importance</code> screening in Stage 1 followed by XGBoost <code>knockoffs</code>
+or <code>cpi</code> in Stage 2—and plugs directly into <code>sklearn.pipeline.Pipeline</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="skselect.make_collinear_synthetic" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">skselect.make_collinear_synthetic</span>
+
+
+<a href="#skselect.make_collinear_synthetic" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">make_collinear_synthetic</span><span class="p">(</span>
+</span><span id="__span-0-2">    <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1200</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="n">n_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="n">n_informative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-5">    <span class="n">n_redundant_collinear</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-6">    <span class="n">rho</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span>
+</span><span id="__span-0-7">    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"regression"</span><span class="p">,</span>
+</span><span id="__span-0-8">    <span class="n">noise_std</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+</span><span id="__span-0-9">    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-0-10"><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Generate synthetic data with true signals, collinear proxies, and noise.</p>
+<p>True causal signals include linear terms, smooth nonlinear terms
+(<code>sin(pi * x)</code>, <code>x**2 - 1</code>), and pairwise interactions. Redundant
+collinear features satisfy <code>X_red = rho * X_sig + sqrt(1 - rho**2) * eta</code>
+so that <code>Y _|_ X_red | X_sig</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./methods.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Methods">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Methods
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./benchmarks.html" class="md-footer__link md-footer__link--next" aria-label="Next: Benchmarks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Benchmarks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.footer","content.code.copy","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="./vendor/katex.min.js"></script>
+      
+        <script src="./javascripts/reader.js"></script>
+      
+    
+  </body>
+</html>

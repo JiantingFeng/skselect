@@ -1,0 +1,33 @@
+# skselect
+
+> Python feature selection for regression and classification in scikit-learn pipelines. Optional XGBoost and LightGBM backends. Source installation from the repository root works with Python 3.12+.
+
+Use `from skselect import select_features, make_selection_pipeline, FeatureSelector`. For exploration use `X_small, sel = select_features(X, y, return_selector=True, random_state=42)`. For evaluation put selection inside each training fold with `make_selection_pipeline(model, method="gain", random_state=42)`.
+
+The first positional argument to `FeatureSelector` is an estimator. Pass `method=` by keyword. Set `backend=` for reproducibility. The default `auto` method uses CPI through 80 features and a gain screen followed by CPI above 80. Permutation requires explicit `X_val` and `y_val`. Treat `fdr` as a target under assumptions. Compare `raw_support_` with `get_support()` when count limits are used. The pipeline defaults to at least one column.
+
+## Start here
+
+- [Overview](index.md) — A small example using a bundled dataset.
+- [Agent guide](agents.md) — Setup, return values, method routing and checks.
+- [Runnable recipes](quickstart.md) — CV, validation, data frames, two stages, reporting.
+- [Real data](real_data.md) — Four worked datasets and primary-source examples.
+- [Public API](api_reference.md) — Parameters, fitted attributes and methods.
+
+## Statistical methods and evidence
+
+- [Methods](methods.md) — Formulas, statistical assumptions and limitations.
+- [Benchmark design](benchmarks.md) — Power, mean FDP, uncertainty and runtime.
+- [References](references.md) — Source papers and implementation differences.
+- [BibTeX](references.bib) — Machine-readable bibliography.
+- [Run-level selection masks](downloads/replicates.jsonl) — Selected zero-based indices per trial.
+- [Benchmark results](downloads/benchmark_results.json) — Summary tables and versions.
+- [Example script](downloads/quickstart_demo.py) — Optional backends and data frames.
+
+## Complete guide
+
+- [English pages](llms-full.txt)
+
+## Optional
+
+- [中文入门](quickstart_zh.md) — Chinese translation of the quickstart.

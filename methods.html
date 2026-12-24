@@ -1,0 +1,1352 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="./real_data.html">
+      
+      
+        <link rel="next" href="./api_reference.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Methods - skselect</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+        <script src="./vendor/iframe-worker.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="./stylesheets/skselect.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <link rel="describedby" href="./llms.txt">
+  
+  <link rel="alternate" type="text/markdown" href="./methods.md">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./index.html" title="skselect" class="md-header__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            skselect
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Methods
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./index.html" class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./quickstart.html" class="md-tabs__link">
+        
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./real_data.html" class="md-tabs__link">
+        
+  
+  Real data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="methods.html" class="md-tabs__link">
+        
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./api_reference.html" class="md-tabs__link">
+        
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./benchmarks.html" class="md-tabs__link">
+        
+  
+  Benchmarks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./references.html" class="md-tabs__link">
+        
+  
+  References
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./agents.html" class="md-tabs__link">
+        
+  
+  For agents
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./index.html" title="skselect" class="md-nav__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    skselect
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./real_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Methods
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="methods.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Methods
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What counts as a false discovery?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What counts as a false discovery?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple testing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gain and attribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Permutation importance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#null" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Null importance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rfe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursive feature elimination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boruta" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boruta with shadow features
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knockoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gaussian knockoffs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gaussian knockoffs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fit-the-feature-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fit the feature distribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-pairing-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose the pairing strength
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#draw-copies-and-apply-the-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Draw copies and apply the filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conditional permutation importance
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conditional permutation importance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditional-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conditional models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paired" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Paired loss test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two stages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./api_reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./benchmarks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./references.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  References
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What counts as a false discovery?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What counts as a false discovery?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple testing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gain and attribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Permutation importance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#null" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Null importance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rfe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursive feature elimination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boruta" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boruta with shadow features
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knockoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gaussian knockoffs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gaussian knockoffs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fit-the-feature-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fit the feature distribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-pairing-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose the pairing strength
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#draw-copies-and-apply-the-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Draw copies and apply the filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conditional permutation importance
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conditional permutation importance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditional-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conditional models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paired" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Paired loss test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two stages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+  
+    <a class="sk-source" href="./methods.md">Markdown ↗</a>
+  
+  
+                  
+
+
+<h1 id="selection-methods">Selection methods<a class="headerlink" href="#selection-methods" title="Permanent link">&para;</a></h1>
+<p>Choose a method by the question you need to answer. A model may use a feature for prediction even if a correlated feature could replace it. A ranking, a subset with good validation performance and a set of statistical discoveries answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What the score measures</th>
+<th>Validation data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#gain"><code>gain</code></a></td>
+<td>Importance assigned by the fitted estimator</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#permutation"><code>permutation</code></a></td>
+<td>Drop in a chosen score after shuffling a column</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><a href="#null"><code>null_importance</code></a></td>
+<td>Importance relative to shuffled targets</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#rfe"><code>rfe</code></a></td>
+<td>Quality of a nested sequence of subsets</td>
+<td>Explicit or internal</td>
+</tr>
+<tr>
+<td><a href="#boruta"><code>boruta_shap</code></a></td>
+<td>Wins against shuffled shadow features</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#knockoffs"><code>knockoffs</code></a></td>
+<td>Contrast with a paired synthetic copy</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#cpi"><code>cpi</code></a></td>
+<td>Loss increase after a conditional perturbation</td>
+<td>Explicit or internal</td>
+</tr>
+</tbody>
+</table>
+<p><code>method="auto"</code> uses CPI for <span class="arithmatex">\(p\leq 80\)</span>. For <span class="arithmatex">\(p&gt;80\)</span>, it first ranks columns by gain, keeps <span class="arithmatex">\(\min(p,\max(30,\operatorname{round}(0.35p)))\)</span> candidates and runs CPI on them. The internal holdout is reserved before this screen. Use <a href="#stages">two explicit stages</a> to change the ratio or the selection models.</p>
+<h2 id="errors">What counts as a false discovery?<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<p>Suppose the rows of <span class="arithmatex">\((X,Y)\)</span> are independent draws, <span class="arithmatex">\(X\)</span> has <span class="arithmatex">\(p\)</span> columns and <span class="arithmatex">\(X_{-j}\)</span> contains every column except <span class="arithmatex">\(j\)</span>. One possible null hypothesis is conditional independence,</p>
+<div class="arithmatex">\[
+H_{0j}: Y \perp\!\!\!\perp X_j \mid X_{-j}.
+\]</div>
+<p>If a proxy is generated from a signal plus independent noise, its marginal association with the response may be strong even though it adds no information given the signal. Selecting that proxy counts as a false discovery under this definition. Finding all predictors related to the response is a different objective. None of these procedures establishes causality.</p>
+<p>For selected indices <span class="arithmatex">\(\widehat S\)</span> and null indices <span class="arithmatex">\(\mathcal H_0\)</span>, define</p>
+<div class="arithmatex">\[
+\operatorname{FDP}=\frac{|\widehat S\cap\mathcal H_0|}{\max(1,|\widehat S|)},
+\qquad
+\operatorname{FDR}=\mathbb E[\operatorname{FDP}].
+\]</div>
+<p>A single trial has one false discovery proportion. The <a href="benchmarks.html">benchmark</a> averages these proportions over independent generated datasets within a setting. An empty selection has FDP zero and, when signals exist, power zero.</p>
+<h3 id="multiple-testing">Multiple testing<a class="headerlink" href="#multiple-testing" title="Permanent link">&para;</a></h3>
+<p>Given ordered p-values <span class="arithmatex">\(p_{(1)}\leq\cdots\leq p_{(m)}\)</span>, Benjamini–Hochberg (BH) uses</p>
+<div class="arithmatex">\[
+p_{(k)}^{\mathrm{BH}}=\min\left(1,\min_{r\geq k}\frac{m}{r}p_{(r)}\right).
+\]</div>
+<p><code>p_adjust="bonferroni"</code> uses <span class="arithmatex">\(\min(1,mp_j)\)</span>, and <code>"none"</code> retains the raw value. BH requires valid null p-values and suitable dependence, such as independence or positive regression dependence on the null subset. Bonferroni requires valid individual tests. Neither correction repairs an invalid null model. See <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini &amp; Hochberg (1995)</a> and <a href="https://doi.org/10.1214/aos/1013699998">Benjamini &amp; Yekutieli (2001)</a>.</p>
+<blockquote>
+<p><strong>Check the mask before interpreting discoveries.</strong> <code>raw_support_</code> records the method's decision. <code>get_support()</code> includes requested lower and upper column counts. Forcing extra columns or truncating a discovery set can change its error properties.</p>
+</blockquote>
+<h2 id="gain">Gain and attribution<a class="headerlink" href="#gain" title="Permanent link">&para;</a></h2>
+<p>The gain score for a tree ensemble sums the objective improvements at nodes splitting on column <span class="arithmatex">\(j\)</span>,</p>
+<div class="arithmatex">\[
+I_j=\sum_t\sum_{v\in\mathcal V_t:\,j(v)=j}\Delta\mathcal L_v .
+\]</div>
+<p><code>gain</code> selects <span class="arithmatex">\(I_j&gt;\max(0,\tau)\)</span>, where <span class="arithmatex">\(\tau\)</span> defaults to the mean importance across all columns. XGBoost uses <code>total_gain</code>. LightGBM sums split gains. For histogram gradient boosting, the implementation reads fitted tree nodes and restores the input order when the model internally moves categorical columns first. The numerical scales depend on the learner.</p>
+<p>For methods accepting <code>importance_type="shap"</code>, XGBoost uses <code>pred_contribs=True</code> and LightGBM uses <code>pred_contrib=True</code>. Discard the bias column, reshape multiclass predictions into sample, class and feature axes and average absolute attributions,</p>
+<div class="arithmatex">\[
+I_j^{\mathrm{SHAP}}=\frac{1}{nC}\sum_{i=1}^n\sum_{c=1}^{C}|\phi_{icj}|.
+\]</div>
+<p>Here <span class="arithmatex">\(C=1\)</span> for regression and binary outputs. Other scikit-learn estimators use histogram split gain, <code>feature_importances_</code>, absolute coefficients scaled by column standard deviation, or a three-shuffle prediction-sensitivity score. Only the XGBoost and LightGBM paths compute native TreeSHAP. See <a href="references.html">references 3, 10, 11 and 15</a>.</p>
+<h2 id="permutation">Permutation importance<a class="headerlink" href="#permutation" title="Permanent link">&para;</a></h2>
+<p>For a higher-is-better validation score <span class="arithmatex">\(M\)</span>, shuffle column <span class="arithmatex">\(j\)</span> independently in each of <span class="arithmatex">\(R\)</span> repeats. Let <span class="arithmatex">\(X^{(j,r)}\)</span> denote the perturbed validation matrix.</p>
+<div class="arithmatex">\[
+\Delta_{jr}=M(\hat f,X,y)-M(\hat f,X^{(j,r)},y),\qquad
+I_j=\frac{1}{R}\sum_{r=1}^R\Delta_{jr}.
+\]</div>
+<p><code>importances_std_</code> is the sample standard deviation across repeats. Reusing the same validation rows does not create <span class="arithmatex">\(R\)</span> independent datasets. Unconditional shuffles can also produce unrealistic combinations of correlated inputs.</p>
+<ul>
+<li>For log loss and squared error, compute each row's average loss change across repeats and use the <a href="#paired">paired test</a>. With negative RMSE, score changes are in RMSE units, while the paired test uses squared losses.</li>
+<li>For binary <code>"roc_auc"</code> or a two-argument metric with at least ten validation rows, draw 120 paired bootstrap row samples, cycling through the stored permutations. Skip invalid draws. If <span class="arithmatex">\(B\)</span> scores are valid, the estimated tail fraction is <span class="arithmatex">\((1+\#\{b:\Delta_b^*\leq0\})/(1+B)\)</span>. This has limited resolution and is approximate.</li>
+<li>Other scorers use a one-sided t statistic over repeat differences. That describes variation from shuffling a fixed holdout. With only one repeat there is no repeat variance estimate and the fallback p-value is one.</li>
+</ul>
+<p>Keep columns above <code>threshold</code> (default zero) whose adjusted p-values are at most <code>alpha</code>. For a custom loss, use <a href="quickstart.html#validation">a negative scorer</a>. Background: <a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001)</a> and <a href="https://www.jmlr.org/papers/v20/18-760.html">Fisher et al. (2019)</a>.</p>
+<h2 id="null">Null importance<a class="headerlink" href="#null" title="Permanent link">&para;</a></h2>
+<p>Fit the original model to obtain <span class="arithmatex">\(I_j\)</span>. Refit a clone after each of <span class="arithmatex">\(K\)</span> independent target permutations to obtain <span class="arithmatex">\(I_j^{(k)}\)</span>. The selection rule and reported tail fraction are</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\tau_j &amp;= Q_u\!\left(I_j^{(1)},\ldots,I_j^{(K)}\right),\\
+\widehat S &amp;= \{j:I_j&gt;\max(\tau_j,10^{-12})\},\\
+p_j&amp;=\frac{1+\sum_{k=1}^K \mathbf{1}\{I_j^{(k)}\ge I_j\}}{K+1}.
+\end{aligned}
+\]</div>
+<p>Defaults are <span class="arithmatex">\(K=50\)</span> and <span class="arithmatex">\(u=0.95\)</span>. Selection uses the quantile. The tail fractions are unadjusted diagnostics. Shuffling the entire target removes associations with all predictors, so the reference distribution represents a global null. See <a href="https://doi.org/10.1093/bioinformatics/btq134">Altmann et al. (2010)</a>.</p>
+<h2 id="rfe">Recursive feature elimination<a class="headerlink" href="#rfe" title="Permanent link">&para;</a></h2>
+<p>Begin with all columns. At step <span class="arithmatex">\(k\)</span>, fit on the remaining subset <span class="arithmatex">\(A_k\)</span>, score it on validation rows, then remove the least important columns. A fractional <code>step</code> rounds the product of the fraction and the current width, with at least one removal. An integer step removes a fixed count. The final subset is the smallest visited one within the score tolerance <span class="arithmatex">\(\epsilon\)</span>,</p>
+<div class="arithmatex">\[
+k^\star\in\arg\min_{k:\,V_k\geq\max_\ell V_\ell-\epsilon}|A_k|.
+\]</div>
+<p><code>rfe_history_</code> contains feature counts, indices, validation scores and available best iterations. The repeated use of validation rows makes the peak score optimistic. Use an outer test fold for performance. See <a href="https://doi.org/10.1023/A:1012487302797">Guyon et al. (2002)</a>.</p>
+<h2 id="boruta">Boruta with shadow features<a class="headerlink" href="#boruta" title="Permanent link">&para;</a></h2>
+<p>Independently shuffle every column to create shadows. Shuffle the order of the <span class="arithmatex">\(2p\)</span> columns before training and undo that permutation when reading scores. At round <span class="arithmatex">\(k\)</span>, compare each original score with a quantile <span class="arithmatex">\(u_s\)</span> of the shadows, by default their maximum.</p>
+<div class="arithmatex">\[
+H_j=\sum_{k=1}^K\mathbf 1\!\left\{I^{(k)}_j&gt;
+\max(10^{-12},Q_{u_s}(I_{\rm shadow}^{(k)}))\right\}.
+\]</div>
+<p>Compare <span class="arithmatex">\(H_j\)</span> with <span class="arithmatex">\(B\sim\operatorname{Binomial}(K,1/2)\)</span>. Adjust the upper and lower tails separately, by default using Bonferroni. A small upper tail yields <code>Accepted</code>, a small lower tail yields <code>Rejected</code>, and the rest are <code>Tentative</code>. The upper tail takes precedence. <code>include_tentative=True</code> retains undecided columns.</p>
+<p>The binomial tail calculation is exact for that reference law. Reusing rows across rounds and competing against a maximum do not guarantee independent fair-coin wins. Interpret the labels as screening decisions. See <a href="https://doi.org/10.18637/jss.v036.i11">Kursa &amp; Rudnicki (2010)</a>.</p>
+<h2 id="knockoffs">Gaussian knockoffs<a class="headerlink" href="#knockoffs" title="Permanent link">&para;</a></h2>
+<p>A model-X knockoff <span class="arithmatex">\(\widetilde X\)</span> should be independent of the response conditional on <span class="arithmatex">\(X\)</span>, and the joint distribution of <span class="arithmatex">\((X,\widetilde X)\)</span> should be invariant to swapping any subset of feature pairs. The feature statistic must change sign for each swapped pair while leaving the others unchanged. These conditions are central to the <a href="https://arxiv.org/pdf/1610.02351#page=13">model-X guarantee</a>.</p>
+<h3 id="fit-the-feature-distribution">Fit the feature distribution<a class="headerlink" href="#fit-the-feature-distribution" title="Permanent link">&para;</a></h3>
+<p>For nonconstant standardized columns <span class="arithmatex">\(Z\)</span>, let <span class="arithmatex">\(R=Z^\top Z/n\)</span>. The off-diagonal correlation estimate uses adaptive thresholding inspired by <a href="https://doi.org/10.1198/jasa.2009.0101">Rothman et al. (2009)</a>,</p>
+<div class="arithmatex">\[
+\widehat\Sigma_{jk}=\operatorname{sign}(R_{jk})
+\max\left(0,|R_{jk}|-\frac{\tau^3}{\max(R_{jk}^2,10^{-12})}\right),
+\qquad \tau=\frac{2}{\sqrt n}.
+\]</div>
+<p>Set the diagonal to one. If needed, clip eigenvalues below <span class="arithmatex">\(10^{-3}\)</span> and rescale to a correlation matrix. Missing values are imputed from the training data. Categorical copies are rounded and clipped to valid codes.</p>
+<h3 id="choose-the-pairing-strength">Choose the pairing strength<a class="headerlink" href="#choose-the-pairing-strength" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(S=\operatorname{diag}(s)\)</span>. Positive semidefiniteness of the joint covariance requires <span class="arithmatex">\(S\succeq0\)</span> and <span class="arithmatex">\(2\widehat\Sigma-S\succeq0\)</span>.</p>
+<div class="arithmatex">\[
+G=\begin{pmatrix}
+\widehat\Sigma &amp; \widehat\Sigma-S \\
+\widehat\Sigma-S &amp; \widehat\Sigma
+\end{pmatrix}.
+\]</div>
+<ul>
+<li><code>"equi"</code> uses a common diagonal initialized from <span class="arithmatex">\(1.8\lambda_{\min}(\widehat\Sigma)\)</span>, clipped to <span class="arithmatex">\([10^{-4},0.99]\)</span> for multiple active columns.</li>
+<li><code>"sdp"</code> uses damped coordinate increases toward larger <span class="arithmatex">\(\sum_j s_j\)</span>. This is a heuristic without a global optimality certificate.</li>
+<li><code>"mvr"</code> uses the <a href="https://doi.org/10.1214/21-AOS2104">minimum variance-based reconstructability objective</a>. With <span class="arithmatex">\(M=2\widehat\Sigma-S\)</span>, the objective is</li>
+</ul>
+<div class="arithmatex">\[
+\operatorname{tr}(M^{-1})+\sum_j s_j^{-1}.
+\]</div>
+<p>The Sherman–Morrison identity gives an unconstrained update for coordinate <span class="arithmatex">\(j\)</span>. Writing <span class="arithmatex">\(d=(M^{-1})_{jj}\)</span> and <span class="arithmatex">\(c=\lVert M^{-1}e_j\rVert_2^2\)</span>, the variable part of the objective and its stationary update are</p>
+<div class="arithmatex">\[
+g(\delta)=\frac{c\,\delta}{1-d\delta}+\frac1{s_j+\delta},
+\qquad
+\delta^\star=\frac{1-s_j\sqrt{c}}{\sqrt{c}+d}.
+\]</div>
+<p>The implementation clips each step to preserve feasibility and uses at most 25 coordinate sweeps.</p>
+<h3 id="draw-copies-and-apply-the-filter">Draw copies and apply the filter<a class="headerlink" href="#draw-copies-and-apply-the-filter" title="Permanent link">&para;</a></h3>
+<p>With independent standard Gaussian noise <span class="arithmatex">\(V\)</span> and <span class="arithmatex">\(LL^\top=2S-S\widehat\Sigma^{-1}S\)</span>, draw</p>
+<div class="arithmatex">\[
+\widetilde Z=Z(I-\widehat\Sigma^{-1}S)+VL^\top .
+\]</div>
+<p>The sampler uses the symmetric square root <span class="arithmatex">\(L=Q\sqrt{D_+}Q^\top\)</span> of the conditional covariance, with negative numerical eigenvalues clipped to zero. The two factors of <span class="arithmatex">\(Q\)</span> cancel arbitrary eigenvector sign choices. This stabilizes a fixed random draw across linear algebra libraries. Small floating-point and learner differences may remain.</p>
+<p>Restore the original scales. Fit once on the randomly reordered augmented matrix and restore the original pair order. The contrast is <span class="arithmatex">\(W_j=|I_j|-|\widetilde I_j|\)</span>. For offset <span class="arithmatex">\(a\in\{0,1\}\)</span>, search the observed nonzero magnitudes <span class="arithmatex">\(\mathcal T=\{|W_j|: W_j\ne0\}\)</span>,</p>
+<div class="arithmatex">\[
+T_a=\min\left\{t\in\mathcal T:
+\frac{a+\#\{j:W_j\leq-t\}}{\max(1,\#\{j:W_j\geq t\})}\leq q\right\}.
+\]</div>
+<p>Select <span class="arithmatex">\(W_j\geq T_a\)</span>. With no admissible threshold, set <span class="arithmatex">\(T_a=+\infty\)</span> and select nothing. Write <span class="arithmatex">\(R\)</span> for the number selected and <span class="arithmatex">\(V\)</span> for the number of selected nulls. Under the required assumptions, the two filters target different error rates <a href="https://doi.org/10.1214/15-AOS1337">Barber &amp; Candès (2015)</a>.</p>
+<div class="arithmatex">\[
+\begin{aligned}
+a=1\quad &amp;\operatorname{FDR}=\mathbb E\left[\frac{V}{\max(1,R)}\right]\leq q,\\
+a=0\quad &amp;\operatorname{mFDR}=\mathbb E\left[\frac{V}{R+1/q}\right]\leq q.
+\end{aligned}
+\]</div>
+<p>The <a href="benchmarks.html#calibration">calibration table</a> reports both ratios for the offset-zero filter.</p>
+<p><strong>Why zero columns?</strong> With <span class="arithmatex">\(a=1\)</span>, the numerator is at least one. A nonempty raw result needs at least <span class="arithmatex">\(\lceil 1/q\rceil\)</span> discoveries. At <span class="arithmatex">\(q=0.05\)</span> that means at least 20 selected columns. It does not require 20 known true signals. Changing the offset changes the error criterion.</p>
+<p><strong>What the implementation can claim.</strong> The package estimates the feature distribution from the data. An estimated covariance, non-Gaussian dependence, categorical rounding and asymmetric learners can violate the ideal assumptions. The threshold is implemented directly, but finite-sample FDR control is not guaranteed for arbitrary inputs. See <a href="https://doi.org/10.1214/19-AOS1852">Robust inference with knockoffs</a>.</p>
+<h2 id="cpi">Conditional permutation importance<a class="headerlink" href="#cpi" title="Permanent link">&para;</a></h2>
+<p>Fit a predictor <span class="arithmatex">\(\hat f\)</span> on training rows. For each column <span class="arithmatex">\(j\)</span>, fit a second model <span class="arithmatex">\(\hat m_j\)</span> predicting <span class="arithmatex">\(X_j\)</span> from <span class="arithmatex">\(X_{-j}\)</span> on those same training rows. For a quantitative feature, form residuals on validation rows and shuffle them,</p>
+<div class="arithmatex">\[
+\begin{aligned}
+e_{ij}&amp;=x_{ij}-\hat m_j(x_{i,-j}),\\
+\widetilde x_{ij}^{(r)}&amp;=\hat m_j(x_{i,-j})+e_{\pi_r(i),j}.
+\end{aligned}
+\]</div>
+<p>Shuffling residuals relies on an adequate conditional mean and approximately exchangeable errors. In particular, changing variance across the conditioning variables can invalidate the approximation.</p>
+<h3 id="conditional-models">Conditional models<a class="headerlink" href="#conditional-models" title="Permanent link">&para;</a></h3>
+<p>For complete numeric predictors the default is ridge regression. Let <span class="arithmatex">\(A=UDV^\top\)</span> be the thin SVD of the centered conditioning matrix. Let <span class="arithmatex">\(z\)</span> be the centered <strong>feature being predicted</strong>, <span class="arithmatex">\(X_j\)</span>. For each candidate penalty <span class="arithmatex">\(\lambda\)</span> define <span class="arithmatex">\(h_k=d_k^2/(d_k^2+\lambda)\)</span>. The <a href="https://doi.org/10.1080/00401706.1979.10489751">GCV</a> criterion used to rank penalties is</p>
+<div class="arithmatex">\[
+\frac{\lVert z-U\operatorname{diag}(h)U^\top z\rVert_2^2}
+     {\max(10^{-6},n_{\rm train}-1-\sum_k h_k)^2}.
+\]</div>
+<p>The search covers 30 log-spaced penalties from <span class="arithmatex">\(10^{-4}\)</span> through <span class="arithmatex">\(10^3\)</span>. With missing or categorical conditioning columns, <code>"auto"</code> falls back to a shallow tree unless <code>nan_strategy="impute"</code> requests the ridge path. When <span class="arithmatex">\(X_j\)</span> itself is categorical, a shallow classifier estimates category probabilities and the method samples from them. Missing entries of the perturbed column stay in place.</p>
+<h3 id="paired">Paired loss test<a class="headerlink" href="#paired" title="Permanent link">&para;</a></h3>
+<p>Use squared error for regression and negative log probability for classification. Average changes over <span class="arithmatex">\(R\)</span> draws for each of <span class="arithmatex">\(m\)</span> validation rows before estimating variability.</p>
+<div class="arithmatex">\[
+d_{ij}=\frac1R\sum_{r=1}^R\ell(y_i,\hat f(\widetilde x_i^{(j,r)}))
+-\ell(y_i,\hat f(x_i)),\qquad
+t_j=\frac{\sqrt{m}\,\overline d_j}{s_{d,j}}.
+\]</div>
+<p>For positive means and nonzero sample standard deviation the one-sided p-value is <span class="arithmatex">\(1-F_{t_{m-1}}(t_j)\)</span>. Other cases receive one. <code>importances_std_</code> measures variation across validation rows here. With BH, compare the adjusted p-value to <code>fdr</code>. Other corrections use <code>alpha</code>. Importance must also exceed <code>threshold</code>, default zero.</p>
+<p>These p-values are approximate. A misspecified conditional model, dependence across rows or a predictor insensitive to a relevant column can distort inference. See <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/d60e14c19cd6e0fc38556ad29ac8fbc9-Abstract-Conference.html">Chamma et al. (2023)</a>. <a href="https://doi.org/10.1007/s10994-021-06030-6">Watson &amp; Wright (2021)</a> use a related knockoff-based construction under the same acronym.</p>
+<h2 id="stages">Two stages<a class="headerlink" href="#stages" title="Permanent link">&para;</a></h2>
+<p>Stage one builds a candidate set <span class="arithmatex">\(C\)</span>. Stage two tests or ranks only those columns and maps its results back to the original order. A discarded column cannot return. Conditioning on <span class="arithmatex">\(C\setminus\{j\}\)</span> can also change the null hypothesis compared with conditioning on all other columns.</p>
+<p>For second-stage knockoffs, <code>sample_split="auto"</code> assigns 35% of rows to screening and the rest to testing if <span class="arithmatex">\(n\geq300\)</span>. Smaller samples reuse rows unless you set an explicit fraction. With other second-stage methods, the default reuses training rows. For CPI, reserve an independent validation set before screening. Sample separation reduces one source of selection bias. It cannot restore omitted signals or repair an inaccurate conditional sampler. See <a href="https://doi.org/10.1214/18-AOS1755">Barber &amp; Candès (2019)</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./real_data.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Real data">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Real data
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./api_reference.html" class="md-footer__link md-footer__link--next" aria-label="Next: API reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                API reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.footer","content.code.copy","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="./vendor/katex.min.js"></script>
+      
+        <script src="./javascripts/reader.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1118 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="./index.html">
+      
+      
+        <link rel="next" href="./real_data.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Quickstart - skselect</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+        <script src="./vendor/iframe-worker.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="./stylesheets/skselect.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <link rel="describedby" href="./llms.txt">
+  
+  <link rel="alternate" type="text/markdown" href="./quickstart.md">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./index.html" title="skselect" class="md-header__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            skselect
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Quickstart
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./index.html" class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="quickstart.html" class="md-tabs__link">
+        
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./real_data.html" class="md-tabs__link">
+        
+  
+  Real data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./methods.html" class="md-tabs__link">
+        
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./api_reference.html" class="md-tabs__link">
+        
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./benchmarks.html" class="md-tabs__link">
+        
+  
+  Benchmarks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./references.html" class="md-tabs__link">
+        
+  
+  References
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./agents.html" class="md-tabs__link">
+        
+  
+  For agents
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./index.html" title="skselect" class="md-nav__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    skselect
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="quickstart.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install the package
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Reuse a selection on new rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Select within each fold
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Measure a score drop on validation data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correlated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Compare correlated features
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Preserve named columns and categories
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Combine two backends
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Inspect and plot the result
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./real_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./methods.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Methods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./api_reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./benchmarks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./references.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  References
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install the package
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Reuse a selection on new rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Select within each fold
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Measure a score drop on validation data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correlated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Compare correlated features
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Preserve named columns and categories
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Combine two backends
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Inspect and plot the result
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+  
+    <a class="sk-source" href="./quickstart.md">Markdown ↗</a>
+  
+  
+                  
+
+
+<h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h1>
+<p><a href="quickstart_zh.html">中文入门</a></p>
+<p>Each example runs independently. The first three need only the core installation. The remaining recipes identify the extras they use.</p>
+<h2 id="install">Install the package<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<p><strong>From a private release.</strong> Sign in to GitHub, open the repository's Releases tab and download the wheel. In a Python 3.12+ environment, install it with <code>python -m pip install ./skselect-0.1.0-py3-none-any.whl</code>. The separate <code>skselect-docs.zip</code> contains the offline site.</p>
+<p><strong>From source.</strong> Run the following commands in the project root.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1">uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-dev
+</span><span id="__span-0-2">uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>python
+</span></code></pre></div>
+<p>To run every recipe, replace the first command with <code>uv sync --locked --all-extras --no-dev</code>. In an existing environment use <code>python -m pip install .</code> or <code>python -m pip install '.[xgboost,lightgbm,dataframes,plotting]'</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Extra</th>
+<th>When to install it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xgboost</code> or <code>lightgbm</code></td>
+<td>Use that backend or native TreeSHAP</td>
+</tr>
+<tr>
+<td><code>dataframes</code></td>
+<td>Select columns in pandas and Polars tables</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>Call <code>plot_importance()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="select">1. Reuse a selection on new rows<a class="headerlink" href="#select" title="Permanent link">&para;</a></h2>
+<p>Set <code>return_selector=True</code> to keep the fitted selector. Use <code>transform</code> on held-out rows. This example explicitly requests regression because the diabetes dataset has integer-valued responses that could be interpreted as class labels.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+</span><span id="__span-1-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+</span><span id="__span-1-3"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">select_features</span>
+</span><span id="__span-1-4">
+</span><span id="__span-1-5"><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-1-6"><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</span><span id="__span-1-7"><span class="n">train_kept</span><span class="p">,</span> <span class="n">sel</span> <span class="o">=</span> <span class="n">select_features</span><span class="p">(</span>
+</span><span id="__span-1-8">    <span class="n">train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="s2">"gain"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"regression"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"sklearn"</span><span class="p">,</span>
+</span><span id="__span-1-9">    <span class="n">random_state</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">return_selector</span><span class="o">=</span><span class="kc">True</span>
+</span><span id="__span-1-10"><span class="p">)</span>
+</span><span id="__span-1-11"><span class="n">test_kept</span> <span class="o">=</span> <span class="n">sel</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
+</span><span id="__span-1-12"><span class="k">assert</span> <span class="n">train_kept</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">test_kept</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">sel</span><span class="o">.</span><span class="n">n_features_selected_</span>
+</span><span id="__span-1-13"><span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">selected_features_</span><span class="p">,</span> <span class="n">sel</span><span class="o">.</span><span class="n">get_support</span><span class="p">(</span><span class="n">indices</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</span></code></pre></div>
+<p>When no estimator is supplied, <code>backend="auto"</code> tries XGBoost, LightGBM and then scikit-learn's histogram gradient boosting estimator, in that order. Pin the backend, seed and data split when comparing runs.</p>
+<h2 id="pipeline">2. Select within each fold<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
+<p>The selector and final model can use different estimators. Here a ridge classifier ranks columns, and a separate pipeline standardizes the retained columns before logistic regression. The selector clones the ranking estimator.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+</span><span id="__span-2-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span><span class="p">,</span> <span class="n">RidgeClassifier</span>
+</span><span id="__span-2-3"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">cross_val_score</span>
+</span><span id="__span-2-4"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+</span><span id="__span-2-5"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+</span><span id="__span-2-6"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_selection_pipeline</span>
+</span><span id="__span-2-7">
+</span><span id="__span-2-8"><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-9"><span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>
+</span><span id="__span-2-10"><span class="n">pipe</span> <span class="o">=</span> <span class="n">make_selection_pipeline</span><span class="p">(</span>
+</span><span id="__span-2-11">    <span class="n">model</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">selector_estimator</span><span class="o">=</span><span class="n">RidgeClassifier</span><span class="p">(),</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">7</span>
+</span><span id="__span-2-12"><span class="p">)</span>
+</span><span id="__span-2-13"><span class="n">auc</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">,</span> <span class="n">error_score</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">)</span>
+</span><span id="__span-2-14"><span class="nb">print</span><span class="p">(</span><span class="n">auc</span><span class="p">)</span>
+</span><span id="__span-2-15"><span class="n">grid</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span>
+</span><span id="__span-2-16">    <span class="n">pipe</span><span class="p">,</span>
+</span><span id="__span-2-17">    <span class="p">{</span><span class="s2">"select__max_features"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="s2">"model__logisticregression__class_weight"</span><span class="p">:</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"balanced"</span><span class="p">]},</span>
+</span><span id="__span-2-18">    <span class="n">cv</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">,</span> <span class="n">error_score</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+</span><span id="__span-2-19"><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="__span-2-20"><span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">best_estimator_</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"select"</span><span class="p">]</span><span class="o">.</span><span class="n">selected_features_</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Use the <code>select__</code> and <code>model__</code> prefixes for tuning. Reserve a test set or outer cross-validation loop to evaluate the chosen configuration. The pipeline keeps at least one column by default, which can add a feature that failed the statistical cutoff.</p>
+<h2 id="validation">3. Measure a score drop on validation data<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
+<p><code>permutation</code> needs an explicit validation set. Higher scores must mean better predictions. Use a scorer name such as <code>"roc_auc"</code>, <code>"neg_log_loss"</code> or <code>"neg_root_mean_squared_error"</code>. To specify prediction type or loss direction, pass a scorer built with <code>make_scorer</code>.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+</span><span id="__span-3-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ridge</span>
+</span><span id="__span-3-3"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_scorer</span><span class="p">,</span> <span class="n">mean_absolute_error</span>
+</span><span id="__span-3-4"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+</span><span id="__span-3-5"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureSelector</span>
+</span><span id="__span-3-6">
+</span><span id="__span-3-7"><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-8"><span class="n">Xt</span><span class="p">,</span> <span class="n">Xv</span><span class="p">,</span> <span class="n">yt</span><span class="p">,</span> <span class="n">yv</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+</span><span id="__span-3-9"><span class="n">sel</span> <span class="o">=</span> <span class="n">FeatureSelector</span><span class="p">(</span>
+</span><span id="__span-3-10">    <span class="n">Ridge</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"permutation"</span><span class="p">,</span> <span class="n">n_repeats</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-3-11">    <span class="n">scoring</span><span class="o">=</span><span class="n">make_scorer</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">greater_is_better</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-3-12">    <span class="n">random_state</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
+</span><span id="__span-3-13"><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xt</span><span class="p">,</span> <span class="n">yt</span><span class="p">,</span> <span class="n">X_val</span><span class="o">=</span><span class="n">Xv</span><span class="p">,</span> <span class="n">y_val</span><span class="o">=</span><span class="n">yv</span><span class="p">)</span>
+</span><span id="__span-3-14"><span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">importances_</span><span class="p">,</span> <span class="n">sel</span><span class="o">.</span><span class="n">importances_std_</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The validation rows have influenced selection. Keep them separate from the final test set. Never pass the same validation rows to every outer fold. The <a href="methods.html#permutation">method guide</a> explains how the score affects the uncertainty calculation.</p>
+<h2 id="correlated">4. Compare correlated features<a class="headerlink" href="#correlated" title="Permanent link">&para;</a></h2>
+<p>Requires <code>xgboost</code>. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare CPI and Knockoff+ using the same training rows.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">XGBFeatureSelector</span><span class="p">,</span> <span class="n">make_collinear_synthetic</span>
+</span><span id="__span-4-2">
+</span><span id="__span-4-3"><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">make_collinear_synthetic</span><span class="p">(</span>
+</span><span id="__span-4-4">    <span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">n_informative</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-4-5">    <span class="n">n_redundant_collinear</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-4-6"><span class="p">)</span>
+</span><span id="__span-4-7"><span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cpi"</span><span class="p">,</span> <span class="s2">"knockoffs"</span><span class="p">):</span>
+</span><span id="__span-4-8">    <span class="n">sel</span> <span class="o">=</span> <span class="n">XGBFeatureSelector</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">fdr</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-4-9">    <span class="n">sel</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="mi">750</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">750</span><span class="p">],</span> <span class="n">X_val</span><span class="o">=</span><span class="n">X</span><span class="p">[</span><span class="mi">750</span><span class="p">:],</span> <span class="n">y_val</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="mi">750</span><span class="p">:])</span>
+</span><span id="__span-4-10">    <span class="n">chosen</span> <span class="o">=</span> <span class="n">sel</span><span class="o">.</span><span class="n">get_support</span><span class="p">(</span><span class="n">indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-4-11">    <span class="nb">print</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="p">[(</span><span class="n">j</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"feature_roles"</span><span class="p">][</span><span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">chosen</span><span class="p">])</span>
+</span></code></pre></div>
+<p>CPI evaluates held-out losses. Knockoffs uses only the training rows and may return an empty selection. With <code>knockoff_offset=1</code> and <code>fdr=0.10</code>, any nonempty discovery set must contain at least ten columns. This bound concerns discoveries, including false positives.</p>
+<h2 id="frames">5. Preserve named columns and categories<a class="headerlink" href="#frames" title="Permanent link">&para;</a></h2>
+<p>Requires <code>dataframes</code>. The selector stores training names and category mappings. Even if new columns arrive in another order, the output follows training order. A Polars <code>LazyFrame</code> is collected before fitting or transforming.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-5-2"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-5-3"><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-5-4"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureSelector</span>
+</span><span id="__span-5-5">
+</span><span id="__span-5-6"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-5-7"><span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+</span><span id="__span-5-8"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"signal"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"north"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+</span><span id="__span-5-9">        <span class="s2">"other"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">300</span><span class="p">))}</span>
+</span><span id="__span-5-10"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+</span><span id="__span-5-11"><span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)):</span>
+</span><span id="__span-5-12">    <span class="n">sel</span> <span class="o">=</span> <span class="n">FeatureSelector</span><span class="p">(</span>
+</span><span id="__span-5-13">        <span class="n">method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"sklearn"</span><span class="p">,</span> <span class="n">preserve_dataframe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-5-14">        <span class="n">min_features_to_select</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-5-15">    <span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="__span-5-16">    <span class="n">out</span> <span class="o">=</span> <span class="n">sel</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">frame</span><span class="p">[[</span><span class="s2">"other"</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">,</span> <span class="s2">"signal"</span><span class="p">]])</span>
+</span><span id="__span-5-17">    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="n">sel</span><span class="o">.</span><span class="n">selected_features_</span>
+</span><span id="__span-5-18">    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Preserving the original frame also preserves its category values and missing entries. Encoded numeric output represents unknown categories as <code>NaN</code>. If the final model needs imputation or encoding, add it to the prediction pipeline. For mixed NumPy arrays pass explicit types such as <code>feature_types=["q", "c", "q"]</code>.</p>
+<h2 id="stages">6. Combine two backends<a class="headerlink" href="#stages" title="Permanent link">&para;</a></h2>
+<p>Requires <code>xgboost</code> and <code>lightgbm</code>. LightGBM first keeps about 35% of the columns. XGBoost then measures their conditional importance. The last 300 rows are reserved for CPI and never enter the gain ranking.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">TwoStageFeatureSelector</span><span class="p">,</span> <span class="n">make_collinear_synthetic</span>
+</span><span id="__span-6-2">
+</span><span id="__span-6-3"><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">make_collinear_synthetic</span><span class="p">(</span><span class="n">n_features</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-6-4"><span class="n">sel</span> <span class="o">=</span> <span class="n">TwoStageFeatureSelector</span><span class="p">(</span>
+</span><span id="__span-6-5">    <span class="n">stage1_method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">stage1_backend</span><span class="o">=</span><span class="s2">"lightgbm"</span><span class="p">,</span> <span class="n">stage1_keep_ratio</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span>
+</span><span id="__span-6-6">    <span class="n">stage2_method</span><span class="o">=</span><span class="s2">"cpi"</span><span class="p">,</span> <span class="n">stage2_backend</span><span class="o">=</span><span class="s2">"xgboost"</span><span class="p">,</span>
+</span><span id="__span-6-7">    <span class="n">stage2_params</span><span class="o">=</span><span class="p">{</span><span class="s2">"fdr"</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">},</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+</span><span id="__span-6-8"><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="o">-</span><span class="mi">300</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">300</span><span class="p">],</span> <span class="n">X_val</span><span class="o">=</span><span class="n">X</span><span class="p">[</span><span class="o">-</span><span class="mi">300</span><span class="p">:],</span> <span class="n">y_val</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">300</span><span class="p">:])</span>
+</span><span id="__span-6-9"><span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">stage1_support_</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">sel</span><span class="o">.</span><span class="n">n_features_selected_</span><span class="p">)</span>
+</span><span id="__span-6-10"><span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">get_support</span><span class="p">()</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">sel</span><span class="o">.</span><span class="n">stage1_support_</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+</span></code></pre></div>
+<p>If the second method is Knockoffs and there are at least 300 training rows, <code>sample_split="auto"</code> gives roughly 35% of the rows to stage one and 65% to stage two. This split is independent of <code>stage1_keep_ratio</code>, which counts columns.</p>
+<h2 id="report">7. Inspect and plot the result<a class="headerlink" href="#report" title="Permanent link">&para;</a></h2>
+<p>Plotting requires <code>plotting</code>. Both <code>summary()</code> and <code>report()</code> work without pandas. The last line writes a PNG in the current directory.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+</span><span id="__span-7-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ridge</span>
+</span><span id="__span-7-3"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureSelector</span>
+</span><span id="__span-7-4">
+</span><span id="__span-7-5"><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-7-6"><span class="n">sel</span> <span class="o">=</span> <span class="n">FeatureSelector</span><span class="p">(</span><span class="n">Ridge</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">max_features</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="__span-7-7"><span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">top_n</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+</span><span id="__span-7-8"><span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</span><span id="__span-7-9"><span class="nb">print</span><span class="p">(</span><span class="s2">"Columns changed by count constraints"</span><span class="p">,</span> <span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">raw_support_</span> <span class="o">!=</span> <span class="n">sel</span><span class="o">.</span><span class="n">get_support</span><span class="p">())</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</span><span id="__span-7-10"><span class="n">ax</span> <span class="o">=</span> <span class="n">sel</span><span class="o">.</span><span class="n">plot_importance</span><span class="p">(</span><span class="n">top_n</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-7-11"><span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"importance.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Download the <a href="downloads/quickstart_demo.py">end-to-end example</a> or continue to the <a href="api_reference.html">API reference</a> and <a href="methods.html">method guide</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./real_data.html" class="md-footer__link md-footer__link--next" aria-label="Next: Real data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Real data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.footer","content.code.copy","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="./vendor/katex.min.js"></script>
+      
+        <script src="./javascripts/reader.js"></script>
+      
+    
+  </body>
+</html>
