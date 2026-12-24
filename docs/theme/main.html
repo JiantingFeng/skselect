@@ -14,5 +14,7 @@
   {% if page and page.url == "real_data.html" %}
     <script src="assets/real-data.js"></script>
     <script src="javascripts/folds.js"></script>
+  {% elif page and page.url == "benchmarks.html" %}
+    {% include "chart.html" %}
   {% endif %}
 {% endblock %}

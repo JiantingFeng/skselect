@@ -139,7 +139,7 @@ def make_selection_pipeline(
     random_state: int | None = None,
     **selector_kwargs: Any,
 ) -> Pipeline:
-    """Build a scikit-learn ``Pipeline`` with leak-free feature selection.
+    """Build a scikit-learn pipeline that fits selection within each training fold.
 
     Parameters
     ----------
@@ -156,8 +156,8 @@ def make_selection_pipeline(
     alpha : float, default=0.05
         Significance threshold for hypothesis tests.
     min_features_to_select : int, default=1
-        Safety floor guaranteeing at least one feature enters ``estimator``
-        during cross-validation or grid search.
+        Minimum number of columns requested for prediction. The default may
+        add a column even if the raw selection is empty.
     max_features : int, optional
         Upper cap on selected feature count.
     n_jobs : int, default=-1

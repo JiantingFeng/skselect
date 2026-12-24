@@ -476,9 +476,9 @@ def _extract_xgboost_shap(
 def _extract_xgboost_gain(model: Any, n_features: int) -> np.ndarray:
     """Extract dense total-gain importance vector from XGBoost booster.
 
-    Uses ``total_gain`` rather than per-split average ``gain`` so nonlinear
-    features requiring multiple splits are not penalized and scores align with
-    LightGBM and scikit-learn HistGradientBoosting gain definitions.
+    Summing gains across splits matches the aggregation used for LightGBM
+    and scikit-learn histogram gradient boosting. XGBoost's ``gain`` averages
+    over the splits involving a feature.
     """
     booster = model.get_booster()
     scores = booster.get_score(importance_type="total_gain")

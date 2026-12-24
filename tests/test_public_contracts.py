@@ -198,3 +198,22 @@ def test_sample_weights_follow_both_stages():
         random_state=1,
     ).fit(X, y, sample_weight=rng.uniform(0.5, 1.0, size=350))
     assert sel.get_support().shape == (8,)
+
+
+def test_readme_and_metadata_are_portable_to_pypi():
+    import tomllib
+    from pathlib import PurePosixPath
+    from urllib.parse import urlsplit
+
+    readme = (ROOT / "README.md").read_text()
+    urls = re.findall(r"\]\(([^)\s]+)\)", readme)
+    assert urls and all(urlsplit(url).scheme == "https" for url in urls)
+    assert "private release" not in readme.lower()
+    assert "python -m pip install skselect" in readme
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert {"Documentation", "Source", "Issues", "Changelog"} <= set(project["urls"])
+    for url in urls:
+        if url.startswith(project["urls"]["Documentation"]):
+            filename = PurePosixPath(urlsplit(url).path).name
+            if filename.endswith(".html"):
+                assert (ROOT / "docs" / filename.replace(".html", ".md")).is_file()

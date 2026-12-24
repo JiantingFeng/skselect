@@ -30,6 +30,9 @@ def stage_sources() -> None:
     copyfile(ROOT / "docs/references.bib", DOCS / "references.bib")
     for page in (ROOT / "docs").glob("*.md"):
         text = page.read_text()
+        if page.name == "index.md":
+            # The HTML template supplies the wordmark as the page heading.
+            text = text.replace("\n# skselect\n", "\n", 1)
         # GitHub supports explicit anchors. Zensical expects heading attributes.
         text = re.sub(
             r'^<a id="([\w-]+)"></a>\n\n(#+ .+)$', r"\2 {#\1}", text, flags=re.M
@@ -72,36 +75,50 @@ def prepare_assets() -> None:
         copyfile(MODULES / name / "LICENSE", vendor / f"{Path(name).name}-LICENSE.txt")
 
 
+def chart_counts(records: list[dict]) -> list[dict]:
+    """Count selected signal and proxy columns across the 12 paired seeds."""
+    counts: dict[tuple[float, str], list[int]] = {}
+    seeds: dict[tuple[float, str], set[int]] = {}
+    for r in records:
+        key = r["rho"], r["method"]
+        seen = seeds.setdefault(key, set())
+        if r["seed"] in seen:
+            raise ValueError(f"Duplicate seed for {key}")
+        seen.add(r["seed"])
+        values = counts.setdefault(key, [0] * 20)
+        for j in r["selected"]:
+            if j < 20:
+                values[j] += 1
+    if not seeds or any(len(s) != 12 for s in seeds.values()):
+        raise ValueError("Expected 12 complete runs per method and correlation")
+    return [
+        {"rho": rho, "method": method, "counts": values}
+        for (rho, method), values in counts.items()
+    ]
+
+
 def prepare_results() -> None:
-    """Store actual Suite A selection frequencies without runtime network requests."""
+    """Bundle selection counts and scripts for the online and offline guides."""
     downloads = DOCS / "downloads"
     downloads.mkdir(exist_ok=True)
     for path in RESULTS.iterdir():
         if path.suffix in {".json", ".csv", ".jsonl"}:
             copyfile(path, downloads / path.name)
-    copyfile(ROOT / "examples/quickstart_demo.py", downloads / "quickstart_demo.py")
-    copyfile(ROOT / "examples/real_data.py", downloads / "real_data.py")
+    for example in ("quickstart_demo.py", "real_data.py", "compare_gain.py"):
+        copyfile(ROOT / "examples" / example, downloads / example)
     copyfile(ROOT / "benchmarks/run_benchmark.py", downloads / "run_benchmark.py")
-    summary = json.loads((RESULTS / "benchmark_results.json").read_text())
-    rows = summary["collinearity_summary"]
-    counts = {(r["rho"], r["method"]): [0] * 20 for r in rows}
-    seeds: dict[tuple[float, str], set[int]] = {k: set() for k in counts}
-    for line in (RESULTS / "replicates.jsonl").read_text().splitlines():
-        record = json.loads(line)
-        if record["suite"] != "A":
-            continue
-        key = record["rho"], record["method"]
-        if record["seed"] in seeds[key]:
-            raise ValueError(f"Duplicate seed for {key}")
-        seeds[key].add(record["seed"])
-        for j in record["selected"]:
-            if j < 20:
-                counts[key][j] += 1
-    for row in rows:
-        key = row["rho"], row["method"]
-        if len(seeds[key]) != 12:
-            raise ValueError(f"Incomplete Suite A data for {key}")
-        row["counts"] = counts[key]
+    runs = map(json.loads, (RESULTS / "replicates.jsonl").read_text().splitlines())
+    paired = json.loads((RESULTS / "gain_synthetic.json").read_text())
+    rows = {
+        "sweep": chart_counts([r for r in runs if r["suite"] == "A"]),
+        "paired": chart_counts(
+            [
+                {"rho": r["rho"], "seed": r["seed"], "method": key, **details}
+                for r in paired
+                for key, details in r["methods"].items()
+            ]
+        ),
+    }
     (DOCS / "assets/benchmark-data.js").write_text(
         "window.skselectResults = " + json.dumps(rows, allow_nan=False) + ";\n"
     )
@@ -129,6 +146,8 @@ def export_markdown() -> None:
     for name in pages:
         text = (DOCS / name).read_text()
         text = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
+        if name == "index.md":
+            text = "# skselect\n\n" + text.lstrip()
         text = re.sub(r"^::: skselect\.(\w+)$", signature, text, flags=re.M)
         text = re.sub(
             r"^(#+ .+) \{#([\w-]+)\}$", r'<a id="\2"></a>\n\n\1', text, flags=re.M

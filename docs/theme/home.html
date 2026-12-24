@@ -1,0 +1,18 @@
+{% extends "main.html" %}
+{% block content %}
+<section class="sk-hero" aria-labelledby="sk-name">
+  <div class="sk-intro">
+    <div class="sk-kicker">Feature selection for Python</div>
+    <h1 id="sk-name">sk<span>select</span></h1>
+    <p>Select features for scikit-learn, XGBoost and LightGBM. In 12 simulations with highly correlated inputs, XGBoost’s average gain kept <strong>104 noisy copies</strong>. Conditional permutation importance kept <strong>3</strong> and recovered all 120 signals.</p>
+    <div class="sk-actions">
+      <a class="sk-primary" href="quickstart.html">Get started <span aria-hidden="true">→</span></a>
+      <a href="gain_comparison.html">Compare with gain</a>
+    </div>
+  </div>
+  {% include "chart.html" %}
+</section>
+<div class="sk-home-body">
+  {{ page.content }}
+</div>
+{% endblock %}

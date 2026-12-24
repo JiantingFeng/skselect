@@ -1,5 +1,8 @@
 // The ten signal columns are paired in order with proxies x10 through x19.
 const demo = document.querySelector("[data-lab]");
+if (demo.dataset.lab === "sweep") {
+  document.getElementById("sweep").nextElementSibling.after(demo);
+}
 const corr = demo.querySelector("select");
 const methods = demo.querySelectorAll("[data-method]");
 const chart = demo.querySelector(".sk-chart");
@@ -7,7 +10,7 @@ const summary = demo.querySelector(".sk-summary");
 
 function drawPairs() {
   const method = demo.querySelector('[aria-pressed="true"]').dataset.method;
-  const row = window.skselectResults.find(
+  const row = window.skselectResults[demo.dataset.lab].find(
     r => r.method === method && r.rho === Number(corr.value)
   );
   chart.replaceChildren();
@@ -22,9 +25,9 @@ function drawPairs() {
       <span>x${j}</span><b aria-hidden="true">x${j} · ${signal}/12<br>x${j+10} · ${proxy}/12</b>`;
     chart.append(pair);
   }
-  const pct = rate => (100 * rate).toFixed(1) + "%";
-  summary.innerHTML = `<span>Signals <strong>${pct(row.power_mean)}</strong></span>
-    <span>Proxies <strong>${pct(row.collinear_fpr_mean)}</strong></span>`;
+  const selected = start => row.counts.slice(start, start + 10).reduce((a, b) => a + b, 0);
+  summary.innerHTML = `<span>Signals <strong>${selected(0)}/120</strong></span>
+    <span>Proxies <strong>${selected(10)}/120</strong></span>`;
 }
 
 for (const button of methods) {

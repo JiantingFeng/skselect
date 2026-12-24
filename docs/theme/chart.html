@@ -1,0 +1,30 @@
+{% set sweep = page.url == "benchmarks.html" %}
+<figure class="sk-lab" data-lab="{{ 'sweep' if sweep else 'paired' }}">
+  <div class="sk-lab-head">
+    <h2>{{ 'Selection by method' if sweep else 'Signal or noisy copy?' }}</h2>
+    <label>ρ
+      <select aria-label="Correlation between a signal and its proxy">
+        <option>0.00</option><option>0.50</option><option>0.85</option>
+        <option>0.90</option><option selected>0.95</option>
+      </select>
+    </label>
+  </div>
+  <div class="sk-controls" role="group" aria-label="Selection method">
+    {% if sweep %}
+    <button type="button" data-method="gain" aria-pressed="true">Total gain</button>
+    <button type="button" data-method="knockoffs_plus" aria-pressed="false">Knockoff+</button>
+    <button type="button" data-method="boruta_shap" aria-pressed="false">Boruta</button>
+    {% else %}
+    <button type="button" data-method="native_gain" aria-pressed="false">Avg. gain</button>
+    <button type="button" data-method="total_gain" aria-pressed="false">Total gain</button>
+    <button type="button" data-method="matched_gain" aria-pressed="false" title="Highest average gain, same number of columns as CPI">Gain @ k</button>
+    {% endif %}
+    <button type="button" data-method="cpi" aria-pressed="{{ 'false' if sweep else 'true' }}">CPI</button>
+  </div>
+  <div class="sk-chart" role="group" aria-label="Selections per feature pair in 12 runs"></div>
+  <div class="sk-summary" aria-live="polite"></div>
+  <figcaption>12 runs · 10 pairs · {% if sweep %}<a href="#design">Study design</a>{% else %}<a href="gain_comparison.html#design">Same fitted model</a>{% endif %}</figcaption>
+  <noscript>Read the results table below for the comparison at ρ = 0.95.</noscript>
+</figure>
+<script src="assets/benchmark-data.js"></script>
+<script src="javascripts/demo.js"></script>

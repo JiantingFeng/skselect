@@ -4,7 +4,7 @@ Read [llms.txt](../llms.txt) to choose a page. The built site includes `llms-ful
 
 ## Before fitting
 
-1. Run `uv sync --locked --no-dev` at the root of the source tree, then use `uv run --no-sync python`. Add `--extra xgboost` or `--extra lightgbm` to the sync command if needed. In an existing environment, use `python -m pip install .`.
+1. Install with `python -m pip install skselect` or `uv add skselect`. To request a specific backend, use `"skselect[xgboost]"` or `"skselect[lightgbm]"`. No network access is needed to run the bundled example below after installation.
 2. Pass a dense, two-dimensional matrix or a table with unique column names and a one-dimensional target. Specify `task="regression"` for integer-valued regression targets. The selector encodes class labels internally.
 3. Keep test rows out of feature selection. Use `make_selection_pipeline` for evaluation, and `select_features` to explore a training set.
 4. Record the split, software versions, seed, `backend_`, `effective_method_`, selected names and assumptions. For two stages, read `stage1_.backend_` and `stage2_.backend_`.
@@ -45,6 +45,7 @@ print(sel.report(top_n=5))
 ## Inspect the evidence
 
 - [Public API](api_reference.md) covers parameters, attributes and return values.
+- [Paired gain comparisons](gain_comparison.md) distinguish average gain from total gain, match the selected column count and show held-out results for four datasets.
 - [Per-run results](../benchmarks/results/replicates.jsonl) use zero-based indices in `selected`. The per-run field `fdr` stores the false discovery proportion (FDP).
 - [Summary data](../benchmarks/results/benchmark_results.json) contain versions, means and Monte Carlo standard errors.
 - [References](references.md) explain how the implementation relates to the papers. [BibTeX](references.bib) is available for citation managers.

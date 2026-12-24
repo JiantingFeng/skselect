@@ -1,12 +1,9 @@
-"""Self-contained feature selection for scikit-learn, XGBoost, and LightGBM.
+"""Feature selection for scikit-learn, XGBoost and LightGBM.
 
-All statistical algorithms—native TreeSHAP aggregation, validation permutation
-importance, null importance, recursive feature elimination, Boruta-SHAP,
-second-order Gaussian knockoffs (pure-NumPy Adaptive Lasso generalized
-correlation thresholding with MVR/SDP/equi solvers), and conditional
-permutation importance (thin-SVD vectorized GCV Ridge and shallow tree
-conditional models)—are implemented in-house using only NumPy, SciPy, and
-scikit-learn.
+Use ``select_features`` to explore one training set or
+``make_selection_pipeline`` to fit selection inside cross-validation.
+The package implements its own Gaussian knockoff sampler and conditional
+permutation tests. XGBoost and LightGBM supply native TreeSHAP contributions.
 """
 
 from .convenience import make_selection_pipeline, select_features
@@ -14,7 +11,7 @@ from .pipeline import TwoStageFeatureSelector
 from .selector import FeatureSelector, LGBMFeatureSelector, XGBFeatureSelector
 from .synthetic import make_collinear_synthetic
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",

@@ -239,8 +239,8 @@ class FeatureSelector(SelectorMixin, BaseEstimator):
         ``None``.
     importance_type : str, default="shap"
         Importance metric for ``null_importance``, ``rfe``, ``boruta_shap``,
-        and ``knockoffs``: ``"shap"`` (native zero-dependency TreeSHAP) or
-        ``"gain"``.
+        and ``knockoffs``: ``"shap"`` or ``"gain"``. XGBoost and LightGBM
+        provide native TreeSHAP. Other estimators use their available scores.
     scoring : str or callable, optional
         Higher-is-better metric for ``permutation`` and ``rfe``. Defaults to
         ``"neg_log_loss"`` (classification) or ``"neg_root_mean_squared_error"``
@@ -294,7 +294,7 @@ class FeatureSelector(SelectorMixin, BaseEstimator):
         Internal validation split ratio when ``X_val``/``y_val`` are omitted in
         ``rfe`` and ``cpi``.
     min_features_to_select : int, default=0
-        Minimum selected features guaranteed after fitting.
+        Minimum number of selected features, capped by the input width.
     max_features : int, optional
         Maximum selected features retained after fitting.
     enable_categorical : bool, default=True

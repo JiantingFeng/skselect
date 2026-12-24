@@ -31,9 +31,9 @@ An empty set scores zero on all four metrics. Each cell reports the arithmetic m
 
 ## Correlation sweep
 
-Suite A uses 12 datasets at each of five correlations. Each has 1,000 training rows, 400 validation rows, 10 signals, 10 proxies and 60 noise columns. The scoring models are XGBoost regressors. Algorithms that need no validation data train on the 1,000 training rows only. The [home chart](index.md) uses individual selection counts from this suite.
+Suite A uses 12 datasets at each of five correlations. Each has 1,000 training rows, 400 validation rows, 10 signals, 10 proxies and 60 noise columns. The scoring models are XGBoost regressors. Algorithms that need no validation data train on the 1,000 training rows only. The chart here shows selections from Suite A. For a comparison using the same fitted trees, see [Beyond XGBoost gain](gain_comparison.md).
 
-At $\rho=0.95$, gain and CPI both retained all ten signals in these runs. CPI selected fewer proxies, but some other noise columns also survived. Its mean FDP exceeded the 0.10 target. Knockoff+ had a lower mean FDP and missed more signals. These comparisons describe this design, with substantial Monte Carlo uncertainty.
+At $\rho=0.95$, total gain and CPI both retained all ten signals in these runs. CPI selected fewer proxies, but some independent noise columns also survived. Its mean FDP exceeded the 0.10 target. Knockoff+ had a lower mean FDP and missed more signals. These comparisons describe this design, with substantial Monte Carlo uncertainty.
 
 <!-- sweep -->
 
@@ -56,7 +56,7 @@ The ± values are pointwise Monte Carlo standard errors across 12 datasets, $s/\
 
 ### A paired comparison
 
-For each of the 12 datasets at $\rho=0.95$, subtract the proxy selection rate for gain from the rate for CPI. Each difference uses the same signal, proxy and noise draws for both methods. A negative difference favors CPI for this particular objective.
+For each of the 12 datasets at $\rho=0.95$, subtract the proxy selection rate for total gain from the rate for CPI. Each difference uses the same signal, proxy and noise draws for both methods. A negative difference favors CPI for this particular objective.
 
 <!-- paired -->
 
@@ -149,7 +149,7 @@ Suite C uses one draw per size at $\rho=0.90$ and seed 2026. Column headers give
 
 ## Reproduce the study
 
-The suite records 600 fits in A, 120 in A2, 240 in B and 30 in C. This counts calls to a selector's `fit`, which may train multiple internal models. Within A and A2 the first ten columns are signals. Within B the first twelve are signals. In every suite the remaining columns up to zero-based index 19 are proxies, and noise starts at index 20.
+The suite records 600 fits in A, 120 in A2, 240 in B and 30 in C. This counts calls to a selector's `fit`, which may train multiple internal models. Within A, A2 and C the first ten columns are signals. Within B the first twelve are signals. In every suite the remaining columns through zero-based index 19 are proxies, and noise starts at index 20.
 
 `knockoffs_plus` is a report label for `method="knockoffs", knockoff_offset=1`. The plain `knockoffs` rows use offset zero. `two_stage_cpi` runs a null-importance screen, while `two_stage_knockoffs` starts with gain. Both keep 35% of columns before stage two. Suite A varies the tree count by method. Use A2 for comparisons with matched boosting rounds.
 

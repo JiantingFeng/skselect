@@ -8,16 +8,19 @@ Each example runs independently. The first three need only the core installation
 
 ## Install the package
 
-**From a private release.** Sign in to GitHub, open the repository's Releases tab and download the wheel. In a Python 3.12+ environment, install it with `python -m pip install ./skselect-0.1.0-py3-none-any.whl`. The separate `skselect-docs.zip` contains the offline site.
-
-**From source.** Run the following commands in the project root.
+In a Python 3.12+ environment, install [skselect from PyPI](https://pypi.org/project/skselect/).
 
 ```bash
-uv sync --locked --no-dev
-uv run --no-sync python
+python -m pip install skselect
 ```
 
-To run every recipe, replace the first command with `uv sync --locked --all-extras --no-dev`. In an existing environment use `python -m pip install .` or `python -m pip install '.[xgboost,lightgbm,dataframes,plotting]'`.
+For all seven recipes, install the optional dependencies.
+
+```bash
+python -m pip install "skselect[xgboost,lightgbm,dataframes,plotting]"
+```
+
+The [GitHub release](https://github.com/JiantingFeng/skselect/releases/latest) includes a wheel, source archive and offline guide. Extract `skselect-docs.zip` and open `index.html` to read the guide without a connection.
 
 | Extra | When to install it |
 | --- | --- |
@@ -47,7 +50,7 @@ assert train_kept.shape[1] == test_kept.shape[1] == sel.n_features_selected_
 print(sel.selected_features_, sel.get_support(indices=True))
 ```
 
-When no estimator is supplied, `backend="auto"` tries XGBoost, LightGBM and then scikit-learn's histogram gradient boosting estimator, in that order. Pin the backend, seed and data split when comparing runs.
+When no estimator is supplied, `backend="auto"` tries XGBoost first, then LightGBM, then scikit-learn's histogram gradient boosting estimator. Fix the backend, seed and split when comparing runs. See [Beyond XGBoost gain](gain_comparison.md) for a worked comparison at the same column count.
 
 <a id="pipeline"></a>
 

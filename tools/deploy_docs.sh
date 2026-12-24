@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Update the private docs branch without changing the checkout or rewriting history.
+# Mirror the website and its Markdown pages without rewriting branch history.
 set -euo pipefail
 site=$(cd "$1" && pwd)
 test -f "$site/index.html"
@@ -10,12 +10,13 @@ test -n "$GITHUB_SHA"
 current=$(git ls-remote origin refs/heads/main | cut -f1)
 if [[ "$current" != "$GITHUB_SHA" ]]; then
   echo "A newer main commit is available. Skipping this deployment."
+  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then echo "outdated=true" >> "$GITHUB_OUTPUT"; fi
   exit 0
 fi
 
 cp "$site/index.md" "$site/README.md"
 printf '\n## Documentation\n\n' >> "$site/README.md"
-printf '[Quickstart](quickstart.md) · [Real data](real_data.md) · [Methods](methods.md) · [API](api_reference.md) · [Benchmarks](benchmarks.md) · [References](references.md) · [For agents](agents.md)\n' >> "$site/README.md"
+printf '[Interactive site](https://jiantingfeng.github.io/skselect/) · [Quickstart](quickstart.md) · [Gain comparison](gain_comparison.md) · [Real data](real_data.md) · [Methods](methods.md) · [API](api_reference.md) · [Benchmarks](benchmarks.md) · [References](references.md) · [For agents](agents.md)\n' >> "$site/README.md"
 printf '%s\n' "$GITHUB_SHA" > "$site/source-revision.txt"
 
 parent=()

@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from benchmark_tables import GUIDE, render
+from benchmark_tables import COMPARISON, GUIDE, render
 
 import skselect
 
@@ -28,6 +28,9 @@ class Page(HTMLParser):
             link = values.get(key)
             if not link:
                 continue
+            if tag == "link" and values.get("rel") == "canonical":
+                assert link.startswith("https://jiantingfeng.github.io/skselect/")
+                continue
             if urlsplit(link).scheme:
                 if tag in {"script", "img", "link"} and not link.startswith("data:"):
                     raise ValueError(f"Offline site has a remote asset: {link}")
@@ -38,9 +41,12 @@ class Page(HTMLParser):
 
 
 def main() -> None:
-    assert GUIDE.read_text() == render(), "Run python tools/benchmark_tables.py"
+    for page in (GUIDE, COMPARISON):
+        assert page.read_text() == render(page), "Run python tools/benchmark_tables.py"
     pages = {p: Page(p) for p in SITE.glob("*.html") if p.name != "404.html"}
-    assert len(pages) == 9, sorted(pages)
+    assert {p.stem for p in pages} == {
+        p.stem for p in (SITE.parent / "docs").glob("*.md")
+    }
     for path, page in pages.items():
         assert page.markdown and Path(page.markdown) == path.with_suffix(
             ".md"

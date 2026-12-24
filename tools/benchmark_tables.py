@@ -1,4 +1,4 @@
-"""Refresh the four machine-derived tables in the benchmark guide."""
+"""Regenerate the tables in the benchmark and paired comparison guides."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs/benchmarks.md"
+COMPARISON = ROOT / "docs/gain_comparison.md"
 
 
 def paired_proxy_difference() -> str:
@@ -100,14 +101,77 @@ def tables() -> dict[str, str]:
     }
 
 
-def render() -> str:
-    body = GUIDE.read_text()
-    for key, table in tables().items():
+def gain_tables() -> dict[str, str]:
+    """Use all paired runs, including predictions made after an empty selection."""
+    records = json.loads((ROOT / "benchmarks/results/gain_synthetic.json").read_text())
+    real = json.loads((ROOT / "benchmarks/results/gain_real.json").read_text())
+    names = {
+        "native_gain": "Avg. gain",
+        "total_gain": "Total gain",
+        "matched_gain": "Gain @ k",
+        "cpi": "CPI",
+        "full_gain": "Gain, all rows",
+    }
+    synth = [
+        "| Rule | Signals | Proxies | Noise | Empirical FDR |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    sweep = [
+        "| ρ | Avg. gain | Total gain | Gain @ k | CPI | Gain, all rows |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for rho in sorted({r["rho"] for r in records}):
+        group = [r for r in records if r["rho"] == rho]
+        row = [f"{rho:.2f}"]
+        for key, label in names.items():
+            selections = [r["methods"][key] for r in group]
+            s, p, n = (
+                sum(r[k] for r in selections) for k in ("signals", "proxies", "noise")
+            )
+            row.append(f"{s / len(group):.2f} / {p / len(group):.2f}")
+            if rho == 0.95:
+                fdr = statistics.mean(
+                    (r["proxies"] + r["noise"]) / max(1, len(r["selected"]))
+                    for r in selections
+                )
+                synth.append(f"| {label} | {s} | {p} | {n} | {fdr:.3f} |")
+        sweep.append("| " + " | ".join(row) + " |")
+    data = [
+        "| Rule | Diabetes RMSE | Wisconsin AUC | Sonar AUC | Ozone RMSE |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for key, label in (
+        ("all", "All columns"),
+        ("native_gain", "Avg. gain"),
+        ("total_gain", "Total gain"),
+        ("rfe", "RFE"),
+        ("null_importance", "Null importance"),
+        ("boruta_shap", "Boruta-SHAP"),
+        ("cpi", "CPI"),
+    ):
+        row = [label]
+        for dataset in real:
+            scores = [fold["methods"][key] for fold in dataset["folds"]]
+            average = statistics.mean(f["score"] for f in scores)
+            width = statistics.mean(len(f["selected"]) for f in scores)
+            digits = 4 if dataset["metric"] == "auc" else 2
+            row.append(f"{average:.{digits}f} / {width:.1f}")
+        data.append("| " + " | ".join(row) + " |")
+    return {
+        "gain-synthetic": "\n".join(synth),
+        "gain-sweep": "\n".join(sweep),
+        "gain-real": "\n".join(data),
+    }
+
+
+def render(guide: Path = GUIDE) -> str:
+    body = guide.read_text()
+    for key, table in (tables() if guide == GUIDE else gain_tables()).items():
         marker = f"<!-- {key} -->"
         end = f"<!-- /{key} -->"
         if body.count(marker) != 1:
             raise ValueError(
-                f"Missing or duplicate table marker in {GUIDE.name}: {key}"
+                f"Missing or duplicate table marker in {guide.name}: {key}"
             )
         body = re.sub(
             f"{marker}(?:.*?{end})?", f"{marker}\n\n{table}\n\n{end}", body, flags=re.S
@@ -116,4 +180,5 @@ def render() -> str:
 
 
 if __name__ == "__main__":
-    GUIDE.write_text(render())
+    for page in (GUIDE, COMPARISON):
+        page.write_text(render(page))

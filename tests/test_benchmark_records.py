@@ -99,3 +99,78 @@ def test_folds_match_reported_scores_and_unforced_counts():
             for fold in folds:
                 assert len(fold["selected"]) == max(1, fold["raw_count"])
                 assert fold["n_train"] + fold["n_test"] <= dataset["n"]
+
+
+def test_gain_comparison_uses_matched_width_and_measured_counts():
+    runs = json.loads((RESULTS / "gain_synthetic.json").read_text())
+    assert len(runs) == 60
+    expected = {
+        (rho, 1000 * round(100 * rho) + i)
+        for rho in (0.0, 0.5, 0.85, 0.9, 0.95)
+        for i in range(12)
+    }
+    assert {(r["rho"], r["seed"]) for r in runs} == expected
+    for run in runs:
+        choices = run["methods"]
+        assert choices.keys() == {
+            "native_gain",
+            "total_gain",
+            "matched_gain",
+            "cpi",
+            "full_gain",
+        }
+        assert len(choices["matched_gain"]["selected"]) == len(
+            choices["cpi"]["selected"]
+        )
+        for result in choices.values():
+            selected = set(result["selected"])
+            assert selected <= set(range(80))
+            assert len(selected) == len(result["selected"])
+            assert result["signals"] == len(selected.intersection(range(10)))
+            assert result["proxies"] == len(selected.intersection(range(10, 20)))
+            assert result["noise"] == len(selected.intersection(range(20, 80)))
+
+    for key in ("cpi", "native_gain", "matched_gain"):
+        cases = [r["methods"][key] for r in runs if r["rho"] == 0.95]
+        counts = [sum(r[k] for r in cases) for k in ("signals", "proxies", "noise")]
+        formatted = "| " + " | ".join(map(str, counts)) + " |"
+        for page in ("docs/index.md", "README.md"):
+            markdown = (RESULTS.parents[1] / page).read_text()
+            assert formatted in markdown.replace("**", "")
+
+
+def test_gain_comparison_uses_all_real_folds():
+    datasets = json.loads((RESULTS / "gain_real.json").read_text())
+    baseline = json.loads((RESULTS / "real_data.json").read_text())
+    originals = {d["dataset"]: d for d in baseline}
+    assert [d["dataset"] for d in datasets] == [
+        "diabetes",
+        "wisconsin",
+        "sonar",
+        "ozone",
+    ]
+    for ds in datasets:
+        ref = originals[ds["dataset"]]
+        assert len(ds["folds"]) == 5
+        for i, fold in enumerate(ds["folds"]):
+            original = ref["results"][0]["folds"][i]
+            for key in ("n_train", "n_test", "fold"):
+                assert fold[key] == original[key]
+            assert fold["methods"].keys() == {
+                "all",
+                "native_gain",
+                "total_gain",
+                "rfe",
+                "null_importance",
+                "boruta_shap",
+                "cpi",
+            }
+            names = fold["methods"]["all"]["selected"]
+            assert len(names) == ref["p"]
+            for row in fold["methods"].values():
+                assert set(row["selected"]) <= set(names)
+                assert row["score"] >= 0
+                if ds["metric"] == "auc":
+                    assert row["score"] <= 1
+                    if not row["selected"]:
+                        assert row["score"] == 0.5

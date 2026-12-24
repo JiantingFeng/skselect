@@ -1,60 +1,67 @@
-# skselect
+# ![skselect mark](https://raw.githubusercontent.com/JiantingFeng/skselect/main/assets/icon.svg) skselect
 
-Feature selection for scikit-learn pipelines, XGBoost and LightGBM. Fit a selector on training data, inspect each column's score, and reuse the same columns on new rows. Classification and regression share one interface.
+[![PyPI](https://img.shields.io/pypi/v/skselect?logo=pypi&logoColor=white&labelColor=17213f&color=da3d20)](https://pypi.org/project/skselect/)
+[![Tested on Python 3.12 to 3.15](https://img.shields.io/badge/Python-3.12%E2%80%933.15-4755ba?logo=python&logoColor=white&labelColor=17213f)](https://github.com/JiantingFeng/skselect/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/JiantingFeng/skselect/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&labelColor=17213f&color=4755ba)](https://github.com/JiantingFeng/skselect/actions/workflows/ci.yml)
+[![Documentation](https://img.shields.io/badge/docs-quickstart-da3d20?logo=githubpages&logoColor=white&labelColor=17213f)](https://jiantingfeng.github.io/skselect/quickstart.html)
+[![License](https://img.shields.io/badge/license-Apache--2.0-4755ba?labelColor=17213f)](https://github.com/JiantingFeng/skselect/blob/main/LICENSE)
 
-[Quickstart](docs/quickstart.md) · [Real data](docs/real_data.md) · [Methods](docs/methods.md) · [API reference](docs/api_reference.md) · [Benchmarks](docs/benchmarks.md) · [References](docs/references.md) · [For agents](llms.txt) · [中文入门](docs/quickstart_zh.md)
+**Select features inside a scikit-learn pipeline.** Compare correlated columns, choose a subset on validation data, or check which features survive when you shuffle the target. Use scikit-learn alone or bring an XGBoost or LightGBM estimator.
 
-## Install from a private release
+[Documentation](https://jiantingfeng.github.io/skselect/) · [Gain comparison](https://jiantingfeng.github.io/skselect/gain_comparison.html) · [API](https://jiantingfeng.github.io/skselect/api_reference.html) · [Real data](https://jiantingfeng.github.io/skselect/real_data.html) · [For agents](https://jiantingfeng.github.io/skselect/llms.txt) · [中文入门](https://jiantingfeng.github.io/skselect/quickstart_zh.html)
 
-Download the wheel from the repository's **Releases** tab. In an active Python 3.12+ environment, run the following command from the download directory.
+## When a high gain score is misleading
+
+Imagine a measurement and a noisy copy of it. A tree may split on both. Does the copy still help once the original is known?
+
+In a paired synthetic experiment, we gave XGBoost 10 signal columns, 10 correlated copies (ρ = 0.95) and 60 noise columns. Across 12 datasets, conditional permutation importance (CPI) retained **120 of 120 signals and only 3 of 120 copies**. Keeping the same number of top-ranked columns by XGBoost's average split gain recovered 81 signals and retained 62 copies.
+
+| Selection rule | Signals retained | Copies retained | Noise retained |
+| --- | ---: | ---: | ---: |
+| XGBoost gain, mean cutoff | 119 | 104 | 28 |
+| XGBoost gain, same column count as CPI | 81 | 62 | 0 |
+| CPI, BH target 0.10 | 120 | 3 | 20 |
+
+CPI used 400 validation rows in addition to the 1,000 training rows. Its empirical false discovery rate was 0.142, above the target. On real data, the best choice depends on your objective. For example, recursive elimination reduced mean held-out RMSE on the ozone dataset from 5.95 with gain to 5.11, while retaining more columns. [See the paired results, all four datasets and limitations](https://jiantingfeng.github.io/skselect/gain_comparison.html).
+
+## Install
+
+Requires Python 3.12 or later.
 
 ```bash
-python -m pip install ./skselect-0.1.0-py3-none-any.whl
+python -m pip install skselect
 ```
 
-For the interactive guide, extract `skselect-docs.zip` and open `index.html`. No web server or public package index is required to read the guide.
-
-## Install from source
-
-Run these commands in the project root. The core requires Python 3.12+, NumPy, SciPy and scikit-learn. Parallel execution uses joblib and threadpoolctl installed with scikit-learn. Selection algorithms are implemented in the package. XGBoost and LightGBM supply their own TreeSHAP scores.
+The core uses NumPy, SciPy and scikit-learn. Choose extras for optional backends, DataFrames and plots.
 
 ```bash
-uv sync --locked --no-dev
-uv run --no-sync python
+python -m pip install "skselect[xgboost,lightgbm,dataframes,plotting]"
 ```
 
-In an existing virtual environment, choose the core installation or add optional backends, table support and plotting.
+## Select columns and reuse the result
 
-```bash
-python -m pip install .
-# Or, for all optional features
-python -m pip install '.[xgboost,lightgbm,dataframes,plotting]'
-```
-
-## Select columns
-
-This example uses only the core dependencies. Six columns generate the response, six are correlated proxies and eighteen are noise.
+This example runs with the core installation. Fit on training rows, then transform new rows with the same selector.
 
 ```python
 from skselect import make_collinear_synthetic, select_features
 
-X, y, meta = make_collinear_synthetic(
-    n_samples=800, n_features=30, n_informative=6,
+X, y, _ = make_collinear_synthetic(
+    n_samples=1000, n_features=30, n_informative=6,
     n_redundant_collinear=6, rho=0.9, random_state=42,
 )
-X_selected, selector = select_features(
-    X, y, backend="sklearn", return_selector=True, random_state=42,
+X_train, selector = select_features(
+    X[:800], y[:800], backend="sklearn", return_selector=True, random_state=42,
 )
-print(X.shape, X_selected.shape)
+X_test = selector.transform(X[800:])
 print(selector.selected_features_)
 print(selector.report(top_n=8))
 ```
 
-With the locked toolchain this returns a matrix of shape `(800, 6)` with `x0` through `x5`. The default `method="auto"` uses conditional permutation importance (CPI) for up to 80 columns. For wider inputs it screens by importance before CPI. Set `backend` and `random_state` for reproducibility across installations.
+The default `method="auto"` uses CPI for up to 80 columns. For wider inputs it ranks columns first, then applies CPI to the candidates. Set the backend and seed explicitly when comparing runs.
 
-## Evaluate a model
+## Evaluate a pipeline
 
-Fit the selector inside each training fold. Selecting on the full dataset before cross-validation would expose held-out labels to the selector.
+Fitting the selector before cross-validation would expose the validation labels. Put it inside each training fold instead.
 
 ```python
 from sklearn.datasets import load_breast_cancer
@@ -67,43 +74,29 @@ from skselect import make_selection_pipeline
 X, y = load_breast_cancer(return_X_y=True)
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 pipe = make_selection_pipeline(model, method="gain", backend="sklearn", random_state=7)
-print(cross_val_score(pipe, X, y, cv=3, scoring="roc_auc"))
+print(cross_val_score(pipe, X, y, cv=3, scoring="roc_auc", error_score="raise"))
 ```
+
+The pipeline keeps at least one column by default. Compare `raw_support_` with `get_support()` to identify any column added by this minimum.
 
 ## Choose a method
 
-| Goal | Entry point | What to check |
+| Goal | Method | What to check |
 | --- | --- | --- |
-| Screen columns quickly | `gain` | The score depends on the estimator |
-| Measure a validation score drop | `permutation` | Supply `X_val` and `y_val` |
-| Compare scores with shuffled labels | `null_importance` | Defaults to 50 extra fits |
-| Choose a subset using a validation curve | `rfe` | Keep a separate final test set |
-| Find relevant features, including proxies | `boruta_shap` | Correlated columns may survive together |
-| Estimate predictive information beyond other columns | `cpi` | The conditional model and residual distribution matter |
-| Compare each feature with a paired copy | `knockoffs` | Gaussian approximation affects calibration |
-| Combine methods or backends | `TwoStageFeatureSelector` | Stage two cannot recover a discarded column |
+| Rank columns quickly | `gain` | For XGBoost this sums gains across splits. Native `gain` averages them. |
+| Measure a validation score drop | `permutation` | Supply both `X_val` and `y_val`. |
+| Compare scores with shuffled targets | `null_importance` | The default requires 50 extra fits. |
+| Pick a subset on a validation curve | `rfe` | Evaluate the final model on separate test rows. |
+| Find relevant features, including proxies | `boruta_shap` | Correlated columns may survive together. |
+| Compare a feature with a paired copy | `knockoffs` | The fitted Gaussian approximation affects calibration. |
+| Measure information beyond the other columns | `cpi` | Check the conditional model and residual distribution. |
 
-`fdr` is a target under assumptions. Check the [statistical limitations](docs/methods.md) and [per-run data](benchmarks/results/replicates.jsonl) before interpreting discoveries. The pipeline defaults to keeping at least one column. Compare `raw_support_` and `get_support()` to see the effect of count constraints.
+Use `TwoStageFeatureSelector` to combine methods or backends. The second stage can only select columns that survived the first.
 
-## Develop and build offline documentation
+## Learn more
 
-The development environment uses [Python 3.15.3](.python-version), uv 0.14.0 and [locked Python dependencies](uv.lock). Building the docs also uses Bun 1.5.0 for [pinned browser assets](tools/bun.lock).
-
-```bash
-uv sync --locked --all-extras --all-groups
-uv run --no-sync ruff check src tests benchmarks examples tools
-uv run --no-sync ruff format --check src tests benchmarks examples tools
-uv run --no-sync ty check src/skselect
-uv run --no-sync mypy src/skselect
-uv run --no-sync pytest -q --cov=skselect --cov-fail-under=90
-uv run --no-sync python examples/quickstart_demo.py
-uv run --no-sync python examples/real_data.py
-uv run --no-sync python tools/build_docs.py
-uv run --no-sync python tools/check_docs.py
-uv build
-uv run --no-sync python tools/check_dist.py
-```
-
-Open `site/index.html` directly. The site includes local fonts, search, equations, datasets and Markdown. Use `site/llms.txt` as an index or `site/llms-full.txt` for the complete English guide. The repository also has an [agent index](llms.txt). The [benchmark script](benchmarks/run_benchmark.py) refreshes the files in `benchmarks/results/` when run explicitly. Building the docs reads existing data.
-
-See [release instructions](RELEASING.md) and the [changelog](CHANGELOG.md). The private `docs` branch contains the generated Markdown and HTML. Download `skselect-docs.zip` from a private release to use the interactive site without a server.
+- [Quickstart](https://jiantingfeng.github.io/skselect/quickstart.html) covers validation, missing data, categorical columns and reporting.
+- [Methods and assumptions](https://jiantingfeng.github.io/skselect/methods.html) explains the statistics and links to the [bibliography](https://jiantingfeng.github.io/skselect/references.html).
+- [Benchmark results](https://jiantingfeng.github.io/skselect/benchmarks.html) include the data generator, per-run selections and uncertainty estimates.
+- [Release files](https://github.com/JiantingFeng/skselect/releases/latest) include the wheel, source distribution, checksums and offline documentation.
+- [Development and releases](https://github.com/JiantingFeng/skselect/blob/main/RELEASING.md) explains how to build and test the project.

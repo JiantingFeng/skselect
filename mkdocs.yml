@@ -1,5 +1,6 @@
 # Zensical reads this configuration directly. The build also works under file://.
 site_name: skselect
+site_url: https://jiantingfeng.github.io/skselect/
 docs_dir: build/docs
 site_description: Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.
 use_directory_urls: false
@@ -10,7 +11,7 @@ not_in_nav: |
 theme:
   name: material
   variant: modern
-  custom_dir: overrides
+  custom_dir: docs/theme
   language: en
   logo: assets/mark.svg
   favicon: assets/mark.svg
@@ -41,6 +42,7 @@ theme:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Gain comparison: gain_comparison.md
   - Real data: real_data.md
   - Methods: methods.md
   - API reference: api_reference.md
