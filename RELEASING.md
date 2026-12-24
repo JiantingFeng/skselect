@@ -43,7 +43,7 @@ Inspect the README, homepage, real-data guide and interpretation beside each gen
 
 ## Publish a GitHub release
 
-1. Set the version in `pyproject.toml` and `src/skselect/__init__.py`. Run `uv lock` and add a matching version heading to [CHANGELOG.md](CHANGELOG.md).
+1. Set the version in `pyproject.toml`, `src/skselect/__init__.py` and the README badge. Run `uv lock` and add a matching version heading to [CHANGELOG.md](CHANGELOG.md). The metadata test checks that the badge matches the version.
 2. Build into an empty `dist/` directory with `uv build --no-sources`. Verify it with `uv run --no-sync python tools/check_dist.py` and `uvx twine check --strict dist/*.whl dist/*.tar.gz`.
 3. Push to `main` and wait for CI and documentation deployment. Check the rendered README, project URLs, downloadable files and the site at small and large widths.
 4. Create an annotated `vX.Y.Z` tag on that commit and push the tag. The tag workflow repeats the checks, installs the wheel on Python 3.12 through 3.15 and publishes the tested distributions, documentation ZIP and `SHA256SUMS`.

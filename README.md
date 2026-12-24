@@ -1,6 +1,6 @@
 # ![skselect mark](https://raw.githubusercontent.com/JiantingFeng/skselect/main/assets/icon.svg) skselect
 
-[![PyPI](https://img.shields.io/pypi/v/skselect?logo=pypi&logoColor=white&labelColor=17213f&color=da3d20)](https://pypi.org/project/skselect/)
+[![PyPI](https://img.shields.io/badge/PyPI-v0.1.1-da3d20?logo=pypi&logoColor=white&labelColor=17213f)](https://pypi.org/project/skselect/)
 [![Tested on Python 3.12 to 3.15](https://img.shields.io/badge/Python-3.12%E2%80%933.15-4755ba?logo=python&logoColor=white&labelColor=17213f)](https://github.com/JiantingFeng/skselect/actions/workflows/ci.yml)
 [![CI](https://img.shields.io/github/actions/workflow/status/JiantingFeng/skselect/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&labelColor=17213f&color=4755ba)](https://github.com/JiantingFeng/skselect/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-quickstart-da3d20?logo=githubpages&logoColor=white&labelColor=17213f)](https://jiantingfeng.github.io/skselect/quickstart.html)

@@ -211,6 +211,7 @@ def test_readme_and_metadata_are_portable_to_pypi():
     assert "private release" not in readme.lower()
     assert "python -m pip install skselect" in readme
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert f"img.shields.io/badge/PyPI-v{project['version']}-" in readme
     assert {"Documentation", "Source", "Issues", "Changelog"} <= set(project["urls"])
     for url in urls:
         if url.startswith(project["urls"]["Documentation"]):
