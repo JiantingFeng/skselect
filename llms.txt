@@ -1,6 +1,6 @@
 # skselect
 
-> Python feature selection for regression and classification in scikit-learn pipelines. Optional XGBoost and LightGBM backends. Source installation from the repository root works with Python 3.12+.
+> Feature selection for regression and classification in scikit-learn pipelines. Install on Python 3.12+ with `python -m pip install skselect`. XGBoost and LightGBM are optional extras.
 
 Use `from skselect import select_features, make_selection_pipeline, FeatureSelector`. For exploration use `X_small, sel = select_features(X, y, return_selector=True, random_state=42)`. For evaluation put selection inside each training fold with `make_selection_pipeline(model, method="gain", random_state=42)`.
 
@@ -11,6 +11,7 @@ The first positional argument to `FeatureSelector` is an estimator. Pass `method
 - [Overview](index.md) — A small example using a bundled dataset.
 - [Agent guide](agents.md) — Setup, return values, method routing and checks.
 - [Runnable recipes](quickstart.md) — CV, validation, data frames, two stages, reporting.
+- [Beyond XGBoost gain](gain_comparison.md) — Paired comparisons at equal column counts and outer-fold scores.
 - [Real data](real_data.md) — Four worked datasets and primary-source examples.
 - [Public API](api_reference.md) — Parameters, fitted attributes and methods.
 
@@ -22,6 +23,10 @@ The first positional argument to `FeatureSelector` is an estimator. Pass `method
 - [BibTeX](references.bib) — Machine-readable bibliography.
 - [Run-level selection masks](downloads/replicates.jsonl) — Selected zero-based indices per trial.
 - [Benchmark results](downloads/benchmark_results.json) — Summary tables and versions.
+- [Gain comparison records](downloads/gain_synthetic.json) — Selections by method and seed on 60 paired datasets.
+- [Held-out XGBoost results](downloads/gain_real.json) — Real-data scores and selected columns across five folds.
+- [Comparison script](downloads/compare_gain.py) — Reproduce the paired experiments with the companion real-data loader.
+- [Real-data loader](downloads/real_data.py) — Bundled and checksum-verified public datasets.
 - [Example script](downloads/quickstart_demo.py) — Optional backends and data frames.
 
 ## Complete guide

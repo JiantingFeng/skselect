@@ -1,0 +1,1230 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.">
+      
+      
+      
+        <link rel="canonical" href="https://jiantingfeng.github.io/skselect/gain_comparison.html">
+      
+      
+      
+      
+        <link rel="prev" href="./quickstart.html">
+      
+      
+        <link rel="next" href="./real_data.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Gain comparison - skselect</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+        <script src="./vendor/iframe-worker.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="./stylesheets/skselect.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <link rel="describedby" href="./llms.txt">
+  
+  <link rel="alternate" type="text/markdown" href="./gain_comparison.md">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./index.html" title="skselect" class="md-header__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            skselect
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Gain comparison
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./index.html" class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./quickstart.html" class="md-tabs__link">
+        
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="gain_comparison.html" class="md-tabs__link">
+        
+  
+  Gain comparison
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./real_data.html" class="md-tabs__link">
+        
+  
+  Real data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./methods.html" class="md-tabs__link">
+        
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./api_reference.html" class="md-tabs__link">
+        
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./benchmarks.html" class="md-tabs__link">
+        
+  
+  Benchmarks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./references.html" class="md-tabs__link">
+        
+  
+  References
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./agents.html" class="md-tabs__link">
+        
+  
+  For agents
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./index.html" title="skselect" class="md-nav__button md-logo" aria-label="skselect" data-md-component="logo">
+      
+  <img src="./assets/mark.svg" alt="skselect">
+
+    </a>
+    skselect
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="gain_comparison.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One model, three ways to rank columns
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="One model, three ways to rank columns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selection-at-correlation-095" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selection at correlation 0.95
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-the-pattern-persist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Does the pattern persist?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prediction on real data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prediction on real data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#evaluation-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Evaluation protocol
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-both-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproduce both comparisons
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./real_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./methods.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Methods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./api_reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./benchmarks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./references.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  References
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One model, three ways to rank columns
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="One model, three ways to rank columns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selection-at-correlation-095" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selection at correlation 0.95
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-the-pattern-persist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Does the pattern persist?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prediction on real data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prediction on real data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#evaluation-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Evaluation protocol
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-both-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproduce both comparisons
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+  
+    <a class="sk-source" href="./gain_comparison.md">Markdown ↗</a>
+  
+  
+                  
+
+
+<h1 id="beyond-xgboost-gain">Beyond XGBoost gain<a class="headerlink" href="#beyond-xgboost-gain" title="Permanent link">&para;</a></h1>
+<p>Gain tells you which features improved the splits in a fitted tree. Removing redundant measurements, minimizing prediction error on new rows and keeping a small set of useful variables are different goals. Each calls for a different comparison.</p>
+<ul>
+<li><strong>Remove noisy copies.</strong> With the same column count in each simulated dataset, CPI recovered 120 signal columns across 12 runs. Average gain recovered 81.</li>
+<li><strong>Improve prediction.</strong> Recursive feature elimination (RFE) lowered ozone prediction error in all five time-ordered test blocks. It kept more columns than gain.</li>
+<li><strong>Reduce the input width.</strong> On Sonar, null importance retained 11.2 of 60 columns and achieved a mean ROC AUC of 0.900. Average gain retained 23.4 and achieved 0.887.</li>
+</ul>
+<p>The four datasets also include cases where selecting fewer columns hurt predictive performance.</p>
+<h2 id="design">One model, three ways to rank columns<a class="headerlink" href="#design" title="Permanent link">&para;</a></h2>
+<p>For each of 12 seeds at each correlation, we generated 80 columns. Ten signals enter the response. Each signal has one proxy, and another 60 columns are independent noise. Each proxy has the form <span class="arithmatex">\(X'_j=\rho X_j+\sqrt{1-\rho^2}\,\eta_j\)</span> with independent standard normal noise <span class="arithmatex">\(\eta_j\)</span>.</p>
+<p>The default <code>XGBFeatureSelector</code> fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as <code>fitted_estimator_</code>. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. See the <a href="index.html">runnable first seed</a> and <a href="downloads/gain_synthetic.json">selection records for all 60 datasets</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avg. gain</td>
+<td>XGBoost's <code>gain</code> averages the improvement over splits using each feature. Apply scikit-learn's <code>SelectFromModel</code> with the mean threshold.</td>
+</tr>
+<tr>
+<td>Total gain</td>
+<td>Sum improvements over all splits on a feature and keep scores above the mean. This matches <code>skselect</code>'s <code>method="gain"</code> for XGBoost.</td>
+</tr>
+<tr>
+<td>Gain @ k</td>
+<td>Rank by average gain and retain exactly the number of columns CPI selected on that dataset. This isolates the effect of ranking at the same width.</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>Permute validation residuals, measure the increase in loss, then apply the BH procedure at 0.10.</td>
+</tr>
+<tr>
+<td>Gain, all rows</td>
+<td>Refit the same XGBoost configuration with all 1,400 rows before applying the average-gain rule.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.get_score">XGBoost defines both gain scores</a>. It does not prescribe a selection threshold. We use the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html">scikit-learn mean cutoff</a>. Features absent from every split receive a score of zero.</p>
+<h3 id="selection-at-correlation-095">Selection at correlation 0.95<a class="headerlink" href="#selection-at-correlation-095" title="Permanent link">&para;</a></h3>
+<p>Each cell counts selected columns across 12 runs. There are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.</p>
+<!-- gain-synthetic -->
+
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Signals</th>
+<th style="text-align: right;">Proxies</th>
+<th style="text-align: right;">Noise</th>
+<th style="text-align: right;">Empirical FDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avg. gain</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.525</td>
+</tr>
+<tr>
+<td>Total gain</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.360</td>
+</tr>
+<tr>
+<td>Gain @ k</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.434</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.142</td>
+</tr>
+<tr>
+<td>Gain, all rows</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.498</td>
+</tr>
+</tbody>
+</table>
+<!-- /gain-synthetic -->
+
+<p>At equal width, CPI retained a mean of <strong>3.25 more signals per dataset</strong> than average gain. An approximate paired 95% t interval runs from 2.43 to 4.07. The independent units are the 12 generated datasets. The interval is exploratory because we examined several settings before choosing examples. It does not adjust for those comparisons.</p>
+<p>The 20 independent noise selections under CPI are a reminder that proxy rejection measures just one kind of error. Its empirical FDR exceeded the configured 0.10 target. This simulation favors ridge conditioning because its features have a linear Gaussian relationship. Check the <a href="methods.html#cpi">conditional model assumptions</a> before applying that interpretation elsewhere.</p>
+<h3 id="does-the-pattern-persist">Does the pattern persist?<a class="headerlink" href="#does-the-pattern-persist" title="Permanent link">&para;</a></h3>
+<p>The entries below are <strong>mean signals / mean proxies</strong> selected out of ten of each kind. At correlation zero the designated proxies are independent noise. The <a href="benchmarks.html">original benchmark suite</a> uses different tree counts across methods. Its <code>gain</code> rows refer to total gain.</p>
+<!-- gain-sweep -->
+
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">Avg. gain</th>
+<th style="text-align: right;">Total gain</th>
+<th style="text-align: right;">Gain @ k</th>
+<th style="text-align: right;">CPI</th>
+<th style="text-align: right;">Gain, all rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">10.00 / 0.83</td>
+<td style="text-align: right;">10.00 / 0.00</td>
+<td style="text-align: right;">9.75 / 0.08</td>
+<td style="text-align: right;">10.00 / 0.33</td>
+<td style="text-align: right;">10.00 / 0.42</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">10.00 / 2.00</td>
+<td style="text-align: right;">10.00 / 0.08</td>
+<td style="text-align: right;">9.17 / 0.50</td>
+<td style="text-align: right;">10.00 / 0.08</td>
+<td style="text-align: right;">10.00 / 1.92</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">9.92 / 7.08</td>
+<td style="text-align: right;">10.00 / 3.25</td>
+<td style="text-align: right;">7.08 / 3.58</td>
+<td style="text-align: right;">10.00 / 0.17</td>
+<td style="text-align: right;">10.00 / 6.83</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">10.00 / 7.58</td>
+<td style="text-align: right;">10.00 / 4.00</td>
+<td style="text-align: right;">6.92 / 4.08</td>
+<td style="text-align: right;">10.00 / 0.25</td>
+<td style="text-align: right;">10.00 / 7.50</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">9.92 / 8.67</td>
+<td style="text-align: right;">10.00 / 5.67</td>
+<td style="text-align: right;">6.75 / 5.17</td>
+<td style="text-align: right;">10.00 / 0.25</td>
+<td style="text-align: right;">9.92 / 8.83</td>
+</tr>
+</tbody>
+</table>
+<!-- /gain-sweep -->
+
+<h2 id="prediction">Prediction on real data<a class="headerlink" href="#prediction" title="Permanent link">&para;</a></h2>
+<p>We compared seven strategies on the same five outer splits of each dataset. In every case the final predictor was an XGBoost model refitted on the selected columns using all outer training rows. This separates the effect of selection from changing the final learner. It is a different experiment from the <a href="real_data.html">scikit-learn pipeline examples</a>.</p>
+<p>Each cell gives <strong>mean held-out score / mean columns used</strong>. Lower RMSE is better for Diabetes and Ozone. Higher ROC AUC is better for Wisconsin and Sonar.</p>
+<!-- gain-real -->
+
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Diabetes RMSE</th>
+<th style="text-align: right;">Wisconsin AUC</th>
+<th style="text-align: right;">Sonar AUC</th>
+<th style="text-align: right;">Ozone RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All columns</td>
+<td style="text-align: right;">59.16 / 10.0</td>
+<td style="text-align: right;">0.9943 / 30.0</td>
+<td style="text-align: right;">0.9503 / 60.0</td>
+<td style="text-align: right;">5.24 / 12.0</td>
+</tr>
+<tr>
+<td>Avg. gain</td>
+<td style="text-align: right;">61.31 / 2.6</td>
+<td style="text-align: right;">0.9773 / 5.4</td>
+<td style="text-align: right;">0.8870 / 23.4</td>
+<td style="text-align: right;">5.95 / 3.4</td>
+</tr>
+<tr>
+<td>Total gain</td>
+<td style="text-align: right;">62.76 / 2.6</td>
+<td style="text-align: right;">0.9895 / 6.6</td>
+<td style="text-align: right;">0.9304 / 18.8</td>
+<td style="text-align: right;">5.96 / 3.8</td>
+</tr>
+<tr>
+<td>RFE</td>
+<td style="text-align: right;">57.95 / 8.2</td>
+<td style="text-align: right;">0.9917 / 10.4</td>
+<td style="text-align: right;">0.9319 / 33.4</td>
+<td style="text-align: right;">5.11 / 7.0</td>
+</tr>
+<tr>
+<td>Null importance</td>
+<td style="text-align: right;">62.91 / 3.0</td>
+<td style="text-align: right;">0.9933 / 11.4</td>
+<td style="text-align: right;">0.9002 / 11.2</td>
+<td style="text-align: right;">7.31 / 1.4</td>
+</tr>
+<tr>
+<td>Boruta-SHAP</td>
+<td style="text-align: right;">62.27 / 4.4</td>
+<td style="text-align: right;">0.9922 / 9.2</td>
+<td style="text-align: right;">0.8486 / 7.8</td>
+<td style="text-align: right;">6.35 / 4.8</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td style="text-align: right;">75.70 / 1.2</td>
+<td style="text-align: right;">0.5000 / 0.0</td>
+<td style="text-align: right;">0.5000 / 0.0</td>
+<td style="text-align: right;">9.04 / 0.2</td>
+</tr>
+</tbody>
+</table>
+<!-- /gain-real -->
+
+<ul>
+<li><strong>Ozone.</strong> RFE improved on average gain in all five test blocks and used seven columns on average, compared with 3.4 for gain. Using all twelve columns also beat gain. The data include same-day weather measurements, so the exercise evaluates retrospective prediction.</li>
+<li><strong>Sonar.</strong> Total gain improved on average gain in every fold, while null importance improved on it in three folds. All columns together gave the best mean ROC AUC. The small difference between null importance and gain should be judged alongside the fold variation.</li>
+<li><strong>Wisconsin.</strong> Null importance and Boruta-SHAP both improved average ROC AUC relative to average gain, using more columns. The full model still scored highest.</li>
+<li><strong>Diabetes.</strong> RFE improved on average gain in four folds. CPI often retained too few features for a useful predictor.</li>
+</ul>
+<p>CPI returned an empty set in every Wisconsin and Sonar fold. We used a constant prediction from the training distribution whenever no columns survived. A constant binary score has ROC AUC 0.5. The convenience pipeline's usual one-column minimum would answer a different question.</p>
+<h3 id="evaluation-protocol">Evaluation protocol<a class="headerlink" href="#evaluation-protocol" title="Permanent link">&para;</a></h3>
+<p>Diabetes uses shuffled K-fold splits. Wisconsin and Sonar use stratified shuffled folds. The split seed is 42. Ozone uses expanding training windows followed by the next 33 complete days. Classification metrics use the malignant and metal-cylinder labels as positive. See <a href="real_data.html#examples">dataset sources and preprocessing</a>.</p>
+<p>RFE and CPI reserve the last quarter of each Ozone training window or a seeded quarter of each other training fold for validation. RFE removes 20% of remaining features per round and selects by ROC AUC or negative RMSE. Null importance and Boruta-SHAP each run 30 rounds. CPI uses ten repetitions. Outer test rows never enter model fitting or feature selection for their fold. The five scores are descriptive and their training sets overlap. The true conditional signal labels are unknown on these datasets.</p>
+<p><a href="downloads/gain_real.json">Download the fold records</a> to inspect individual held-out scores and column names. No conclusion about population FDR follows from these predictive metrics.</p>
+<h2 id="reproduce-both-comparisons">Reproduce both comparisons<a class="headerlink" href="#reproduce-both-comparisons" title="Permanent link">&para;</a></h2>
+<p>Install the extras and save <a href="downloads/compare_gain.py">compare_gain.py</a> and <a href="downloads/real_data.py">real_data.py</a> in the same directory. The first experiment generates its data locally. The second downloads two public files with pinned checksums.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"skselect[xgboost,dataframes]"</span>
+</span><span id="__span-0-2">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--output<span class="w"> </span>gain_synthetic.json
+</span><span id="__span-0-3">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--real<span class="w"> </span>--output<span class="w"> </span>gain_real.json
+</span></code></pre></div>
+<p>To reproduce the published environment from a checkout, use <code>uv sync --locked --no-dev --extra xgboost --extra dataframes</code> and run the scripts in <code>examples/</code> with <code>uv run --no-sync python</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./quickstart.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Quickstart
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./real_data.html" class="md-footer__link md-footer__link--next" aria-label="Next: Real data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Real data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.footer","content.code.copy","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="./vendor/katex.min.js"></script>
+      
+        <script src="./javascripts/reader.js"></script>
+      
+    
+  </body>
+</html>

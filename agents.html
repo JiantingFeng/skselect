@@ -12,6 +12,8 @@
       
       
       
+        <link rel="canonical" href="https://jiantingfeng.github.io/skselect/agents.html">
+      
       
       
       
@@ -224,6 +226,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="./gain_comparison.html" class="md-tabs__link">
+        
+  
+  Gain comparison
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="./real_data.html" class="md-tabs__link">
         
   
@@ -395,6 +413,32 @@
     
   
   Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./gain_comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
 
     
   </span>
@@ -762,7 +806,7 @@
 <p>Read <a href="llms.txt">llms.txt</a> to choose a page. The built site includes <a href="llms-full.txt">llms-full.txt</a> for the complete English guide. Each page has a Markdown companion with code fences, LaTeX and relative links. The build expands API directives into signatures from the installed package.</p>
 <h2 id="before-fitting">Before fitting<a class="headerlink" href="#before-fitting" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Run <code>uv sync --locked --no-dev</code> at the root of the source tree, then use <code>uv run --no-sync python</code>. Add <code>--extra xgboost</code> or <code>--extra lightgbm</code> to the sync command if needed. In an existing environment, use <code>python -m pip install .</code>.</li>
+<li>Install with <code>python -m pip install skselect</code> or <code>uv add skselect</code>. To request a specific backend, use <code>"skselect[xgboost]"</code> or <code>"skselect[lightgbm]"</code>. No network access is needed to run the bundled example below after installation.</li>
 <li>Pass a dense, two-dimensional matrix or a table with unique column names and a one-dimensional target. Specify <code>task="regression"</code> for integer-valued regression targets. The selector encodes class labels internally.</li>
 <li>Keep test rows out of feature selection. Use <code>make_selection_pipeline</code> for evaluation, and <code>select_features</code> to explore a training set.</li>
 <li>Record the split, software versions, seed, <code>backend_</code>, <code>effective_method_</code>, selected names and assumptions. For two stages, read <code>stage1_.backend_</code> and <code>stage2_.backend_</code>.</li>
@@ -830,6 +874,7 @@
 <h2 id="inspect-the-evidence">Inspect the evidence<a class="headerlink" href="#inspect-the-evidence" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="api_reference.html">Public API</a> covers parameters, attributes and return values.</li>
+<li><a href="gain_comparison.html">Paired gain comparisons</a> distinguish average gain from total gain, match the selected column count and show held-out results for four datasets.</li>
 <li><a href="downloads/replicates.jsonl">Per-run results</a> use zero-based indices in <code>selected</code>. The per-run field <code>fdr</code> stores the false discovery proportion (FDP).</li>
 <li><a href="downloads/benchmark_results.json">Summary data</a> contain versions, means and Monte Carlo standard errors.</li>
 <li><a href="references.html">References</a> explain how the implementation relates to the papers. <a href="references.bib">BibTeX</a> is available for citation managers.</li>

@@ -12,6 +12,8 @@
       
       
       
+        <link rel="canonical" href="https://jiantingfeng.github.io/skselect/benchmarks.html">
+      
       
       
       
@@ -226,6 +228,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="./gain_comparison.html" class="md-tabs__link">
+        
+  
+  Gain comparison
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="./real_data.html" class="md-tabs__link">
         
   
@@ -397,6 +415,32 @@
     
   
   Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./gain_comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
 
     
   </span>
@@ -857,8 +901,8 @@ F_1&amp;=\frac{2TP}{2TP+FP+FN}.
 \]</div>
 <p>An empty set scores zero on all four metrics. Each cell reports the arithmetic mean across independent dataset seeds, including empty selections. Empirical FDR means the mean of per-run FDP values. Sharing the same seed within a setting pairs the methods. The columns of a single dataset are not independent replications.</p>
 <h2 id="sweep">Correlation sweep<a class="headerlink" href="#sweep" title="Permanent link">&para;</a></h2>
-<p>Suite A uses 12 datasets at each of five correlations. Each has 1,000 training rows, 400 validation rows, 10 signals, 10 proxies and 60 noise columns. The scoring models are XGBoost regressors. Algorithms that need no validation data train on the 1,000 training rows only. The <a href="index.html">home chart</a> uses individual selection counts from this suite.</p>
-<p>At <span class="arithmatex">\(\rho=0.95\)</span>, gain and CPI both retained all ten signals in these runs. CPI selected fewer proxies, but some other noise columns also survived. Its mean FDP exceeded the 0.10 target. Knockoff+ had a lower mean FDP and missed more signals. These comparisons describe this design, with substantial Monte Carlo uncertainty.</p>
+<p>Suite A uses 12 datasets at each of five correlations. Each has 1,000 training rows, 400 validation rows, 10 signals, 10 proxies and 60 noise columns. The scoring models are XGBoost regressors. Algorithms that need no validation data train on the 1,000 training rows only. The chart here shows selections from Suite A. For a comparison using the same fitted trees, see <a href="gain_comparison.html">Beyond XGBoost gain</a>.</p>
+<p>At <span class="arithmatex">\(\rho=0.95\)</span>, total gain and CPI both retained all ten signals in these runs. CPI selected fewer proxies, but some independent noise columns also survived. Its mean FDP exceeded the 0.10 target. Knockoff+ had a lower mean FDP and missed more signals. These comparisons describe this design, with substantial Monte Carlo uncertainty.</p>
 <!-- sweep -->
 
 <table>
@@ -948,7 +992,7 @@ F_1&amp;=\frac{2TP}{2TP+FP+FN}.
 
 <p>The ± values are pointwise Monte Carlo standard errors across 12 datasets, <span class="arithmatex">\(s/\sqrt{12}\)</span>. A displayed zero means no observed variation at this precision. It does not establish perfect population performance. No simultaneous guarantee across the sweep is claimed.</p>
 <h3 id="a-paired-comparison">A paired comparison<a class="headerlink" href="#a-paired-comparison" title="Permanent link">&para;</a></h3>
-<p>For each of the 12 datasets at <span class="arithmatex">\(\rho=0.95\)</span>, subtract the proxy selection rate for gain from the rate for CPI. Each difference uses the same signal, proxy and noise draws for both methods. A negative difference favors CPI for this particular objective.</p>
+<p>For each of the 12 datasets at <span class="arithmatex">\(\rho=0.95\)</span>, subtract the proxy selection rate for total gain from the rate for CPI. Each difference uses the same signal, proxy and noise draws for both methods. A negative difference favors CPI for this particular objective.</p>
 <!-- paired -->
 
 <p>The mean difference was <strong>-55.0 percentage points</strong> (approximate 95% interval -61.4 to -48.6 points).</p>
@@ -1217,7 +1261,7 @@ F_1&amp;=\frac{2TP}{2TP+FP+FN}.
 
 <p><a href="downloads/runtime_profile.csv">Timing data</a></p>
 <h2 id="reproduce">Reproduce the study<a class="headerlink" href="#reproduce" title="Permanent link">&para;</a></h2>
-<p>The suite records 600 fits in A, 120 in A2, 240 in B and 30 in C. This counts calls to a selector's <code>fit</code>, which may train multiple internal models. Within A and A2 the first ten columns are signals. Within B the first twelve are signals. In every suite the remaining columns up to zero-based index 19 are proxies, and noise starts at index 20.</p>
+<p>The suite records 600 fits in A, 120 in A2, 240 in B and 30 in C. This counts calls to a selector's <code>fit</code>, which may train multiple internal models. Within A, A2 and C the first ten columns are signals. Within B the first twelve are signals. In every suite the remaining columns through zero-based index 19 are proxies, and noise starts at index 20.</p>
 <p><code>knockoffs_plus</code> is a report label for <code>method="knockoffs", knockoff_offset=1</code>. The plain <code>knockoffs</code> rows use offset zero. <code>two_stage_cpi</code> runs a null-importance screen, while <code>two_stage_knockoffs</code> starts with gain. Both keep 35% of columns before stage two. Suite A varies the tree count by method. Use A2 for comparisons with matched boosting rounds.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1">uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-dev<span class="w"> </span>--extra<span class="w"> </span>xgboost<span class="w"> </span>--extra<span class="w"> </span>lightgbm
 </span><span id="__span-0-2"><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
@@ -1243,6 +1287,33 @@ F_1&amp;=\frac{2TP}{2TP+FP+FN}.
 
 
                 
+  
+    
+<figure class="sk-lab" data-lab="sweep">
+  <div class="sk-lab-head">
+    <h2>Selection by method</h2>
+    <label>ρ
+      <select aria-label="Correlation between a signal and its proxy">
+        <option>0.00</option><option>0.50</option><option>0.85</option>
+        <option>0.90</option><option selected>0.95</option>
+      </select>
+    </label>
+  </div>
+  <div class="sk-controls" role="group" aria-label="Selection method">
+    
+    <button type="button" data-method="gain" aria-pressed="true">Total gain</button>
+    <button type="button" data-method="knockoffs_plus" aria-pressed="false">Knockoff+</button>
+    <button type="button" data-method="boruta_shap" aria-pressed="false">Boruta</button>
+    
+    <button type="button" data-method="cpi" aria-pressed="false">CPI</button>
+  </div>
+  <div class="sk-chart" role="group" aria-label="Selections per feature pair in 12 runs"></div>
+  <div class="sk-summary" aria-live="polite"></div>
+  <figcaption>12 runs · 10 pairs · <a href="#design">Study design</a></figcaption>
+  <noscript>Read the results table below for the comparison at ρ = 0.95.</noscript>
+</figure>
+<script src="assets/benchmark-data.js"></script>
+<script src="javascripts/demo.js"></script>
   
 
               </article>

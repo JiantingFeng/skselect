@@ -57,7 +57,7 @@ Pass `X_val` and `y_val` together. Extra keywords go to the selector constructor
 | `n_iter` | `50` | Target shuffles in null importance or shadow rounds in Boruta |
 | `n_repeats` | `10` | Repeated perturbations per column in permutation and CPI |
 | `quantile` | `0.95` | Column-specific quantile of the shuffled-target distribution |
-| `shadow_quantile` | `1.0` | Shadow score quantile for Boruta. One uses the maximum. |
+| `shadow_quantile` | `1.0` | The Boruta reference quantile. A value of 1.0 uses the largest shadow score. |
 | `include_tentative` | `False` | Include undecided Boruta features |
 | `step` | `0.1` | RFE removal fraction in $(0,1)$ or positive integer count |
 | `early_stopping_rounds` | `None` | Per-round RFE patience for supported boosting estimators |
@@ -79,7 +79,7 @@ Pass `X_val` and `y_val` together. Extra keywords go to the selector constructor
 | `enable_categorical` | `True` | Enable backend categorical handling where supported. Category values are internally encoded even when the learner treats the codes as numeric. |
 | `preserve_dataframe` | `False` | A selector returns a numeric NumPy array by default. Set this flag to preserve input columns and native dtypes. |
 
-Use dense arrays or pandas and Polars frames. A Polars `LazyFrame` is collected. Named columns must be unique. With named training and evaluation frames the selector checks names and reorders columns to match training. Arrays use positional order. Unseen categories become `NaN` in the encoded representation. An original frame retains its raw values. Call `set_output(transform="pandas")` or `set_output(transform="polars")` to choose a table output.
+Use a dense NumPy array, a pandas DataFrame or a Polars DataFrame. The selector collects a Polars `LazyFrame` before processing it. Named columns must be unique. When both training and evaluation inputs have names, the selector checks them and restores the training order. Arrays use positional order. Unseen categories become `NaN` in the encoded representation. Preserving a frame keeps its original values. Call `set_output(transform="pandas")` or `set_output(transform="polars")` to choose a table output.
 
 ### Methods
 

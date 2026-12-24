@@ -1,3 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/agents.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/api_reference.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/benchmarks.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/gain_comparison.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/index.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/methods.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/quickstart.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/quickstart_zh.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/real_data.html</loc>
+      </url>
+      <url>
+        <loc>https://jiantingfeng.github.io/skselect/references.html</loc>
+      </url>
 </urlset>

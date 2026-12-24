@@ -1,0 +1,2310 @@
+[
+  {
+    "dataset": "diabetes",
+    "metric": "rmse",
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 353,
+        "n_test": 89,
+        "methods": {
+          "all": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 54.99045944213867
+          },
+          "native_gain": {
+            "selected": [
+              "bmi",
+              "s4",
+              "s5"
+            ],
+            "score": 56.08448028564453
+          },
+          "total_gain": {
+            "selected": [
+              "bmi",
+              "s5"
+            ],
+            "score": 56.64604568481445
+          },
+          "rfe": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 54.99045944213867
+          },
+          "null_importance": {
+            "selected": [
+              "sex",
+              "bmi",
+              "s5"
+            ],
+            "score": 58.57025146484375
+          },
+          "boruta_shap": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s3",
+              "s5"
+            ],
+            "score": 57.430721282958984
+          },
+          "cpi": {
+            "selected": [
+              "bmi",
+              "s2",
+              "s6"
+            ],
+            "score": 66.11797332763672
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 353,
+        "n_test": 89,
+        "methods": {
+          "all": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 56.261627197265625
+          },
+          "native_gain": {
+            "selected": [
+              "bmi",
+              "s5"
+            ],
+            "score": 58.117923736572266
+          },
+          "total_gain": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s5"
+            ],
+            "score": 59.70585632324219
+          },
+          "rfe": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s2",
+              "s3",
+              "s5",
+              "s6"
+            ],
+            "score": 52.356788635253906
+          },
+          "null_importance": {
+            "selected": [
+              "sex",
+              "bmi",
+              "s5"
+            ],
+            "score": 59.65712356567383
+          },
+          "boruta_shap": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s3",
+              "s5"
+            ],
+            "score": 60.31766891479492
+          },
+          "cpi": {
+            "selected": [
+              "sex"
+            ],
+            "score": 80.83711242675781
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 354,
+        "n_test": 88,
+        "methods": {
+          "all": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 63.89117431640625
+          },
+          "native_gain": {
+            "selected": [
+              "bmi",
+              "s4",
+              "s5"
+            ],
+            "score": 68.53880310058594
+          },
+          "total_gain": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s5"
+            ],
+            "score": 71.54798889160156
+          },
+          "rfe": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 63.89117431640625
+          },
+          "null_importance": {
+            "selected": [
+              "sex",
+              "bmi",
+              "s5"
+            ],
+            "score": 69.36831665039062
+          },
+          "boruta_shap": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s5",
+              "s6"
+            ],
+            "score": 68.90943145751953
+          },
+          "cpi": {
+            "selected": [
+              "bp"
+            ],
+            "score": 80.32417297363281
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 354,
+        "n_test": 88,
+        "methods": {
+          "all": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 62.566551208496094
+          },
+          "native_gain": {
+            "selected": [
+              "bmi",
+              "s5"
+            ],
+            "score": 59.07692337036133
+          },
+          "total_gain": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s5"
+            ],
+            "score": 61.071468353271484
+          },
+          "rfe": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s1",
+              "s5",
+              "s6"
+            ],
+            "score": 61.285545349121094
+          },
+          "null_importance": {
+            "selected": [
+              "sex",
+              "bmi",
+              "s5"
+            ],
+            "score": 60.259368896484375
+          },
+          "boruta_shap": {
+            "selected": [
+              "bmi",
+              "bp",
+              "s3",
+              "s5",
+              "s6"
+            ],
+            "score": 61.154964447021484
+          },
+          "cpi": {
+            "selected": [],
+            "score": 82.0474522582628
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 354,
+        "n_test": 88,
+        "methods": {
+          "all": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "score": 58.071292877197266
+          },
+          "native_gain": {
+            "selected": [
+              "bmi",
+              "s4",
+              "s5"
+            ],
+            "score": 64.7403335571289
+          },
+          "total_gain": {
+            "selected": [
+              "bmi",
+              "s5"
+            ],
+            "score": 64.80599975585938
+          },
+          "rfe": {
+            "selected": [
+              "age",
+              "sex",
+              "bmi",
+              "bp",
+              "s1",
+              "s3",
+              "s5",
+              "s6"
+            ],
+            "score": 57.2321891784668
+          },
+          "null_importance": {
+            "selected": [
+              "sex",
+              "bmi",
+              "s5"
+            ],
+            "score": 66.69824981689453
+          },
+          "boruta_shap": {
+            "selected": [
+              "sex",
+              "bmi",
+              "bp",
+              "s3",
+              "s5"
+            ],
+            "score": 63.52951431274414
+          },
+          "cpi": {
+            "selected": [
+              "bmi"
+            ],
+            "score": 69.19029235839844
+          }
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "wisconsin",
+    "metric": "auc",
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 455,
+        "n_test": 114,
+        "methods": {
+          "all": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean perimeter",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean symmetry",
+              "mean fractal dimension",
+              "radius error",
+              "texture error",
+              "perimeter error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concavity error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry",
+              "worst fractal dimension"
+            ],
+            "score": 0.998689813298395
+          },
+          "native_gain": {
+            "selected": [
+              "mean concave points",
+              "worst radius",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9967245332459875
+          },
+          "total_gain": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9954143465443825
+          },
+          "rfe": {
+            "selected": [
+              "area error",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9950867998689813
+          },
+          "null_importance": {
+            "selected": [
+              "mean texture",
+              "mean area",
+              "mean compactness",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9983622666229938
+          },
+          "boruta_shap": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9967245332459875
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 455,
+        "n_test": 114,
+        "methods": {
+          "all": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean perimeter",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean symmetry",
+              "mean fractal dimension",
+              "radius error",
+              "texture error",
+              "perimeter error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concavity error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry",
+              "worst fractal dimension"
+            ],
+            "score": 0.990501146413364
+          },
+          "native_gain": {
+            "selected": [
+              "mean concave points",
+              "worst radius",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.958401572224042
+          },
+          "total_gain": {
+            "selected": [
+              "mean concave points",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9888634130363577
+          },
+          "rfe": {
+            "selected": [
+              "area error",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9868981329839502
+          },
+          "null_importance": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "symmetry error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9898460530625613
+          },
+          "boruta_shap": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9914837864395677
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 455,
+        "n_test": 114,
+        "methods": {
+          "all": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean perimeter",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean symmetry",
+              "mean fractal dimension",
+              "radius error",
+              "texture error",
+              "perimeter error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concavity error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry",
+              "worst fractal dimension"
+            ],
+            "score": 0.9877645502645502
+          },
+          "native_gain": {
+            "selected": [
+              "mean concavity",
+              "mean concave points",
+              "worst radius",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9675925925925926
+          },
+          "total_gain": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9695767195767195
+          },
+          "rfe": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean fractal dimension",
+              "radius error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry"
+            ],
+            "score": 0.9877645502645502
+          },
+          "null_importance": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "compactness error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry"
+            ],
+            "score": 0.9874338624338624
+          },
+          "boruta_shap": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9854497354497354
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 455,
+        "n_test": 114,
+        "methods": {
+          "all": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean perimeter",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean symmetry",
+              "mean fractal dimension",
+              "radius error",
+              "texture error",
+              "perimeter error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concavity error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry",
+              "worst fractal dimension"
+            ],
+            "score": 1.0
+          },
+          "native_gain": {
+            "selected": [
+              "mean concavity",
+              "mean concave points",
+              "worst radius",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9884259259259259
+          },
+          "total_gain": {
+            "selected": [
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9983465608465609
+          },
+          "rfe": {
+            "selected": [
+              "mean concave points",
+              "area error",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9976851851851852
+          },
+          "null_importance": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9986772486772487
+          },
+          "boruta_shap": {
+            "selected": [
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9966931216931217
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 456,
+        "n_test": 113,
+        "methods": {
+          "all": {
+            "selected": [
+              "mean radius",
+              "mean texture",
+              "mean perimeter",
+              "mean area",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "mean symmetry",
+              "mean fractal dimension",
+              "radius error",
+              "texture error",
+              "perimeter error",
+              "area error",
+              "smoothness error",
+              "compactness error",
+              "concavity error",
+              "concave points error",
+              "symmetry error",
+              "fractal dimension error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst compactness",
+              "worst concavity",
+              "worst concave points",
+              "worst symmetry",
+              "worst fractal dimension"
+            ],
+            "score": 0.994634473507713
+          },
+          "native_gain": {
+            "selected": [
+              "mean concave points",
+              "worst radius",
+              "worst perimeter",
+              "worst concave points"
+            ],
+            "score": 0.9751844399731724
+          },
+          "total_gain": {
+            "selected": [
+              "mean concave points",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst concave points"
+            ],
+            "score": 0.9953051643192489
+          },
+          "rfe": {
+            "selected": [
+              "mean texture",
+              "mean smoothness",
+              "mean compactness",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9909456740442656
+          },
+          "null_importance": {
+            "selected": [
+              "mean texture",
+              "mean smoothness",
+              "mean compactness",
+              "mean concavity",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9919517102615694
+          },
+          "boruta_shap": {
+            "selected": [
+              "mean texture",
+              "mean concave points",
+              "area error",
+              "worst radius",
+              "worst texture",
+              "worst perimeter",
+              "worst area",
+              "worst smoothness",
+              "worst concavity",
+              "worst concave points"
+            ],
+            "score": 0.9906103286384976
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "sonar",
+    "metric": "auc",
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 166,
+        "n_test": 42,
+        "methods": {
+          "all": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9386363636363637
+          },
+          "native_gain": {
+            "selected": [
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_20",
+              "band_21",
+              "band_23",
+              "band_24",
+              "band_27",
+              "band_28",
+              "band_34",
+              "band_36",
+              "band_42",
+              "band_45",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52",
+              "band_55"
+            ],
+            "score": 0.9090909090909091
+          },
+          "total_gain": {
+            "selected": [
+              "band_04",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_20",
+              "band_21",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_31",
+              "band_36",
+              "band_42",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.9227272727272728
+          },
+          "rfe": {
+            "selected": [
+              "band_01",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_17",
+              "band_18",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9318181818181819
+          },
+          "null_importance": {
+            "selected": [
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_20",
+              "band_21",
+              "band_23",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51"
+            ],
+            "score": 0.9340909090909092
+          },
+          "boruta_shap": {
+            "selected": [
+              "band_04",
+              "band_11",
+              "band_12",
+              "band_31",
+              "band_36",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51"
+            ],
+            "score": 0.8795454545454545
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 166,
+        "n_test": 42,
+        "methods": {
+          "all": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9840909090909091
+          },
+          "native_gain": {
+            "selected": [
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_14",
+              "band_16",
+              "band_20",
+              "band_21",
+              "band_23",
+              "band_25",
+              "band_26",
+              "band_34",
+              "band_36",
+              "band_37",
+              "band_42",
+              "band_44",
+              "band_45",
+              "band_47",
+              "band_49",
+              "band_51",
+              "band_52",
+              "band_60"
+            ],
+            "score": 0.9477272727272728
+          },
+          "total_gain": {
+            "selected": [
+              "band_04",
+              "band_11",
+              "band_12",
+              "band_16",
+              "band_20",
+              "band_21",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_44",
+              "band_45",
+              "band_47",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.95
+          },
+          "rfe": {
+            "selected": [
+              "band_04",
+              "band_11",
+              "band_12",
+              "band_21",
+              "band_23",
+              "band_31",
+              "band_37",
+              "band_45",
+              "band_48",
+              "band_52"
+            ],
+            "score": 0.9295454545454547
+          },
+          "null_importance": {
+            "selected": [
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_21",
+              "band_28",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_48",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.9068181818181819
+          },
+          "boruta_shap": {
+            "selected": [
+              "band_11",
+              "band_12",
+              "band_21",
+              "band_31",
+              "band_45",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.8090909090909091
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 166,
+        "n_test": 42,
+        "methods": {
+          "all": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.874141876430206
+          },
+          "native_gain": {
+            "selected": [
+              "band_01",
+              "band_03",
+              "band_04",
+              "band_07",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_24",
+              "band_34",
+              "band_37",
+              "band_45",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.8100686498855835
+          },
+          "total_gain": {
+            "selected": [
+              "band_01",
+              "band_04",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_16",
+              "band_17",
+              "band_23",
+              "band_24",
+              "band_27",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.8558352402745996
+          },
+          "rfe": {
+            "selected": [
+              "band_01",
+              "band_04",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_17",
+              "band_21",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_31",
+              "band_36",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52",
+              "band_55"
+            ],
+            "score": 0.8672768878718535
+          },
+          "null_importance": {
+            "selected": [
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_23",
+              "band_27",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_48"
+            ],
+            "score": 0.8443935926773456
+          },
+          "boruta_shap": {
+            "selected": [
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_23",
+              "band_27",
+              "band_31",
+              "band_36",
+              "band_45",
+              "band_48"
+            ],
+            "score": 0.8604118993135011
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 167,
+        "n_test": 41,
+        "methods": {
+          "all": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9808612440191388
+          },
+          "native_gain": {
+            "selected": [
+              "band_01",
+              "band_04",
+              "band_05",
+              "band_07",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_15",
+              "band_16",
+              "band_18",
+              "band_20",
+              "band_21",
+              "band_27",
+              "band_38",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_52"
+            ],
+            "score": 0.8923444976076556
+          },
+          "total_gain": {
+            "selected": [
+              "band_04",
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_15",
+              "band_16",
+              "band_21",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.9665071770334929
+          },
+          "rfe": {
+            "selected": [
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_15",
+              "band_16",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_36",
+              "band_37",
+              "band_39",
+              "band_42",
+              "band_43",
+              "band_46",
+              "band_48",
+              "band_49",
+              "band_51",
+              "band_52",
+              "band_55",
+              "band_58",
+              "band_59"
+            ],
+            "score": 0.9569377990430622
+          },
+          "null_importance": {
+            "selected": [
+              "band_04",
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_21",
+              "band_23",
+              "band_31",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_48",
+              "band_49",
+              "band_51"
+            ],
+            "score": 0.9593301435406698
+          },
+          "boruta_shap": {
+            "selected": [
+              "band_04",
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_21",
+              "band_31",
+              "band_36",
+              "band_48",
+              "band_49",
+              "band_51"
+            ],
+            "score": 0.9258373205741628
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 167,
+        "n_test": 41,
+        "methods": {
+          "all": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9736842105263157
+          },
+          "native_gain": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_16",
+              "band_18",
+              "band_19",
+              "band_23",
+              "band_25",
+              "band_27",
+              "band_29",
+              "band_30",
+              "band_34",
+              "band_44",
+              "band_45",
+              "band_47",
+              "band_49",
+              "band_51",
+              "band_52"
+            ],
+            "score": 0.8755980861244019
+          },
+          "total_gain": {
+            "selected": [
+              "band_01",
+              "band_04",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_16",
+              "band_19",
+              "band_21",
+              "band_23",
+              "band_27",
+              "band_28",
+              "band_36",
+              "band_37",
+              "band_45",
+              "band_47",
+              "band_51",
+              "band_52",
+              "band_55"
+            ],
+            "score": 0.9569377990430623
+          },
+          "rfe": {
+            "selected": [
+              "band_01",
+              "band_02",
+              "band_03",
+              "band_04",
+              "band_05",
+              "band_06",
+              "band_07",
+              "band_08",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_13",
+              "band_14",
+              "band_15",
+              "band_16",
+              "band_17",
+              "band_18",
+              "band_19",
+              "band_20",
+              "band_21",
+              "band_22",
+              "band_23",
+              "band_24",
+              "band_25",
+              "band_26",
+              "band_27",
+              "band_28",
+              "band_29",
+              "band_30",
+              "band_31",
+              "band_32",
+              "band_33",
+              "band_34",
+              "band_35",
+              "band_36",
+              "band_37",
+              "band_38",
+              "band_39",
+              "band_40",
+              "band_41",
+              "band_42",
+              "band_43",
+              "band_44",
+              "band_45",
+              "band_46",
+              "band_47",
+              "band_48",
+              "band_49",
+              "band_50",
+              "band_51",
+              "band_52",
+              "band_53",
+              "band_54",
+              "band_55",
+              "band_56",
+              "band_57",
+              "band_58",
+              "band_59",
+              "band_60"
+            ],
+            "score": 0.9736842105263157
+          },
+          "null_importance": {
+            "selected": [
+              "band_04",
+              "band_09",
+              "band_10",
+              "band_11",
+              "band_12",
+              "band_36",
+              "band_48",
+              "band_51"
+            ],
+            "score": 0.8564593301435407
+          },
+          "boruta_shap": {
+            "selected": [
+              "band_09",
+              "band_11",
+              "band_12",
+              "band_36"
+            ],
+            "score": 0.7679425837320575
+          },
+          "cpi": {
+            "selected": [],
+            "score": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "ozone",
+    "metric": "rmse",
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 38,
+        "n_test": 33,
+        "methods": {
+          "all": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 4.467617511749268
+          },
+          "native_gain": {
+            "selected": [
+              "V1",
+              "V9",
+              "V11"
+            ],
+            "score": 4.428555488586426
+          },
+          "total_gain": {
+            "selected": [
+              "V1",
+              "V2",
+              "V9",
+              "V11"
+            ],
+            "score": 4.438940525054932
+          },
+          "rfe": {
+            "selected": [
+              "V1",
+              "V5",
+              "V6",
+              "V8",
+              "V9",
+              "V11"
+            ],
+            "score": 4.305705547332764
+          },
+          "null_importance": {
+            "selected": [
+              "V1",
+              "V9"
+            ],
+            "score": 6.066647529602051
+          },
+          "boruta_shap": {
+            "selected": [],
+            "score": 6.025382459083031
+          },
+          "cpi": {
+            "selected": [],
+            "score": 6.025382459083031
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 71,
+        "n_test": 33,
+        "methods": {
+          "all": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 6.135372161865234
+          },
+          "native_gain": {
+            "selected": [
+              "V1",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "score": 6.569701194763184
+          },
+          "total_gain": {
+            "selected": [
+              "V1",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12"
+            ],
+            "score": 6.569701194763184
+          },
+          "rfe": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 6.135372161865234
+          },
+          "null_importance": {
+            "selected": [],
+            "score": 11.925035201889921
+          },
+          "boruta_shap": {
+            "selected": [
+              "V1",
+              "V8",
+              "V9",
+              "V12"
+            ],
+            "score": 8.84705924987793
+          },
+          "cpi": {
+            "selected": [],
+            "score": 11.925035201889921
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 104,
+        "n_test": 33,
+        "methods": {
+          "all": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 6.288547515869141
+          },
+          "native_gain": {
+            "selected": [
+              "V8",
+              "V9",
+              "V12"
+            ],
+            "score": 6.48818826675415
+          },
+          "total_gain": {
+            "selected": [
+              "V7",
+              "V8",
+              "V9",
+              "V12"
+            ],
+            "score": 6.551154136657715
+          },
+          "rfe": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 5.796369552612305
+          },
+          "null_importance": {
+            "selected": [
+              "V9"
+            ],
+            "score": 6.319817543029785
+          },
+          "boruta_shap": {
+            "selected": [
+              "V1",
+              "V7",
+              "V8",
+              "V9",
+              "V11",
+              "V12"
+            ],
+            "score": 7.046513557434082
+          },
+          "cpi": {
+            "selected": [
+              "V10"
+            ],
+            "score": 11.48444938659668
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 137,
+        "n_test": 33,
+        "methods": {
+          "all": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 5.234602928161621
+          },
+          "native_gain": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 7.1387619972229
+          },
+          "total_gain": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 7.1387619972229
+          },
+          "rfe": {
+            "selected": [
+              "V1",
+              "V2",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 5.765317440032959
+          },
+          "null_importance": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 7.1387619972229
+          },
+          "boruta_shap": {
+            "selected": [
+              "V1",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 5.872951030731201
+          },
+          "cpi": {
+            "selected": [],
+            "score": 7.303298269162034
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 170,
+        "n_test": 33,
+        "methods": {
+          "all": {
+            "selected": [
+              "V1",
+              "V2",
+              "V3",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 4.057803630828857
+          },
+          "native_gain": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 5.116992950439453
+          },
+          "total_gain": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 5.116992950439453
+          },
+          "rfe": {
+            "selected": [
+              "V7",
+              "V8",
+              "V9",
+              "V11",
+              "V12"
+            ],
+            "score": 3.5391693115234375
+          },
+          "null_importance": {
+            "selected": [
+              "V8",
+              "V9"
+            ],
+            "score": 5.116992950439453
+          },
+          "boruta_shap": {
+            "selected": [
+              "V1",
+              "V8",
+              "V9",
+              "V10",
+              "V11",
+              "V12",
+              "V13"
+            ],
+            "score": 3.9452171325683594
+          },
+          "cpi": {
+            "selected": [],
+            "score": 8.452164617120271
+          }
+        }
+      }
+    ]
+  }
+]

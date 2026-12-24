@@ -72,7 +72,7 @@ Here $C=1$ for regression and binary outputs. Other scikit-learn estimators use 
 
 ## Permutation importance
 
-For a higher-is-better validation score $M$, shuffle column $j$ independently in each of $R$ repeats. Let $X^{(j,r)}$ denote the perturbed validation matrix.
+For a validation score $M$ where larger values are better, shuffle column $j$ independently in each of $R$ repeats. Let $X^{(j,r)}$ denote the perturbed validation matrix.
 
 $$
 \Delta_{jr}=M(\hat f,X,y)-M(\hat f,X^{(j,r)},y),\qquad
@@ -85,7 +85,7 @@ $$
 - For binary `"roc_auc"` or a two-argument metric with at least ten validation rows, draw 120 paired bootstrap row samples, cycling through the stored permutations. Skip invalid draws. If $B$ scores are valid, the estimated tail fraction is $(1+\#\{b:\Delta_b^*\leq0\})/(1+B)$. This has limited resolution and is approximate.
 - Other scorers use a one-sided t statistic over repeat differences. That describes variation from shuffling a fixed holdout. With only one repeat there is no repeat variance estimate and the fallback p-value is one.
 
-Keep columns above `threshold` (default zero) whose adjusted p-values are at most `alpha`. For a custom loss, use [a negative scorer](quickstart.md#validation). Background: [Breiman (2001)](https://doi.org/10.1023/A:1010933404324) and [Fisher et al. (2019)](https://www.jmlr.org/papers/v20/18-760.html).
+Keep columns above `threshold` (default zero) whose adjusted p-values are at most `alpha`. For a custom loss, use [a negative scorer](quickstart.md#validation). For background, see [Breiman (2001)](https://doi.org/10.1023/A:1010933404324) and [Fisher et al. (2019)](https://www.jmlr.org/papers/v20/18-760.html).
 
 <a id="null"></a>
 

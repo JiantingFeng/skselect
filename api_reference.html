@@ -12,6 +12,8 @@
       
       
       
+        <link rel="canonical" href="https://jiantingfeng.github.io/skselect/api_reference.html">
+      
       
       
       
@@ -226,6 +228,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="./gain_comparison.html" class="md-tabs__link">
+        
+  
+  Gain comparison
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="./real_data.html" class="md-tabs__link">
         
   
@@ -397,6 +415,32 @@
     
   
   Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./gain_comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
 
     
   </span>
@@ -1299,7 +1343,7 @@
 <tr>
 <td><code>shadow_quantile</code></td>
 <td><code>1.0</code></td>
-<td>Shadow score quantile for Boruta. One uses the maximum.</td>
+<td>The Boruta reference quantile. A value of 1.0 uses the largest shadow score.</td>
 </tr>
 <tr>
 <td><code>include_tentative</code></td>
@@ -1390,7 +1434,7 @@
 </tr>
 </tbody>
 </table>
-<p>Use dense arrays or pandas and Polars frames. A Polars <code>LazyFrame</code> is collected. Named columns must be unique. With named training and evaluation frames the selector checks names and reorders columns to match training. Arrays use positional order. Unseen categories become <code>NaN</code> in the encoded representation. An original frame retains its raw values. Call <code>set_output(transform="pandas")</code> or <code>set_output(transform="polars")</code> to choose a table output.</p>
+<p>Use a dense NumPy array, a pandas DataFrame or a Polars DataFrame. The selector collects a Polars <code>LazyFrame</code> before processing it. Named columns must be unique. When both training and evaluation inputs have names, the selector checks them and restores the training order. Arrays use positional order. Unseen categories become <code>NaN</code> in the encoded representation. Preserving a frame keeps its original values. Call <code>set_output(transform="pandas")</code> or <code>set_output(transform="polars")</code> to choose a table output.</p>
 <h3 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1886,7 +1930,7 @@
 
     <div class="doc doc-contents first">
 
-        <p>Build a scikit-learn <code>Pipeline</code> with leak-free feature selection.</p>
+        <p>Build a scikit-learn pipeline that fits selection within each training fold.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -2005,8 +2049,8 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Safety floor guaranteeing at least one feature enters <code>estimator</code>
-during cross-validation or grid search.</p>
+                <p>Minimum number of columns requested for prediction. The default may
+add a column even if the raw selection is empty.</p>
               </div>
             </td>
             <td>
@@ -2254,8 +2298,8 @@ fast <code>gain -&gt; cpi</code> two-stage screen for <code>P &gt; 80</code> fea
             <td>
               <div class="doc-md-description">
                 <p>Importance metric for <code>null_importance</code>, <code>rfe</code>, <code>boruta_shap</code>,
-and <code>knockoffs</code>: <code>"shap"</code> (native zero-dependency TreeSHAP) or
-<code>"gain"</code>.</p>
+and <code>knockoffs</code>: <code>"shap"</code> or <code>"gain"</code>. XGBoost and LightGBM
+provide native TreeSHAP. Other estimators use their available scores.</p>
               </div>
             </td>
             <td>
@@ -2575,7 +2619,7 @@ Defaults to <code>"bonferroni"</code> for <code>boruta_shap</code> and <code>"bh
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Minimum selected features guaranteed after fitting.</p>
+                <p>Minimum number of selected features, capped by the input width.</p>
               </div>
             </td>
             <td>

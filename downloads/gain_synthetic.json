@@ -1,0 +1,6870 @@
+[
+  {
+    "rho": 0.0,
+    "seed": 0,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          23,
+          28,
+          71,
+          72,
+          73,
+          76,
+          77
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 7
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          28,
+          72,
+          76,
+          77
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 4
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          16,
+          22,
+          25,
+          73
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 3
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          42,
+          46,
+          67,
+          77,
+          79
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 5
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 1,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          23,
+          24,
+          50,
+          52,
+          58,
+          66,
+          72,
+          73,
+          74,
+          78
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 10
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          66,
+          74
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          28
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          29,
+          37,
+          38,
+          40,
+          50,
+          59,
+          65,
+          78
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 8
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 2,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          28,
+          29,
+          45,
+          68,
+          77,
+          79
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          68
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          16,
+          36,
+          39,
+          68,
+          78
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 3,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          16,
+          52,
+          53,
+          77
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          16,
+          52
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          34,
+          37
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          24,
+          30,
+          39,
+          78
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 4,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19,
+          20,
+          21,
+          37,
+          40,
+          42,
+          53,
+          60,
+          63,
+          72
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 9
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          21,
+          42
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19,
+          63
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          19,
+          25,
+          32,
+          42,
+          55,
+          57,
+          63,
+          65,
+          72
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 8
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 5,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          40,
+          46,
+          48,
+          59,
+          62,
+          76
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          40,
+          46,
+          59
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 3
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          29,
+          36,
+          49
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 3
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          46,
+          50,
+          53,
+          55,
+          57,
+          74,
+          79
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 7
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 6,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          24,
+          37,
+          63,
+          69,
+          74,
+          75,
+          76
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 7
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          24,
+          63,
+          74
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 3
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          53
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          20,
+          24,
+          26,
+          52,
+          63,
+          64,
+          71
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 7
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 7,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          26,
+          30,
+          31,
+          46,
+          54,
+          62,
+          67,
+          76
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          67
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          20,
+          21,
+          26,
+          44,
+          47,
+          59,
+          60
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 7
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 8,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          16,
+          24,
+          29,
+          30,
+          34,
+          35,
+          36,
+          37,
+          48,
+          50,
+          52,
+          74
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 11
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          36
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          61
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          23,
+          45,
+          52,
+          64
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 9,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          22,
+          31,
+          66,
+          75
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 4
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          31
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          69
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          36,
+          43,
+          47,
+          54,
+          56,
+          79
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 6
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 10,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          26,
+          30,
+          39,
+          40,
+          45,
+          54,
+          64,
+          67
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          26,
+          45
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          41,
+          51
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          20,
+          23,
+          30,
+          62,
+          76
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 5
+      }
+    }
+  },
+  {
+    "rho": 0.0,
+    "seed": 11,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          16,
+          21,
+          22,
+          24,
+          25,
+          28,
+          45,
+          49,
+          53,
+          63,
+          67,
+          72,
+          76
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 12
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          63
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          57
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          21,
+          28,
+          29,
+          30,
+          45,
+          65,
+          78
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 7
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50000,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          15,
+          16,
+          19,
+          39,
+          40,
+          46,
+          54,
+          65,
+          79
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          15,
+          79
+        ],
+        "signals": 8,
+        "proxies": 1,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          15,
+          23,
+          39,
+          40,
+          48,
+          55,
+          56,
+          59,
+          77
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 8
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50001,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          25,
+          28,
+          44,
+          53,
+          54,
+          61,
+          71,
+          73,
+          79
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 9
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          28,
+          61
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          26,
+          31
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          17,
+          30,
+          44,
+          55,
+          57,
+          73,
+          79
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 6
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50002,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          20,
+          28,
+          31,
+          46,
+          57,
+          63,
+          65,
+          74
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "signals": 9,
+        "proxies": 1,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          45,
+          54,
+          56,
+          60,
+          63,
+          72,
+          74,
+          77,
+          78
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 9
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50003,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          15,
+          28,
+          39,
+          46,
+          51,
+          54,
+          55,
+          60,
+          73,
+          75,
+          76,
+          79
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 11
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          55
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          34
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          31,
+          34,
+          51,
+          59
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50004,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          17,
+          25,
+          34,
+          57,
+          61,
+          68,
+          75
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          61,
+          75
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          24
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          17,
+          40,
+          57,
+          78
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50005,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          30,
+          46,
+          48,
+          53,
+          60,
+          61,
+          74,
+          79
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          46,
+          61
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 2
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          45
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          18,
+          60
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50006,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          29,
+          33,
+          39,
+          43,
+          45,
+          69
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15
+        ],
+        "signals": 9,
+        "proxies": 1,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          22,
+          35,
+          43,
+          49,
+          59
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 5
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50007,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          40,
+          64,
+          65,
+          71,
+          74
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          64
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          51
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50008,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          16,
+          18,
+          28,
+          31,
+          42,
+          53,
+          60,
+          72
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          30,
+          36,
+          72
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50009,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          16,
+          20,
+          38,
+          44,
+          49,
+          59
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          59
+        ],
+        "signals": 9,
+        "proxies": 0,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          24,
+          34
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50010,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15,
+          17,
+          24,
+          45,
+          46,
+          48,
+          54,
+          58,
+          67,
+          72
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          17,
+          46
+        ],
+        "signals": 8,
+        "proxies": 1,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          27,
+          30,
+          33,
+          44,
+          50,
+          66
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 6
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "seed": 50011,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          19,
+          40,
+          53,
+          59,
+          60,
+          63,
+          65,
+          68,
+          79
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 8
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          68
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          20,
+          41
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          19,
+          26,
+          55,
+          65,
+          66,
+          68,
+          69
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 6
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85000,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          39,
+          49,
+          53
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          15,
+          17
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          18
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19,
+          32,
+          42
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85001,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          17,
+          29,
+          32,
+          35
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          15
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19,
+          49,
+          59
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85002,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19,
+          35
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 1
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          43
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19,
+          42,
+          43,
+          69
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85003,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16,
+          18,
+          24,
+          25,
+          33,
+          61,
+          70,
+          73
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 7,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          24,
+          45
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85004,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          48,
+          56,
+          70,
+          72
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 4
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          18
+        ],
+        "signals": 7,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          67
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          25,
+          41
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85005,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          50,
+          71
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17
+        ],
+        "signals": 6,
+        "proxies": 6,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          43,
+          73
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          25,
+          50,
+          57,
+          77
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85006,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          64,
+          65,
+          75
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          61,
+          73,
+          75
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85007,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          46,
+          73
+        ],
+        "signals": 10,
+        "proxies": 10,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85008,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          16,
+          17,
+          29,
+          44,
+          51,
+          52,
+          71,
+          79
+        ],
+        "signals": 9,
+        "proxies": 4,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          15,
+          17
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          68
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          28,
+          53,
+          68
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85009,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          17,
+          18,
+          19,
+          48,
+          51,
+          73,
+          75
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 4
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          15,
+          17,
+          19
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          63,
+          73
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85010,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          29,
+          49,
+          59,
+          62,
+          74,
+          77
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          17
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          14,
+          17
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          53
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          62,
+          76
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.85,
+    "seed": 85011,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15,
+          16,
+          17,
+          19,
+          33,
+          35,
+          66,
+          67,
+          79
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          17,
+          19
+        ],
+        "signals": 7,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15,
+          17,
+          19,
+          32,
+          34,
+          54,
+          71,
+          77
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 5
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90000,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          56,
+          71,
+          73,
+          79
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 4
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15
+        ],
+        "signals": 10,
+        "proxies": 3,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          17
+        ],
+        "signals": 8,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          34,
+          51,
+          79
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 3
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          19,
+          34,
+          41,
+          73
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90001,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          37,
+          64,
+          71
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          37
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19,
+          28
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90002,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          42,
+          61,
+          76
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          15,
+          16,
+          17
+        ],
+        "signals": 7,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          18
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90003,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          31,
+          42,
+          62,
+          69,
+          78
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          19,
+          31
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90004,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          38,
+          46
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          14,
+          15,
+          17,
+          19
+        ],
+        "signals": 8,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          24,
+          48,
+          75
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 3
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          40,
+          68
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90005,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          62,
+          64
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 7,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          71,
+          74
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          35,
+          46,
+          61
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 3
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90006,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          41,
+          52,
+          58,
+          60,
+          78
+        ],
+        "signals": 10,
+        "proxies": 10,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          15
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          62
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90007,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          61
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 1
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          15,
+          17
+        ],
+        "signals": 7,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          39,
+          66
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90008,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          35,
+          43,
+          44,
+          68
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15
+        ],
+        "signals": 6,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19,
+          32,
+          35,
+          36,
+          39,
+          64,
+          78
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 6
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90009,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          30,
+          37,
+          54,
+          67,
+          79
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 5
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 4,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          14,
+          15
+        ],
+        "signals": 7,
+        "proxies": 3,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          48
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90010,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          46,
+          55,
+          56,
+          57,
+          59,
+          60
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 6
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15,
+          19
+        ],
+        "signals": 5,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          19,
+          50
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "seed": 90011,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          25,
+          39,
+          40,
+          49,
+          65,
+          73,
+          79
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 7
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          15,
+          16,
+          79
+        ],
+        "signals": 8,
+        "proxies": 3,
+        "noise": 1
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          25,
+          75
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          65,
+          71
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95000,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          30,
+          61
+        ],
+        "signals": 10,
+        "proxies": 10,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 8,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          14,
+          38
+        ],
+        "signals": 10,
+        "proxies": 2,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          55
+        ],
+        "signals": 10,
+        "proxies": 10,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95001,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          31,
+          46,
+          78
+        ],
+        "signals": 9,
+        "proxies": 9,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 5,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          33
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95002,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          62,
+          75,
+          78
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 4
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          19
+        ],
+        "signals": 7,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          57
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          46
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95003,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          43,
+          53
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19
+        ],
+        "signals": 7,
+        "proxies": 6,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          21,
+          41,
+          58
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 3
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95004,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          32,
+          46,
+          63
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "signals": 8,
+        "proxies": 8,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          36,
+          39,
+          46,
+          48,
+          50,
+          76
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 6
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19
+        ],
+        "signals": 9,
+        "proxies": 8,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95005,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          22
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15,
+          19
+        ],
+        "signals": 5,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95006,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          36,
+          64,
+          77
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15
+        ],
+        "signals": 7,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          68
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24,
+          40,
+          66,
+          74
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 4
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95007,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          64
+        ],
+        "signals": 10,
+        "proxies": 10,
+        "noise": 1
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 7,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          60,
+          73
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 2
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          51,
+          69
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 2
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95008,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          32,
+          54,
+          76
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 6,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15
+        ],
+        "signals": 10,
+        "proxies": 1,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 8,
+        "noise": 0
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95009,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          59
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17
+        ],
+        "signals": 9,
+        "proxies": 6,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          26,
+          34,
+          36,
+          52,
+          67
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 5
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          57
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95010,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          25,
+          77
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 2
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 5,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "signals": 5,
+        "proxies": 5,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 0
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          48
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 1
+      }
+    }
+  },
+  {
+    "rho": 0.95,
+    "seed": 95011,
+    "methods": {
+      "native_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          19,
+          56,
+          64,
+          70
+        ],
+        "signals": 10,
+        "proxies": 7,
+        "noise": 3
+      },
+      "total_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          17,
+          19
+        ],
+        "signals": 10,
+        "proxies": 6,
+        "noise": 0
+      },
+      "matched_gain": {
+        "selected": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12,
+          15,
+          19
+        ],
+        "signals": 7,
+        "proxies": 4,
+        "noise": 0
+      },
+      "cpi": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          39
+        ],
+        "signals": 10,
+        "proxies": 0,
+        "noise": 1
+      },
+      "full_gain": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          57,
+          58
+        ],
+        "signals": 10,
+        "proxies": 9,
+        "noise": 2
+      }
+    }
+  }
+]

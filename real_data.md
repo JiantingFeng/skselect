@@ -4,6 +4,8 @@ How much predictive accuracy remains after selection? This page compares four re
 
 The true conditional signal set is unknown in these datasets. We report predictive scores and the columns that survive. Use the [synthetic benchmarks](benchmarks.md) to measure power and false discoveries against known labels.
 
+Here, “gain” means the selector's total split gain. The final predictors are scikit-learn models. To compare XGBoost's **average** split gain against RFE and null importance with XGBoost as the final predictor, see the [separate head-to-head experiment](gain_comparison.md#prediction).
+
 <a id="stability"></a>
 
 ## Which columns survived each fold?
@@ -15,15 +17,15 @@ Compare the same five training folds across methods. A filled square marks a col
 
 ## Run the examples
 
-From the source directory, install the table and XGBoost extras. The default command reads two datasets bundled with scikit-learn. The second command also downloads Sonar from UCI and Ozone from OpenML. The script checks both files against pinned SHA-256 hashes before parsing them.
+Save the [example script](downloads/real_data.py) and run these commands from its directory. The default command reads two datasets bundled with scikit-learn. The last command also downloads Sonar from UCI and Ozone from OpenML. The script checks both files against pinned SHA-256 hashes before parsing them.
 
 ```bash
-uv sync --locked --no-dev --extra dataframes --extra xgboost
-uv run --no-sync python examples/real_data.py
-uv run --no-sync python examples/real_data.py --dataset all --output real_data.json
+python -m pip install "skselect[dataframes,xgboost]"
+python real_data.py
+python real_data.py --dataset all --output real_data.json
 ```
 
-For one dataset, use `--dataset diabetes`, `--dataset wisconsin`, `--dataset sonar` or `--dataset ozone`. Download the [script](downloads/real_data.py) and [fold-level outputs](downloads/real_data.json). The output contains no raw observations.
+For one dataset, use `--dataset diabetes`, `--dataset wisconsin`, `--dataset sonar` or `--dataset ozone`. The [fold-level outputs](downloads/real_data.json) contain no raw observations.
 
 <a id="examples"></a>
 

@@ -56,7 +56,7 @@ def main() -> None:
         f"(output type: {type(out_dirty).__name__})"
     )
 
-    # 3. Leak-free sklearn Pipeline with cross-validation.
+    # 3. Fit the selector separately in each cross-validation fold.
     pipe = make_selection_pipeline(
         Ridge(alpha=1.0),
         method="cpi",

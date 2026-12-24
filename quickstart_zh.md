@@ -6,16 +6,19 @@
 
 ## 选择安装方式
 
-从私有仓库的 Releases 页面下载 wheel 文件后，在下载目录运行 `python -m pip install ./skselect-0.1.0-py3-none-any.whl` 即可安装。离线网页在 `skselect-docs.zip` 中，解压后打开 `index.html`。
-
-在源码根目录中运行以下命令，安装核心依赖并进入解释器。
+在 Python 3.12 或更高版本的环境中，从 [PyPI](https://pypi.org/project/skselect/) 安装。
 
 ```bash
-uv sync --locked --no-dev
-uv run --no-sync python
+python -m pip install skselect
 ```
 
-如果要运行这一页的全部示例，请使用 `uv sync --locked --all-extras --no-dev`。已有虚拟环境可直接用 `python -m pip install .`，或使用 `python -m pip install '.[xgboost,lightgbm,dataframes,plotting]'` 安装所有扩展。
+要运行全部七个示例，请安装可选扩展。
+
+```bash
+python -m pip install "skselect[xgboost,lightgbm,dataframes,plotting]"
+```
+
+[GitHub Release](https://github.com/JiantingFeng/skselect/releases/latest) 另提供 wheel、源码和离线网页。下载 `skselect-docs.zip` 后解压，打开 `index.html` 即可阅读。想直接比较特征筛选效果，可看[与 XGBoost 原生增益的对照实验](gain_comparison.md)。
 
 | 可选扩展 | 何时需要 |
 | --- | --- |

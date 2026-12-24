@@ -12,6 +12,8 @@
       
       
       
+        <link rel="canonical" href="https://jiantingfeng.github.io/skselect/methods.html">
+      
       
       
       
@@ -226,6 +228,22 @@
   
   
     <li class="md-tabs__item">
+      <a href="./gain_comparison.html" class="md-tabs__link">
+        
+  
+  Gain comparison
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="./real_data.html" class="md-tabs__link">
         
   
@@ -397,6 +415,32 @@
     
   
   Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./gain_comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gain comparison
 
     
   </span>
@@ -1121,7 +1165,7 @@ I_j^{\mathrm{SHAP}}=\frac{1}{nC}\sum_{i=1}^n\sum_{c=1}^{C}|\phi_{icj}|.
 \]</div>
 <p>Here <span class="arithmatex">\(C=1\)</span> for regression and binary outputs. Other scikit-learn estimators use histogram split gain, <code>feature_importances_</code>, absolute coefficients scaled by column standard deviation, or a three-shuffle prediction-sensitivity score. Only the XGBoost and LightGBM paths compute native TreeSHAP. See <a href="references.html">references 3, 10, 11 and 15</a>.</p>
 <h2 id="permutation">Permutation importance<a class="headerlink" href="#permutation" title="Permanent link">&para;</a></h2>
-<p>For a higher-is-better validation score <span class="arithmatex">\(M\)</span>, shuffle column <span class="arithmatex">\(j\)</span> independently in each of <span class="arithmatex">\(R\)</span> repeats. Let <span class="arithmatex">\(X^{(j,r)}\)</span> denote the perturbed validation matrix.</p>
+<p>For a validation score <span class="arithmatex">\(M\)</span> where larger values are better, shuffle column <span class="arithmatex">\(j\)</span> independently in each of <span class="arithmatex">\(R\)</span> repeats. Let <span class="arithmatex">\(X^{(j,r)}\)</span> denote the perturbed validation matrix.</p>
 <div class="arithmatex">\[
 \Delta_{jr}=M(\hat f,X,y)-M(\hat f,X^{(j,r)},y),\qquad
 I_j=\frac{1}{R}\sum_{r=1}^R\Delta_{jr}.
@@ -1132,7 +1176,7 @@ I_j=\frac{1}{R}\sum_{r=1}^R\Delta_{jr}.
 <li>For binary <code>"roc_auc"</code> or a two-argument metric with at least ten validation rows, draw 120 paired bootstrap row samples, cycling through the stored permutations. Skip invalid draws. If <span class="arithmatex">\(B\)</span> scores are valid, the estimated tail fraction is <span class="arithmatex">\((1+\#\{b:\Delta_b^*\leq0\})/(1+B)\)</span>. This has limited resolution and is approximate.</li>
 <li>Other scorers use a one-sided t statistic over repeat differences. That describes variation from shuffling a fixed holdout. With only one repeat there is no repeat variance estimate and the fallback p-value is one.</li>
 </ul>
-<p>Keep columns above <code>threshold</code> (default zero) whose adjusted p-values are at most <code>alpha</code>. For a custom loss, use <a href="quickstart.html#validation">a negative scorer</a>. Background: <a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001)</a> and <a href="https://www.jmlr.org/papers/v20/18-760.html">Fisher et al. (2019)</a>.</p>
+<p>Keep columns above <code>threshold</code> (default zero) whose adjusted p-values are at most <code>alpha</code>. For a custom loss, use <a href="quickstart.html#validation">a negative scorer</a>. For background, see <a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001)</a> and <a href="https://www.jmlr.org/papers/v20/18-760.html">Fisher et al. (2019)</a>.</p>
 <h2 id="null">Null importance<a class="headerlink" href="#null" title="Permanent link">&para;</a></h2>
 <p>Fit the original model to obtain <span class="arithmatex">\(I_j\)</span>. Refit a clone after each of <span class="arithmatex">\(K\)</span> independent target permutations to obtain <span class="arithmatex">\(I_j^{(k)}\)</span>. The selection rule and reported tail fraction are</p>
 <div class="arithmatex">\[
