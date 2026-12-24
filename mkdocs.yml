@@ -1,0 +1,91 @@
+# Zensical reads this configuration directly. The build also works under file://.
+site_name: skselect
+docs_dir: build/docs
+site_description: Statistical feature selection for scikit-learn pipelines, XGBoost, and LightGBM.
+use_directory_urls: false
+strict: true
+not_in_nav: |
+  quickstart_zh.md
+
+theme:
+  name: material
+  variant: modern
+  custom_dir: overrides
+  language: en
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: lucide/moon
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: lucide/sun
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+
+nav:
+  - Overview: index.md
+  - Quickstart: quickstart.md
+  - Real data: real_data.md
+  - Methods: methods.md
+  - API reference: api_reference.md
+  - Benchmarks: benchmarks.md
+  - References: references.md
+  - For agents: agents.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+extra_css:
+  - vendor/katex.min.css
+  - stylesheets/skselect.css
+extra_javascript:
+  - vendor/katex.min.js
+  - javascripts/reader.js
+extra:
+  generator: false
+  polyfills:
+    - vendor/iframe-worker.js
+
+plugins:
+  - search
+  - offline
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: true
+            show_signature_annotations: true
+            separate_signature: true
+            heading_level: 3
+            members: false
+            merge_init_into_class: true

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project]
+name = "skselect"
+version = "0.1.0"
+description = "Self-contained statistical feature selection for scikit-learn, XGBoost, and LightGBM pipelines."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "skselect contributors" }]
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "scikit-learn>=1.6",
+]
+
+[project.optional-dependencies]
+xgboost = ["xgboost>=3.0"]
+lightgbm = ["lightgbm>=4.5"]
+dataframes = ["pandas>=3.0", "polars>=2.0"]
+plotting = ["matplotlib>=3.10"]
+
+[dependency-groups]
+docs = [
+    "zensical>=0.1.7",
+    "mkdocstrings-python>=2.0",
+]
+dev = [
+    { include-group = "docs" },
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17",
+    "ty>=1.5",
+    "mypy>=2.5",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skselect"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

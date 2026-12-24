@@ -1,0 +1,74 @@
+name: PyPI preflight and optional manual publishing
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing private release tag, for example v0.1.0
+        type: string
+        required: true
+      publish:
+        description: Publish the Python source and wheel publicly on PyPI
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Verify an existing release without uploading
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify tag, distributions and SHA-256 checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          ALLOW_PUBLIC: ${{ vars.SKSELECT_ENABLE_PYPI }}
+          REQUEST_PUBLIC: ${{ inputs.publish }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$REQUEST_PUBLIC" = true && "$ALLOW_PUBLIC" != true ]]; then
+            echo "::error::Public upload is disabled in repository variables."
+            exit 1
+          fi
+          gh release download "$TAG" -D release -p SHA256SUMS -p '*.whl' -p '*.tar.gz'
+          cd release
+          version="${TAG#v}"
+          wheel="skselect-$version-py3-none-any.whl"
+          sdist="skselect-$version.tar.gz"
+          mkdir ../dist
+          for file in "$wheel" "$sdist"; do
+            digest=$(awk -v file="$file" '$2 == file {print $1}' SHA256SUMS)
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+            printf '%s  %s\n' "$digest" "$file" | sha256sum --check -
+            cp "$file" ../dist/
+          done
+          echo "Verified both distributions for $TAG" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.publish && vars.SKSELECT_ENABLE_PYPI == 'true'
+        with:
+          name: pypi-distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Upload to public PyPI with OIDC
+    needs: preflight
+    if: github.ref == 'refs/heads/main' && inputs.publish && vars.SKSELECT_ENABLE_PYPI == 'true'
+    environment: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

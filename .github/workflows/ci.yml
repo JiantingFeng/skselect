@@ -1,0 +1,140 @@
+name: Tests, private docs and releases
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  MPLBACKEND: Agg
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  build:
+    name: Check, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: tools/package.json
+      - name: Install locked dependencies
+        run: uv sync --locked --all-extras --all-groups
+      - name: Verify source, documentation examples and benchmark records
+        run: |
+          uv run --no-sync ruff check src tests examples benchmarks tools
+          uv run --no-sync ruff format --check src tests examples benchmarks tools
+          uv run --no-sync ty check src/skselect
+          uv run --no-sync mypy src/skselect
+          uv run --no-sync pytest -q -W error --cov=skselect --cov-fail-under=90
+          uv run --no-sync python examples/quickstart_demo.py
+          uv run --no-sync python examples/real_data.py
+      - name: Build and verify offline documentation
+        run: |
+          uv run --no-sync python tools/build_docs.py
+          uv run --no-sync python tools/check_docs.py
+      - name: Build distributions and checksums
+        run: |
+          uv build --no-sources
+          uv run --no-sync python tools/check_dist.py
+          (cd site && zip -q -r ../dist/skselect-docs.zip .)
+          (cd dist && sha256sum *.whl *.tar.gz skselect-docs.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  install:
+    name: Core wheel on Python ${{ matrix.python }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: dist
+      - name: Install without optional dependencies
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          uv venv --python "${{ matrix.python }}" .venv
+          uv pip install dist/*.whl
+          uv pip check
+          .venv/bin/python -I tools/smoke_wheel.py
+
+  docs:
+    name: Deploy private documentation
+    if: github.event.repository.private && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: private-documentation
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: dist
+      - name: Publish a browsable Markdown branch with the offline HTML site
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          unzip -q dist/skselect-docs.zip -d "$RUNNER_TEMP/site"
+          bash tools/deploy_docs.sh "$RUNNER_TEMP/site"
+
+  release:
+    name: Publish private GitHub release
+    if: github.event.repository.private && github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: dist
+      - name: Attach the exact verified files to this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "skselect $GITHUB_REF_NAME" \
+            --notes "Private Python distributions and offline documentation. Extract skselect-docs.zip and open index.html. Verify downloads with SHA256SUMS." \
+            dist/*.whl dist/*.tar.gz dist/skselect-docs.zip dist/SHA256SUMS

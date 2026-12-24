@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="describedby" href="{{ 'llms.txt' | url }}">
+  {% if page and page.url and page.url != "404.html" %}
+  <link rel="alternate" type="text/markdown" href="{{ page.url | replace(".html", ".md") | url }}">
+  {% endif %}
+{% endblock %}

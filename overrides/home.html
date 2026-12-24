@@ -1,0 +1,40 @@
+{% extends "main.html" %}
+{% block content %}
+<section class="sk-hero" aria-labelledby="sk-name">
+  <div class="sk-intro">
+    <div class="sk-kicker">Feature selection for Python</div>
+    <h1 id="sk-name">sk<span>select</span></h1>
+    <p>Select features inside each cross-validation fold. Compare strongly correlated columns with scikit-learn, XGBoost or LightGBM.</p>
+    <div class="sk-actions">
+      <a class="sk-primary" href="quickstart.html">Get started <span aria-hidden="true">→</span></a>
+      <a href="api_reference.html">API reference</a>
+    </div>
+  </div>
+  <figure class="sk-lab" data-lab>
+    <div class="sk-lab-head">
+      <h2>Which features survive?</h2>
+      <label>ρ
+        <select aria-label="Correlation between a signal and its proxy">
+          <option>0.00</option><option>0.50</option><option>0.85</option>
+          <option>0.90</option><option selected>0.95</option>
+        </select>
+      </label>
+    </div>
+    <div class="sk-controls" role="group" aria-label="Selection method">
+      <button type="button" data-method="gain" aria-pressed="true">Gain</button>
+      <button type="button" data-method="cpi" aria-pressed="false">CPI</button>
+      <button type="button" data-method="knockoffs_plus" aria-pressed="false">Knockoff+</button>
+      <button type="button" data-method="boruta_shap" aria-pressed="false">Boruta</button>
+    </div>
+    <div class="sk-chart" role="group" aria-label="Selections per feature pair in 12 runs"></div>
+    <div class="sk-summary" aria-live="polite"></div>
+    <figcaption>Selections in 12 runs · 10 correlated pairs · <a href="benchmarks.html">Study design</a></figcaption>
+    <noscript><a href="benchmarks.html">Read the static results tables</a></noscript>
+  </figure>
+</section>
+<div class="sk-home-body">
+  {{ page.content }}
+</div>
+<script src="assets/benchmark-data.js"></script>
+<script src="javascripts/demo.js"></script>
+{% endblock %}
