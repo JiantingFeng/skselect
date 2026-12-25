@@ -103,6 +103,14 @@ def test_folds_match_reported_scores_and_unforced_counts():
 
 def test_gain_comparison_uses_matched_width_and_measured_counts():
     runs = json.loads((RESULTS / "gain_synthetic.json").read_text())
+    report = (RESULTS.parents[1] / "docs/gain_comparison.md").read_text()
+    labels = {
+        "native_gain": "Avg. gain",
+        "total_gain": "Total gain",
+        "matched_gain": "Gain @ k",
+        "cpi": "CPI",
+        "full_gain": "Gain, all rows",
+    }
     assert len(runs) == 60
     expected = {
         (rho, 1000 * round(100 * rho) + i)
@@ -112,13 +120,7 @@ def test_gain_comparison_uses_matched_width_and_measured_counts():
     assert {(r["rho"], r["seed"]) for r in runs} == expected
     for run in runs:
         choices = run["methods"]
-        assert choices.keys() == {
-            "native_gain",
-            "total_gain",
-            "matched_gain",
-            "cpi",
-            "full_gain",
-        }
+        assert choices.keys() == labels.keys()
         assert len(choices["matched_gain"]["selected"]) == len(
             choices["cpi"]["selected"]
         )
@@ -130,13 +132,10 @@ def test_gain_comparison_uses_matched_width_and_measured_counts():
             assert result["proxies"] == len(selected.intersection(range(10, 20)))
             assert result["noise"] == len(selected.intersection(range(20, 80)))
 
-    for key in ("cpi", "native_gain", "matched_gain"):
+    for key, label in labels.items():
         cases = [r["methods"][key] for r in runs if r["rho"] == 0.95]
         counts = [sum(r[k] for r in cases) for k in ("signals", "proxies", "noise")]
-        formatted = "| " + " | ".join(map(str, counts)) + " |"
-        for page in ("docs/index.md", "README.md"):
-            markdown = (RESULTS.parents[1] / page).read_text()
-            assert formatted in markdown.replace("**", "")
+        assert f"| {label} | {' | '.join(map(str, counts))} |" in report
 
 
 def test_gain_comparison_uses_all_real_folds():

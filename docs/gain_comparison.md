@@ -2,7 +2,7 @@
 
 Gain tells you which features improved the splits in a fitted tree. Removing redundant measurements, minimizing prediction error on new rows and keeping a small set of useful variables are different goals. Each calls for a different comparison.
 
-- **Remove noisy copies.** With the same column count in each simulated dataset, CPI recovered 120 signal columns across 12 runs. Average gain recovered 81.
+- **Remove noisy copies.** With the same column count in each simulated dataset, conditional permutation importance (CPI) recovered 120 signal columns across 12 runs. Average gain recovered 81.
 - **Improve prediction.** Recursive feature elimination (RFE) lowered ozone prediction error in all five time-ordered test blocks. It kept more columns than gain.
 - **Reduce the input width.** On Sonar, null importance retained 11.2 of 60 columns and achieved a mean ROC AUC of 0.900. Average gain retained 23.4 and achieved 0.887.
 
@@ -14,7 +14,7 @@ The four datasets also include cases where selecting fewer columns hurt predicti
 
 For each of 12 seeds at each correlation, we generated 80 columns. Ten signals enter the response. Each signal has one proxy, and another 60 columns are independent noise. Each proxy has the form $X'_j=\rho X_j+\sqrt{1-\rho^2}\,\eta_j$ with independent standard normal noise $\eta_j$.
 
-The default `XGBFeatureSelector` fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as `fitted_estimator_`. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. See the [runnable first seed](index.md) and [selection records for all 60 datasets](../benchmarks/results/gain_synthetic.json).
+The default `XGBFeatureSelector` fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as `fitted_estimator_`. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. [Run the first seed](#example) or inspect the [selection records for all 60 datasets](../benchmarks/results/gain_synthetic.json).
 
 | Label | Rule |
 | --- | --- |
@@ -26,9 +26,13 @@ The default `XGBFeatureSelector` fitted a 150-tree XGBoost regressor to 1,000 ro
 
 [XGBoost defines both gain scores](https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.get_score). It does not prescribe a selection threshold. We use the [scikit-learn mean cutoff](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html). Features absent from every split receive a score of zero.
 
-### Selection at correlation 0.95
+<a id="selection-at-correlation-095"></a>
 
-Each cell counts selected columns across 12 runs. There are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.
+### Which signals and proxies survive?
+
+Switch between **Gain @ k** and **CPI** to compare methods that kept the same number of columns in each run. Focus a pair to see how often each column survived. The chart shows only the ten signal–proxy pairs.
+
+The table fixes the correlation at **0.95** and includes the independent noise columns. Across 12 runs there are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.
 
 <!-- gain-synthetic -->
 
@@ -98,6 +102,39 @@ Diabetes uses shuffled K-fold splits. Wisconsin and Sonar use stratified shuffle
 RFE and CPI reserve the last quarter of each Ozone training window or a seeded quarter of each other training fold for validation. RFE removes 20% of remaining features per round and selects by ROC AUC or negative RMSE. Null importance and Boruta-SHAP each run 30 rounds. CPI uses ten repetitions. Outer test rows never enter model fitting or feature selection for their fold. The five scores are descriptive and their training sets overlap. The true conditional signal labels are unknown on these datasets.
 
 [Download the fold records](../benchmarks/results/gain_real.json) to inspect individual held-out scores and column names. No conclusion about population FDR follows from these predictive metrics.
+
+<a id="example"></a>
+
+## Run one paired example
+
+Install `skselect[xgboost]` and run the first seed at correlation 0.95. Both rules below use the same fitted XGBoost model. The three counts are signals, proxies and independent noise, in that order.
+
+```python
+from sklearn.feature_selection import SelectFromModel
+from skselect import XGBFeatureSelector, make_collinear_synthetic
+
+X, y, truth = make_collinear_synthetic(
+    n_samples=1400, rho=0.95, random_state=95000
+)
+cpi = XGBFeatureSelector(
+    method="cpi", fdr=0.10, n_jobs=4, random_state=95000
+)
+cpi.fit(X[:1000], y[:1000], X_val=X[1000:], y_val=y[1000:])
+
+gain = SelectFromModel(
+    cpi.fitted_estimator_, prefit=True, threshold="mean"
+)
+groups = ["signal_indices", "collinear_indices", "noise_indices"]
+for name, rule in [("Gain", gain), ("CPI", cpi)]:
+    mask = rule.get_support()
+    counts = [mask[truth[group]].sum() for group in groups]
+    print(name, *counts)
+```
+
+```text
+Gain 10 10 2
+CPI 10 2 1
+```
 
 ## Reproduce both comparisons
 

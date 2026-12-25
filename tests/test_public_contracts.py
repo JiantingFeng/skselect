@@ -149,20 +149,25 @@ def test_keyword_only_metric_options_are_not_estimator_arguments():
         "README.md",
         "docs/index.md",
         "docs/quickstart.md",
+        "docs/gain_comparison.md",
         "docs/agents.md",
         "docs/real_data.md",
     ],
 )
-def test_documented_recipes_run_independently(path, tmp_path, monkeypatch):
+def test_documented_recipes_run_independently(path, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("MPLBACKEND", "Agg")
-    blocks = re.findall(r"```python\n(.*?)\n```", (ROOT / path).read_text(), re.S)
+    recipe = re.compile(r"```python\n(.*?)\n```(?:\n\n```text\n(.*?)\n```)?", re.S)
+    blocks = recipe.findall((ROOT / path).read_text())
     assert blocks
     if path == "docs/quickstart.md":
         translated = (ROOT / "docs/quickstart_zh.md").read_text()
-        assert blocks == re.findall(r"```python\n(.*?)\n```", translated, re.S)
-    for idx, source in enumerate(blocks, 1):
+        assert blocks == recipe.findall(translated)
+    for idx, (source, expected) in enumerate(blocks, 1):
         exec(compile(source, f"{path} example {idx}", "exec"), {})
+        output = capsys.readouterr().out.strip()
+        if expected:
+            assert output == expected
 
 
 @pytest.mark.parametrize("scoring", ["neg_log_loss", "roc_auc"])
