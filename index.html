@@ -228,22 +228,6 @@
   
   
     <li class="md-tabs__item">
-      <a href="./gain_comparison.html" class="md-tabs__link">
-        
-  
-  Gain comparison
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
       <a href="./real_data.html" class="md-tabs__link">
         
   
@@ -436,10 +420,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#when-is-a-second-measurement-redundant" class="md-nav__link">
+  <a href="#wine" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        When is a second measurement redundant?
+        Which three measurements would you keep?
       </span>
     </span>
   </a>
@@ -447,10 +431,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-one-paired-example" class="md-nav__link">
+  <a href="#accuracy" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run one paired example
+        How much accuracy do you give up?
       </span>
     </span>
   </a>
@@ -458,10 +442,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-you-care-about-prediction" class="md-nav__link">
+  <a href="#correlated" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What if you care about prediction?
+        Does a second temperature reading help?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where to go next
       </span>
     </span>
   </a>
@@ -491,32 +486,6 @@
     
   
   Quickstart
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="./gain_comparison.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Gain comparison
 
     
   </span>
@@ -723,10 +692,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#when-is-a-second-measurement-redundant" class="md-nav__link">
+  <a href="#wine" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        When is a second measurement redundant?
+        Which three measurements would you keep?
       </span>
     </span>
   </a>
@@ -734,10 +703,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-one-paired-example" class="md-nav__link">
+  <a href="#accuracy" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run one paired example
+        How much accuracy do you give up?
       </span>
     </span>
   </a>
@@ -745,10 +714,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-you-care-about-prediction" class="md-nav__link">
+  <a href="#correlated" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What if you care about prediction?
+        Does a second temperature reading help?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where to go next
       </span>
     </span>
   </a>
@@ -773,136 +753,138 @@
   <div class="sk-intro">
     <div class="sk-kicker">Feature selection for Python</div>
     <h1 id="sk-name">sk<span>select</span></h1>
-    <p>Select features for scikit-learn, XGBoost and LightGBM. In 12 simulations with highly correlated inputs, XGBoost’s average gain kept <strong>104 noisy copies</strong>. Conditional permutation importance kept <strong>3</strong> and recovered all 120 signals.</p>
+    <p>Choose from seven feature selection methods for classification and regression. Add a selector to a <strong>scikit-learn pipeline</strong> so each training fold picks its own columns. XGBoost and LightGBM are optional.</p>
     <div class="sk-actions">
-      <a class="sk-primary" href="quickstart.html">Get started <span aria-hidden="true">→</span></a>
-      <a href="gain_comparison.html">Compare with gain</a>
+      <a class="sk-primary" href="quickstart.html">Quickstart <span aria-hidden="true">→</span></a>
+      <a href="methods.html">Choose a method</a>
     </div>
   </div>
-  
-<figure class="sk-lab" data-lab="paired">
-  <div class="sk-lab-head">
-    <h2>Signal or noisy copy?</h2>
-    <label>ρ
-      <select aria-label="Correlation between a signal and its proxy">
-        <option>0.00</option><option>0.50</option><option>0.85</option>
-        <option>0.90</option><option selected>0.95</option>
-      </select>
-    </label>
-  </div>
-  <div class="sk-controls" role="group" aria-label="Selection method">
-    
-    <button type="button" data-method="native_gain" aria-pressed="false">Avg. gain</button>
-    <button type="button" data-method="total_gain" aria-pressed="false">Total gain</button>
-    <button type="button" data-method="matched_gain" aria-pressed="false" title="Highest average gain, same number of columns as CPI">Gain @ k</button>
-    
-    <button type="button" data-method="cpi" aria-pressed="true">CPI</button>
-  </div>
-  <div class="sk-chart" role="group" aria-label="Selections per feature pair in 12 runs"></div>
-  <div class="sk-summary" aria-live="polite"></div>
-  <figcaption>12 runs · 10 pairs · <a href="gain_comparison.html#design">Same fitted model</a></figcaption>
-  <noscript>Read the results table below for the comparison at ρ = 0.95.</noscript>
-</figure>
-<script src="assets/benchmark-data.js"></script>
-<script src="javascripts/demo.js"></script>
+  <figure class="sk-wine" aria-labelledby="sk-wine-title">
+    <h2 id="sk-wine-title">Classifying wine by grape variety</h2>
+    <p>Mean accuracy over five folds for each measurement limit</p>
+    <dl>
+      
+      <dt>All 13</dt>
+      <dd><span aria-hidden="true" style="--score: 97.2%"></span>97.2%</dd>
+      
+      <dt>Up to 3</dt>
+      <dd><span aria-hidden="true" style="--score: 95.5%"></span>95.5%</dd>
+      
+      <dt>Up to 2</dt>
+      <dd><span aria-hidden="true" style="--score: 84.8%"></span>84.8%</dd>
+      
+      <dt>Up to 1</dt>
+      <dd><span aria-hidden="true" style="--score: 69.7%"></span>69.7%</dd>
+      
+    </dl>
+    <figcaption><a href="#accuracy">See the Python example <span aria-hidden="true">↓</span></a></figcaption>
+  </figure>
 </section>
 <div class="sk-home-body">
-  <h2 id="when-is-a-second-measurement-redundant">When is a second measurement redundant?<a class="headerlink" href="#when-is-a-second-measurement-redundant" title="Permanent link">&para;</a></h2>
-<p>A sensor records a measurement. A second column contains a noisy copy. A tree can split on either column, so both may earn a high gain score. <strong>Conditional permutation importance (CPI)</strong> asks how much predictive information each column adds once the other columns are known.</p>
-<p>In 12 simulated datasets, each with 10 signals and 10 copies at correlation 0.95, CPI retained <strong>120 of 120 signals and 3 of 120 copies</strong>. We also ranked the columns by XGBoost's average split gain and kept exactly as many columns as CPI in each run.</p>
+  <p>Use skselect to <a href="#wine">choose a subset of inputs</a>, <a href="#accuracy">compare accuracy with all inputs</a> or <a href="#correlated">check whether a correlated feature helps</a>. Each example runs independently with Python 3.12+ and the core package.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>skselect
+</span></code></pre></div>
+<h2 id="wine">Which three measurements would you keep?<a class="headerlink" href="#wine" title="Permanent link">&para;</a></h2>
+<p>A lab wants to identify a wine's grape variety with just three tests per sample. The wine dataset bundled with scikit-learn contains 13 chemical measurements. Use the training rows to decide which three to keep.</p>
+<p><code>select_features</code> returns the reduced training data. Set <code>return_selector=True</code> to also get the fitted selector and apply it to new samples without using their labels.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_wine</span>
+</span><span id="__span-1-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+</span><span id="__span-1-3"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">select_features</span>
+</span><span id="__span-1-4">
+</span><span id="__span-1-5"><span class="n">wine</span> <span class="o">=</span> <span class="n">load_wine</span><span class="p">()</span>
+</span><span id="__span-1-6"><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+</span><span id="__span-1-7">    <span class="n">wine</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">wine</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">wine</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+</span><span id="__span-1-8"><span class="p">)</span>
+</span><span id="__span-1-9"><span class="n">train_small</span><span class="p">,</span> <span class="n">selector</span> <span class="o">=</span> <span class="n">select_features</span><span class="p">(</span>
+</span><span id="__span-1-10">    <span class="n">train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"sklearn"</span><span class="p">,</span>
+</span><span id="__span-1-11">    <span class="n">max_features</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">return_selector</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-1-12"><span class="p">)</span>
+</span><span id="__span-1-13"><span class="n">test_small</span> <span class="o">=</span> <span class="n">selector</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
+</span><span id="__span-1-14"><span class="nb">print</span><span class="p">(</span><span class="n">selector</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">(</span><span class="n">wine</span><span class="o">.</span><span class="n">feature_names</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</span><span id="__span-1-15"><span class="nb">print</span><span class="p">(</span><span class="n">train_small</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">test_small</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1">['flavanoids', 'color_intensity', 'proline']
+</span><span id="__span-2-2">(133, 3) (45, 3)
+</span></code></pre></div>
+<p>Here, <code>gain</code> ranks columns by how much they improve splits in a tree ensemble. Four columns scored above the mean, so <code>max_features=3</code> kept the three highest-scoring ones. If only two had passed the cutoff, the selector would have kept two.</p>
+<p>For NumPy arrays, pass all original columns to <code>transform</code> in training order. If the lab will collect only the three chosen measurements, fit the final classifier on <code>train_small</code> and give it those three inputs in the order shown.</p>
+<h2 id="accuracy">How much accuracy do you give up?<a class="headerlink" href="#accuracy" title="Permanent link">&para;</a></h2>
+<p>Compare the same classifier on the same five splits, first with all 13 measurements and then with smaller limits. Start from the <strong>full input matrix</strong> each time. <code>make_selection_pipeline</code> learns which columns to keep inside each training fold, so the held-out labels cannot influence selection.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_wine</span>
+</span><span id="__span-3-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">cross_val_score</span>
+</span><span id="__span-3-3"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianNB</span>
+</span><span id="__span-3-4"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_selection_pipeline</span>
+</span><span id="__span-3-5">
+</span><span id="__span-3-6"><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_wine</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-7"><span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-3-8">
+</span><span id="__span-3-9">
+</span><span id="__span-3-10"><span class="k">def</span><span class="w"> </span><span class="nf">accuracy</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+</span><span id="__span-3-11">    <span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"accuracy"</span><span class="p">)</span>
+</span><span id="__span-3-12">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scores</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-3-13">
+</span><span id="__span-3-14">
+</span><span id="__span-3-15"><span class="nb">print</span><span class="p">(</span><span class="s2">"All 13"</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">(</span><span class="n">GaussianNB</span><span class="p">()))</span>
+</span><span id="__span-3-16"><span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-3-17">    <span class="n">pipe</span> <span class="o">=</span> <span class="n">make_selection_pipeline</span><span class="p">(</span>
+</span><span id="__span-3-18">        <span class="n">GaussianNB</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"sklearn"</span><span class="p">,</span>
+</span><span id="__span-3-19">        <span class="n">max_features</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-3-20">    <span class="p">)</span>
+</span><span id="__span-3-21">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Up to </span><span class="si">{</span><span class="n">limit</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">(</span><span class="n">pipe</span><span class="p">))</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1">All 13 97.2%
+</span><span id="__span-4-2">Up to 3 95.5%
+</span><span id="__span-4-3">Up to 2 84.8%
+</span><span id="__span-4-4">Up to 1 69.7%
+</span></code></pre></div>
+<p>Going from 13 measurements to three cost about <strong>1.7 percentage points</strong> of mean accuracy in these folds. Dropping to two cost another 10.7 points. If you choose a limit from these scores, evaluate that choice on fresh data or with <a href="quickstart.html#pipeline">nested cross-validation</a>.</p>
+<h2 id="correlated">Does a second temperature reading help?<a class="headerlink" href="#correlated" title="Permanent link">&para;</a></h2>
+<p>A building manager uses an outdoor sensor to predict heating demand. Would a nearby weather station add useful information? In this simulation the station reading tracks the sensor closely, but only the sensor enters the demand equation.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-5-2"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ridge</span>
+</span><span id="__span-5-3"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureSelector</span>
+</span><span id="__span-5-4">
+</span><span id="__span-5-5"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-5-6"><span class="n">sensor</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-5-7"><span class="n">station</span> <span class="o">=</span> <span class="n">sensor</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-5-8"><span class="n">demand</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">sensor</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-5-9">
+</span><span id="__span-5-10"><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">sensor</span><span class="p">,</span> <span class="n">station</span><span class="p">])</span>
+</span><span id="__span-5-11"><span class="n">selector</span> <span class="o">=</span> <span class="n">FeatureSelector</span><span class="p">(</span><span class="n">Ridge</span><span class="p">(),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"cpi"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-5-12"><span class="n">selector</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</span><span id="__span-5-13"><span class="nb">print</span><span class="p">(</span><span class="n">selector</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">([</span><span class="s2">"sensor"</span><span class="p">,</span> <span class="s2">"station"</span><span class="p">])</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1">['sensor']
+</span></code></pre></div>
+<p><strong>Conditional permutation importance (CPI)</strong> predicts each reading from the other one, then shuffles the unexplained part on validation rows. If the model's error rises, the reading may carry information of its own. Here only the sensor passed the cutoff. The result depends on the <a href="methods.html#cpi">conditional model and its assumptions</a>.</p>
+<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Across 12 runs</th>
-<th style="text-align: right;">Signals retained</th>
-<th style="text-align: right;">Copies retained</th>
-<th style="text-align: right;">Noise columns retained</th>
+<th>If you want to…</th>
+<th>Try</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>XGBoost average gain, mean cutoff</td>
-<td style="text-align: right;">119</td>
-<td style="text-align: right;">104</td>
-<td style="text-align: right;">28</td>
+<td>Keep column names and categories when a table arrives in a different order</td>
+<td><a href="quickstart.html#frames">pandas and Polars</a></td>
 </tr>
 <tr>
-<td>Total gain, mean cutoff</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">68</td>
-<td style="text-align: right;">0</td>
+<td>See which predictors survive across folds</td>
+<td><a href="real_data.html#stability">Four real datasets</a></td>
 </tr>
 <tr>
-<td>Average gain, same count as CPI</td>
-<td style="text-align: right;">81</td>
-<td style="text-align: right;">62</td>
-<td style="text-align: right;">0</td>
+<td>Screen a wide table before a more expensive selection step</td>
+<td><a href="quickstart.html#stages">Two-stage selection</a></td>
 </tr>
 <tr>
-<td>CPI</td>
-<td style="text-align: right;"><strong>120</strong></td>
-<td style="text-align: right;"><strong>3</strong></td>
-<td style="text-align: right;">20</td>
-</tr>
-</tbody>
-</table>
-<p>Switch between <strong>Gain @ k</strong> and <strong>CPI</strong> in the chart to compare the same column budget. Focus a pair to see its selection counts. The chart omits the 60 independent noise columns per dataset. Those columns matter. CPI's empirical false discovery rate was 0.142, above its 0.10 target.</p>
-<h2 id="run-one-paired-example">Run one paired example<a class="headerlink" href="#run-one-paired-example" title="Permanent link">&para;</a></h2>
-<p>Install the XGBoost extra in a Python 3.12+ environment.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"skselect[xgboost]"</span>
-</span></code></pre></div>
-<p>Start with the first of the 12 seeds. Both rules below use the very same fitted XGBoost model. The first 10 columns generate the response. The next 10 are their copies.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectFromModel</span>
-</span><span id="__span-1-2"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">XGBFeatureSelector</span><span class="p">,</span> <span class="n">make_collinear_synthetic</span>
-</span><span id="__span-1-3">
-</span><span id="__span-1-4"><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">truth</span> <span class="o">=</span> <span class="n">make_collinear_synthetic</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1400</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">95000</span><span class="p">)</span>
-</span><span id="__span-1-5"><span class="n">cpi</span> <span class="o">=</span> <span class="n">XGBFeatureSelector</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"cpi"</span><span class="p">,</span> <span class="n">fdr</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">95000</span><span class="p">)</span>
-</span><span id="__span-1-6"><span class="n">cpi</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">X_val</span><span class="o">=</span><span class="n">X</span><span class="p">[</span><span class="mi">1000</span><span class="p">:],</span> <span class="n">y_val</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="mi">1000</span><span class="p">:])</span>
-</span><span id="__span-1-7">
-</span><span id="__span-1-8"><span class="n">gain</span> <span class="o">=</span> <span class="n">SelectFromModel</span><span class="p">(</span><span class="n">cpi</span><span class="o">.</span><span class="n">fitted_estimator_</span><span class="p">,</span> <span class="n">prefit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">)</span>
-</span><span id="__span-1-9"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Gain"</span><span class="p">,</span> <span class="n">gain</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CPI"</span><span class="p">,</span> <span class="n">cpi</span><span class="p">)]:</span>
-</span><span id="__span-1-10">    <span class="n">mask</span> <span class="o">=</span> <span class="n">rule</span><span class="o">.</span><span class="n">get_support</span><span class="p">()</span>
-</span><span id="__span-1-11">    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">mask</span><span class="p">[</span><span class="n">truth</span><span class="p">[</span><span class="s2">"signal_indices"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
-</span><span id="__span-1-12">          <span class="n">mask</span><span class="p">[</span><span class="n">truth</span><span class="p">[</span><span class="s2">"collinear_indices"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">mask</span><span class="p">[</span><span class="n">truth</span><span class="p">[</span><span class="s2">"noise_indices"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-</span></code></pre></div>
-<p>With the published example settings, the three counts are signals, copies and noise.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1">Gain 10 10 2
-</span><span id="__span-2-2">CPI 10 2 1
-</span></code></pre></div>
-<p>CPI uses 400 validation rows to estimate changes in loss. Gain uses the training splits alone. The <a href="gain_comparison.html">full comparison</a> also gives gain all 1,400 rows, checks five correlations and shows how the methods perform on real data.</p>
-<h2 id="what-if-you-care-about-prediction">What if you care about prediction?<a class="headerlink" href="#what-if-you-care-about-prediction" title="Permanent link">&para;</a></h2>
-<p>On Los Angeles ozone data, recursive elimination kept seven of twelve predictors on average. It reduced held-out RMSE from 5.95 with average gain to 5.11. On Sonar, null importance used fewer than half as many columns as gain and slightly increased mean ROC AUC. Using all 60 columns scored higher still. <a href="gain_comparison.html#prediction">Compare the outer folds</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Next step</th>
-<th>Guide</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Use the core package without XGBoost</td>
-<td><a href="quickstart.html">Quickstart</a></td>
+<td>Understand the seven methods and their validation requirements</td>
+<td><a href="methods.html">Methods</a></td>
 </tr>
 <tr>
-<td>Fit a selector inside cross-validation</td>
-<td><a href="quickstart.html#pipeline">Pipelines</a></td>
-</tr>
-<tr>
-<td>Choose among the seven methods</td>
-<td><a href="methods.html">Statistical assumptions</a></td>
-</tr>
-<tr>
-<td>Inspect an empty selection or a fallback column</td>
+<td>Look up parameters, return values and fitted attributes</td>
 <td><a href="api_reference.html">API reference</a></td>
-</tr>
-<tr>
-<td>Check per-run uncertainty and timing</td>
-<td><a href="benchmarks.html">Synthetic benchmarks</a></td>
-</tr>
-<tr>
-<td>Read code, formulas and signatures as plain text</td>
-<td><a href="agents.html">For agents</a></td>
 </tr>
 </tbody>
 </table>

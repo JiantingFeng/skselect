@@ -173,10 +173,10 @@ body[data-md-color-scheme] {
 .md-sidebar__inner { font-size: .73rem; }
 .md-footer-meta { display: none; }
 
-/* The interactive example uses measured selection rates, not decorative bars. */
+/* Overview and the five-fold wine example. */
 .sk-hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(1.5rem, 6vw, 5rem);
   padding: 1.6rem 0 2.4rem;
@@ -206,13 +206,15 @@ body[data-md-color-scheme] {
 }
 .sk-intro h1 span { color: var(--signal); }
 .sk-intro p { font-size: .96rem; line-height: 1.65; color: var(--quiet); max-width: 25rem; }
-.sk-intro p strong { color: var(--ink); font-weight: 600; }
-.sk-actions { display: flex; gap: .65rem; margin-top: 1.45rem; }
+.sk-intro p strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.sk-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.45rem; }
 .md-typeset .sk-actions a {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  width: auto;
   gap: .58rem;
   min-height: 2.35rem;
   font-weight: 600;
@@ -227,9 +229,9 @@ body[data-md-color-scheme] {
 .md-typeset .sk-actions a.sk-primary { background: var(--link); border-color: var(--link); color: var(--contrast); }
 .md-typeset .sk-actions a.sk-primary:hover { background: var(--hover); color: var(--contrast); }
 .sk-primary span { font: 1rem/1 var(--md-code-font-family); }
-.md-typeset .sk-lab {
+.md-typeset :is(.sk-wine, .sk-lab) {
   display: block;
-  margin: 0;
+  margin: 1.25rem 0;
   width: 100%;
   min-width: 0;
   padding: 1.1rem 1.35rem .95rem;
@@ -239,8 +241,41 @@ body[data-md-color-scheme] {
   text-align: left;
   box-shadow: 0 .45rem 1.6rem #43220d09;
 }
-.md-typeset .sk-lab[data-lab="sweep"] { margin: 1.25rem 0; }
+.md-typeset .sk-wine { margin: 0; }
+.md-typeset .sk-wine h2 { margin: 0; font-size: 1rem; }
+.sk-wine p { font-size: .72rem; color: var(--quiet); margin: .15rem 0; }
+.md-typeset .sk-wine dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .65rem 1rem;
+  margin: 1.15rem 0;
+  font-size: .75rem;
+}
+.md-typeset .sk-wine dt { font-weight: 500; }
+.md-typeset .sk-wine dd {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0;
+  font: 600 .74rem var(--md-code-font-family);
+}
+.sk-wine dd span {
+  flex: 1;
+  height: .55rem;
+  border-radius: .14rem;
+  background: linear-gradient(to right, var(--bar, var(--signal)) var(--score), var(--tint) var(--score));
+}
+.sk-wine dd:first-of-type { --bar: var(--proxy); }
+.md-typeset .sk-wine figcaption {
+  margin: 0;
+  max-width: none;
+  font: 600 .74rem/1.6 var(--md-text-font-family);
+  text-align: left;
+}
 .sk-home-body > h2:first-of-type { margin-top: 1.65rem; }
+
+/* Interactive selection counts on the benchmark and comparison pages. */
 .sk-lab-head, .sk-summary, .sk-controls { display: flex; align-items: center; }
 .sk-lab-head { justify-content: space-between; }
 .md-typeset .sk-lab h2 { margin: 0; font-size: .92rem; font-weight: 620; }
@@ -322,13 +357,15 @@ body[data-md-color-scheme] {
   .sk-hero { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; padding: .8rem 0 1.6rem; }
   .sk-intro p { max-width: 33rem; font-size: .85rem; }
   .sk-actions { margin-top: 1.1rem; }
-  .md-typeset .sk-lab { padding: .9rem; }
+  .md-typeset :is(.sk-wine, .sk-lab) { padding: .9rem; }
 }
 @media (max-width: 30rem) {
   .md-typeset h1 { font-size: 1.45rem; }
   .md-typeset h2 { font-size: 1.08rem; }
   .md-typeset .sk-intro h1 { font-size: 3.25rem; }
-  .md-typeset .sk-lab { padding: .7rem; }
+  .sk-actions { gap: .5rem; }
+  .md-typeset .sk-actions a { padding-inline: .55rem; }
+  .md-typeset :is(.sk-wine, .sk-lab) { padding: .7rem; }
   .sk-controls button { font-size: .65rem; }
   .sk-chart { column-gap: 1.8%; height: 5.45rem; }
   .sk-summary { gap: .4rem .6rem; }

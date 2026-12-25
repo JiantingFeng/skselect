@@ -1,66 +1,122 @@
 # skselect
 
-## When is a second measurement redundant?
-
-A sensor records a measurement. A second column contains a noisy copy. A tree can split on either column, so both may earn a high gain score. **Conditional permutation importance (CPI)** asks how much predictive information each column adds once the other columns are known.
-
-In 12 simulated datasets, each with 10 signals and 10 copies at correlation 0.95, CPI retained **120 of 120 signals and 3 of 120 copies**. We also ranked the columns by XGBoost's average split gain and kept exactly as many columns as CPI in each run.
-
-| Across 12 runs | Signals retained | Copies retained | Noise columns retained |
-| --- | ---: | ---: | ---: |
-| XGBoost average gain, mean cutoff | 119 | 104 | 28 |
-| Total gain, mean cutoff | 120 | 68 | 0 |
-| Average gain, same count as CPI | 81 | 62 | 0 |
-| CPI | **120** | **3** | 20 |
-
-Switch between **Gain @ k** and **CPI** in the chart to compare the same column budget. Focus a pair to see its selection counts. The chart omits the 60 independent noise columns per dataset. Those columns matter. CPI's empirical false discovery rate was 0.142, above its 0.10 target.
-
-## Run one paired example
-
-Install the XGBoost extra in a Python 3.12+ environment.
+Use skselect to [choose a subset of inputs](#wine), [compare accuracy with all inputs](#accuracy) or [check whether a correlated feature helps](#correlated). Each example runs independently with Python 3.12+ and the core package.
 
 ```bash
-python -m pip install "skselect[xgboost]"
+python -m pip install skselect
 ```
 
-Start with the first of the 12 seeds. Both rules below use the very same fitted XGBoost model. The first 10 columns generate the response. The next 10 are their copies.
+<a id="wine"></a>
+
+## Which three measurements would you keep?
+
+A lab wants to identify a wine's grape variety with just three tests per sample. The wine dataset bundled with scikit-learn contains 13 chemical measurements. Use the training rows to decide which three to keep.
+
+`select_features` returns the reduced training data. Set `return_selector=True` to also get the fitted selector and apply it to new samples without using their labels.
 
 ```python
-from sklearn.feature_selection import SelectFromModel
-from skselect import XGBFeatureSelector, make_collinear_synthetic
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from skselect import select_features
 
-X, y, truth = make_collinear_synthetic(n_samples=1400, rho=0.95, random_state=95000)
-cpi = XGBFeatureSelector(method="cpi", fdr=0.10, n_jobs=4, random_state=95000)
-cpi.fit(X[:1000], y[:1000], X_val=X[1000:], y_val=y[1000:])
-
-gain = SelectFromModel(cpi.fitted_estimator_, prefit=True, threshold="mean")
-for name, rule in [("Gain", gain), ("CPI", cpi)]:
-    mask = rule.get_support()
-    print(name, mask[truth["signal_indices"]].sum(),
-          mask[truth["collinear_indices"]].sum(), mask[truth["noise_indices"]].sum())
+wine = load_wine()
+train, test, y_train, _ = train_test_split(
+    wine.data, wine.target, stratify=wine.target, random_state=42
+)
+train_small, selector = select_features(
+    train, y_train, method="gain", backend="sklearn",
+    max_features=3, return_selector=True, random_state=42,
+)
+test_small = selector.transform(test)
+print(selector.get_feature_names_out(wine.feature_names).tolist())
+print(train_small.shape, test_small.shape)
 ```
-
-With the published example settings, the three counts are signals, copies and noise.
 
 ```text
-Gain 10 10 2
-CPI 10 2 1
+['flavanoids', 'color_intensity', 'proline']
+(133, 3) (45, 3)
 ```
 
-CPI uses 400 validation rows to estimate changes in loss. Gain uses the training splits alone. The [full comparison](gain_comparison.md) also gives gain all 1,400 rows, checks five correlations and shows how the methods perform on real data.
+Here, `gain` ranks columns by how much they improve splits in a tree ensemble. Four columns scored above the mean, so `max_features=3` kept the three highest-scoring ones. If only two had passed the cutoff, the selector would have kept two.
 
-## What if you care about prediction?
+For NumPy arrays, pass all original columns to `transform` in training order. If the lab will collect only the three chosen measurements, fit the final classifier on `train_small` and give it those three inputs in the order shown.
 
-On Los Angeles ozone data, recursive elimination kept seven of twelve predictors on average. It reduced held-out RMSE from 5.95 with average gain to 5.11. On Sonar, null importance used fewer than half as many columns as gain and slightly increased mean ROC AUC. Using all 60 columns scored higher still. [Compare the outer folds](gain_comparison.md#prediction).
+<a id="accuracy"></a>
 
-| Next step | Guide |
+## How much accuracy do you give up?
+
+Compare the same classifier on the same five splits, first with all 13 measurements and then with smaller limits. Start from the **full input matrix** each time. `make_selection_pipeline` learns which columns to keep inside each training fold, so the held-out labels cannot influence selection.
+
+```python
+from sklearn.datasets import load_wine
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.naive_bayes import GaussianNB
+from skselect import make_selection_pipeline
+
+X, y = load_wine(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+
+def accuracy(model):
+    scores = cross_val_score(model, X, y, cv=cv, scoring="accuracy")
+    return f"{scores.mean():.1%}"
+
+
+print("All 13", accuracy(GaussianNB()))
+for limit in (3, 2, 1):
+    pipe = make_selection_pipeline(
+        GaussianNB(), method="gain", backend="sklearn",
+        max_features=limit, random_state=42,
+    )
+    print(f"Up to {limit}", accuracy(pipe))
+```
+
+```text
+All 13 97.2%
+Up to 3 95.5%
+Up to 2 84.8%
+Up to 1 69.7%
+```
+
+Going from 13 measurements to three cost about **1.7 percentage points** of mean accuracy in these folds. Dropping to two cost another 10.7 points. If you choose a limit from these scores, evaluate that choice on fresh data or with [nested cross-validation](quickstart.md#pipeline).
+
+<a id="correlated"></a>
+
+## Does a second temperature reading help?
+
+A building manager uses an outdoor sensor to predict heating demand. Would a nearby weather station add useful information? In this simulation the station reading tracks the sensor closely, but only the sensor enters the demand equation.
+
+```python
+import numpy as np
+from sklearn.linear_model import Ridge
+from skselect import FeatureSelector
+
+rng = np.random.default_rng(42)
+sensor = rng.normal(10, 4, 1000)
+station = sensor + rng.normal(0, 2, 1000)
+demand = 50 - 2 * sensor + rng.normal(0, 3, 1000)
+
+X = np.column_stack([sensor, station])
+selector = FeatureSelector(Ridge(), method="cpi", random_state=42)
+selector.fit(X, demand)
+print(selector.get_feature_names_out(["sensor", "station"]).tolist())
+```
+
+```text
+['sensor']
+```
+
+**Conditional permutation importance (CPI)** predicts each reading from the other one, then shuffles the unexplained part on validation rows. If the model's error rises, the reading may carry information of its own. Here only the sensor passed the cutoff. The result depends on the [conditional model and its assumptions](methods.md#cpi).
+
+## Where to go next
+
+| If you want to… | Try |
 | --- | --- |
-| Use the core package without XGBoost | [Quickstart](quickstart.md) |
-| Fit a selector inside cross-validation | [Pipelines](quickstart.md#pipeline) |
-| Choose among the seven methods | [Statistical assumptions](methods.md) |
-| Inspect an empty selection or a fallback column | [API reference](api_reference.md) |
-| Check per-run uncertainty and timing | [Synthetic benchmarks](benchmarks.md) |
-| Read code, formulas and signatures as plain text | [For agents](agents.md) |
+| Keep column names and categories when a table arrives in a different order | [pandas and Polars](quickstart.md#frames) |
+| See which predictors survive across folds | [Four real datasets](real_data.md#stability) |
+| Screen a wide table before a more expensive selection step | [Two-stage selection](quickstart.md#stages) |
+| Understand the seven methods and their validation requirements | [Methods](methods.md) |
+| Look up parameters, return values and fitted attributes | [API reference](api_reference.md) |
 
 ---
 
@@ -122,7 +178,9 @@ print(sel.report(top_n=5))
 
 [中文入门](quickstart_zh.md)
 
-Each example runs independently. The first three need only the core installation. The remaining recipes identify the extras they use.
+If you already have a train/test split, [fit a selector once](#select). If you're choosing how many features to keep, [tune the limit inside cross-validation](#pipeline). To see what a model loses when you shuffle a feature, [measure the change on validation data](#validation).
+
+Each example runs independently. The first three need only the core installation.
 
 <a id="install"></a>
 
@@ -152,31 +210,40 @@ The [GitHub release](https://github.com/JiantingFeng/skselect/releases/latest) i
 
 ## 1. Reuse a selection on new rows
 
-Set `return_selector=True` to keep the fitted selector. Use `transform` on held-out rows. This example explicitly requests regression because the diabetes dataset has integer-valued responses that could be interpreted as class labels.
+Which of ten baseline measurements should a regression model use? Fit `select_features` on the training rows and keep the fitted selector with `return_selector=True`. The diabetes dataset has a numeric outcome recorded as whole numbers. Use `task="regression"` so the selector treats it as a continuous target.
 
 ```python
 from sklearn.datasets import load_diabetes
 from sklearn.model_selection import train_test_split
 from skselect import select_features
 
-X, y = load_diabetes(return_X_y=True)
-train, test, y_train, y_test = train_test_split(X, y, random_state=7)
-train_kept, sel = select_features(
-    train, y_train, "gain", task="regression", backend="sklearn",
-    random_state=7, return_selector=True
+data = load_diabetes(scaled=False)
+train, test, y_train, _ = train_test_split(
+    data.data, data.target, random_state=7
 )
-test_kept = sel.transform(test)
-assert train_kept.shape[1] == test_kept.shape[1] == sel.n_features_selected_
-print(sel.selected_features_, sel.get_support(indices=True))
+train_small, selector = select_features(
+    train, y_train, method="gain", backend="sklearn",
+    task="regression", random_state=7, return_selector=True,
+)
+test_small = selector.transform(test)
+print(selector.get_feature_names_out(data.feature_names).tolist())
+print(train_small.shape, test_small.shape)
 ```
 
-When no estimator is supplied, `backend="auto"` tries XGBoost first, then LightGBM, then scikit-learn's histogram gradient boosting estimator. Fix the backend, seed and split when comparing runs. See [Beyond XGBoost gain](gain_comparison.md) for a worked comparison at the same column count.
+```text
+['bmi', 'bp', 's5']
+(331, 3) (111, 3)
+```
+
+The selector keeps the same three columns in training and test data. For a NumPy array, `get_feature_names_out` maps positions back to the names you provide. For a [named table](#frames), use `selector.selected_features_` directly.
+
+Setting `backend="sklearn"` makes this example independent of installed extras. Without an explicit estimator, `backend="auto"` tries XGBoost, LightGBM and then scikit-learn's histogram gradient booster, in that order.
 
 <a id="pipeline"></a>
 
-## 2. Select within each fold
+## 2. Tune the number of inputs inside cross-validation
 
-The selector and final model can use different estimators. Here a ridge classifier ranks columns, and a separate pipeline standardizes the retained columns before logistic regression. The selector clones the ranking estimator.
+Should a classifier use up to three or up to five measurements? A ridge classifier ranks the columns. The prediction step standardizes the retained columns and fits logistic regression. Use `select__` to tune the selector and `model__` to tune the predictor.
 
 ```python
 from sklearn.datasets import load_breast_cancer
@@ -186,53 +253,76 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from skselect import make_selection_pipeline
 
-X, y = load_breast_cancer(return_X_y=True)
+data = load_breast_cancer()
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 pipe = make_selection_pipeline(
     model, method="gain", selector_estimator=RidgeClassifier(), random_state=7
 )
-auc = cross_val_score(pipe, X, y, cv=3, scoring="roc_auc", error_score="raise")
-print(auc)
-grid = GridSearchCV(
-    pipe,
-    {"select__max_features": [5, 10], "model__logisticregression__class_weight": [None, "balanced"]},
-    cv=3, scoring="roc_auc", error_score="raise",
-).fit(X, y)
-print(grid.best_estimator_.named_steps["select"].selected_features_)
+params = {
+    "select__max_features": [3, 5],
+    "model__logisticregression__class_weight": [None, "balanced"],
+}
+search = GridSearchCV(
+    pipe, params, cv=3, scoring="roc_auc", error_score="raise"
+)
+scores = cross_val_score(
+    search, data.data, data.target, cv=5,
+    scoring="roc_auc", error_score="raise",
+)
+print("Mean outer ROC AUC", scores.mean().round(3))
+
+search.fit(data.data, data.target)
+selector = search.best_estimator_.named_steps["select"]
+print(", ".join(selector.get_feature_names_out(data.feature_names)))
 ```
 
-Use the `select__` and `model__` prefixes for tuning. Reserve a test set or outer cross-validation loop to evaluate the chosen configuration. The pipeline keeps at least one column by default, which can add a feature that failed the statistical cutoff.
+The three inner folds choose the feature limit and class weights. The five outer folds estimate how well that tuning procedure predicts new cases. The final `search.fit` repeats the search on all available rows to get a model for future use. Its selected columns can differ from those in any one outer fold.
+
+The pipeline keeps at least one column by default. Compare `selector.raw_support_` with `selector.get_support()` to see whether a count limit changed the selection.
 
 <a id="validation"></a>
 
-## 3. Measure a score drop on validation data
+## 3. Measure how much a feature affects prediction error
 
-`permutation` needs an explicit validation set. Higher scores must mean better predictions. Use a scorer name such as `"roc_auc"`, `"neg_log_loss"` or `"neg_root_mean_squared_error"`. To specify prediction type or loss direction, pass a scorer built with `make_scorer`.
+Which measurement would hurt predictions most if its values were shuffled? `permutation` measures the score drop on an explicit validation set. Here we use mean absolute error (MAE). Setting `greater_is_better=False` makes the score negative MAE, so a positive importance is an increase in error.
 
 ```python
 from sklearn.datasets import load_diabetes
 from sklearn.linear_model import Ridge
 from sklearn.metrics import make_scorer, mean_absolute_error
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from skselect import FeatureSelector
 
-X, y = load_diabetes(return_X_y=True)
-Xt, Xv, yt, yv = train_test_split(X, y, test_size=0.3, random_state=11)
-sel = FeatureSelector(
-    Ridge(), method="permutation", n_repeats=10,
+data = load_diabetes(scaled=False)
+train, valid, y_train, y_valid = train_test_split(
+    data.data, data.target, test_size=0.3, random_state=11
+)
+selector = FeatureSelector(
+    make_pipeline(StandardScaler(), Ridge()),
+    method="permutation", task="regression", n_repeats=10,
     scoring=make_scorer(mean_absolute_error, greater_is_better=False),
     random_state=11,
-).fit(Xt, yt, X_val=Xv, y_val=yv)
-print(sel.importances_, sel.importances_std_)
+).fit(train, y_train, X_val=valid, y_val=y_valid)
+
+j = selector.importances_.argmax()
+print(data.feature_names[j], f"{selector.importances_[j]:.2f}")
 ```
 
-The validation rows have influenced selection. Keep them separate from the final test set. Never pass the same validation rows to every outer fold. The [method guide](methods.md#permutation) explains how the score affects the uncertainty calculation.
+```text
+bmi 12.95
+```
+
+Shuffling `bmi` increased MAE by 12.95 outcome units on average over ten shuffles. Use `selector.importances_std_[j]` to see how much the result varied across shuffles. For other metrics, pass a scorer name such as `"roc_auc"` or `"neg_root_mean_squared_error"`.
+
+The validation rows influenced selection. Keep a separate test set for final evaluation, and give each outer fold its own validation split. See [permutation importance](methods.md#permutation) for details on scoring and uncertainty.
 
 <a id="correlated"></a>
 
 ## 4. Compare correlated features
 
-Requires `xgboost`. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare CPI and Knockoff+ using the same training rows.
+Requires `xgboost`. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare conditional permutation importance (CPI) and Knockoff+ using the same training rows. For a smaller example without XGBoost, try the [two temperature readings](index.md#correlated).
 
 ```python
 from skselect import XGBFeatureSelector, make_collinear_synthetic
@@ -252,9 +342,9 @@ CPI evaluates held-out losses. Knockoffs uses only the training rows and may ret
 
 <a id="frames"></a>
 
-## 5. Preserve named columns and categories
+## 5. Handle reordered columns in a new batch
 
-Requires `dataframes`. The selector stores training names and category mappings. Even if new columns arrive in another order, the output follows training order. A Polars `LazyFrame` is collected before fitting or transforming.
+Requires `dataframes`. A courier estimates delivery fees from past orders. Distance and service level determine the simulated fee. Weight is unrelated. The next batch puts weight first and has one missing distance.
 
 ```python
 import numpy as np
@@ -263,21 +353,27 @@ import polars as pl
 from skselect import FeatureSelector
 
 rng = np.random.default_rng(42)
-x = rng.normal(size=300)
-data = {"signal": x, "group": ["north", "south", "east"] * 100,
-        "other": np.where(x > 1, np.nan, rng.normal(size=300))}
-y = x + rng.normal(scale=0.2, size=300)
-for frame in (pd.DataFrame(data), pl.DataFrame(data)):
-    sel = FeatureSelector(
-        method="gain", backend="sklearn", preserve_dataframe=True,
-        min_features_to_select=1, random_state=42,
-    ).fit(frame, y)
-    out = sel.transform(frame[["other", "group", "signal"]])
-    assert list(out.columns) == sel.selected_features_
-    print(type(out).__name__, list(out.columns))
+km = rng.uniform(1, 50, 300)
+service = np.tile(["standard", "express"], 150)
+orders = {"km": km, "service": service, "kg": rng.uniform(0.1, 5, 300)}
+fee = 5 + 0.2 * km + 6 * (service == "express") + rng.normal(0, 0.5, 300)
+incoming = {
+    "kg": [1.2, 3.5], "service": ["express", "standard"], "km": [4.2, np.nan]
+}
+
+for Frame in (pd.DataFrame, pl.DataFrame):
+    selector = FeatureSelector(
+        method="gain", backend="sklearn",
+        preserve_dataframe=True, random_state=42,
+    ).fit(Frame(orders), fee)
+    kept = selector.transform(Frame(incoming))
+    assert list(kept.columns) == selector.selected_features_
+    print(kept)
 ```
 
-Preserving the original frame also preserves its category values and missing entries. Encoded numeric output represents unknown categories as `NaN`. If the final model needs imputation or encoding, add it to the prediction pipeline. For mixed NumPy arrays pass explicit types such as `feature_types=["q", "c", "q"]`.
+Both tables retain `km` and `service` in training order. With `preserve_dataframe=True`, the original service labels and the missing distance pass through unchanged. Add imputation or encoding to the prediction pipeline if the final model needs it.
+
+With numeric output, unknown categories become `NaN`. For mixed NumPy arrays, pass types such as `feature_types=["q", "c", "q"]`. The selector collects a Polars `LazyFrame` before fitting or transforming.
 
 <a id="stages"></a>
 
@@ -315,127 +411,13 @@ X, y = load_diabetes(return_X_y=True)
 sel = FeatureSelector(Ridge(), method="gain", max_features=3).fit(X, y)
 print(sel.report(top_n=5))
 print(sel.summary())
-print("Columns changed by count constraints", (sel.raw_support_ != sel.get_support()).nonzero()[0])
+changed = sel.raw_support_ != sel.get_support()
+print("Columns changed by count limits", changed.nonzero()[0])
 ax = sel.plot_importance(top_n=8)
 ax.figure.savefig("importance.png", dpi=150, bbox_inches="tight")
 ```
 
 Download the [end-to-end example](downloads/quickstart_demo.py) or continue to the [API reference](api_reference.md) and [method guide](methods.md).
-
----
-
-# Beyond XGBoost gain
-
-Gain tells you which features improved the splits in a fitted tree. Removing redundant measurements, minimizing prediction error on new rows and keeping a small set of useful variables are different goals. Each calls for a different comparison.
-
-- **Remove noisy copies.** With the same column count in each simulated dataset, CPI recovered 120 signal columns across 12 runs. Average gain recovered 81.
-- **Improve prediction.** Recursive feature elimination (RFE) lowered ozone prediction error in all five time-ordered test blocks. It kept more columns than gain.
-- **Reduce the input width.** On Sonar, null importance retained 11.2 of 60 columns and achieved a mean ROC AUC of 0.900. Average gain retained 23.4 and achieved 0.887.
-
-The four datasets also include cases where selecting fewer columns hurt predictive performance.
-
-<a id="design"></a>
-
-## One model, three ways to rank columns
-
-For each of 12 seeds at each correlation, we generated 80 columns. Ten signals enter the response. Each signal has one proxy, and another 60 columns are independent noise. Each proxy has the form $X'_j=\rho X_j+\sqrt{1-\rho^2}\,\eta_j$ with independent standard normal noise $\eta_j$.
-
-The default `XGBFeatureSelector` fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as `fitted_estimator_`. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. See the [runnable first seed](index.md) and [selection records for all 60 datasets](downloads/gain_synthetic.json).
-
-| Label | Rule |
-| --- | --- |
-| Avg. gain | XGBoost's `gain` averages the improvement over splits using each feature. Apply scikit-learn's `SelectFromModel` with the mean threshold. |
-| Total gain | Sum improvements over all splits on a feature and keep scores above the mean. This matches `skselect`'s `method="gain"` for XGBoost. |
-| Gain @ k | Rank by average gain and retain exactly the number of columns CPI selected on that dataset. This isolates the effect of ranking at the same width. |
-| CPI | Permute validation residuals, measure the increase in loss, then apply the BH procedure at 0.10. |
-| Gain, all rows | Refit the same XGBoost configuration with all 1,400 rows before applying the average-gain rule. |
-
-[XGBoost defines both gain scores](https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.get_score). It does not prescribe a selection threshold. We use the [scikit-learn mean cutoff](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html). Features absent from every split receive a score of zero.
-
-### Selection at correlation 0.95
-
-Each cell counts selected columns across 12 runs. There are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.
-
-<!-- gain-synthetic -->
-
-| Rule | Signals | Proxies | Noise | Empirical FDR |
-| --- | ---: | ---: | ---: | ---: |
-| Avg. gain | 119 | 104 | 28 | 0.525 |
-| Total gain | 120 | 68 | 0 | 0.360 |
-| Gain @ k | 81 | 62 | 0 | 0.434 |
-| CPI | 120 | 3 | 20 | 0.142 |
-| Gain, all rows | 119 | 106 | 13 | 0.498 |
-
-<!-- /gain-synthetic -->
-
-At equal width, CPI retained a mean of **3.25 more signals per dataset** than average gain. An approximate paired 95% t interval runs from 2.43 to 4.07. The independent units are the 12 generated datasets. The interval is exploratory because we examined several settings before choosing examples. It does not adjust for those comparisons.
-
-The 20 independent noise selections under CPI are a reminder that proxy rejection measures just one kind of error. Its empirical FDR exceeded the configured 0.10 target. This simulation favors ridge conditioning because its features have a linear Gaussian relationship. Check the [conditional model assumptions](methods.md#cpi) before applying that interpretation elsewhere.
-
-### Does the pattern persist?
-
-The entries below are **mean signals / mean proxies** selected out of ten of each kind. At correlation zero the designated proxies are independent noise. The [original benchmark suite](benchmarks.md) uses different tree counts across methods. Its `gain` rows refer to total gain.
-
-<!-- gain-sweep -->
-
-| ρ | Avg. gain | Total gain | Gain @ k | CPI | Gain, all rows |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.00 | 10.00 / 0.83 | 10.00 / 0.00 | 9.75 / 0.08 | 10.00 / 0.33 | 10.00 / 0.42 |
-| 0.50 | 10.00 / 2.00 | 10.00 / 0.08 | 9.17 / 0.50 | 10.00 / 0.08 | 10.00 / 1.92 |
-| 0.85 | 9.92 / 7.08 | 10.00 / 3.25 | 7.08 / 3.58 | 10.00 / 0.17 | 10.00 / 6.83 |
-| 0.90 | 10.00 / 7.58 | 10.00 / 4.00 | 6.92 / 4.08 | 10.00 / 0.25 | 10.00 / 7.50 |
-| 0.95 | 9.92 / 8.67 | 10.00 / 5.67 | 6.75 / 5.17 | 10.00 / 0.25 | 9.92 / 8.83 |
-
-<!-- /gain-sweep -->
-
-<a id="prediction"></a>
-
-## Prediction on real data
-
-We compared seven strategies on the same five outer splits of each dataset. In every case the final predictor was an XGBoost model refitted on the selected columns using all outer training rows. This separates the effect of selection from changing the final learner. It is a different experiment from the [scikit-learn pipeline examples](real_data.md).
-
-Each cell gives **mean held-out score / mean columns used**. Lower RMSE is better for Diabetes and Ozone. Higher ROC AUC is better for Wisconsin and Sonar.
-
-<!-- gain-real -->
-
-| Rule | Diabetes RMSE | Wisconsin AUC | Sonar AUC | Ozone RMSE |
-| --- | ---: | ---: | ---: | ---: |
-| All columns | 59.16 / 10.0 | 0.9943 / 30.0 | 0.9503 / 60.0 | 5.24 / 12.0 |
-| Avg. gain | 61.31 / 2.6 | 0.9773 / 5.4 | 0.8870 / 23.4 | 5.95 / 3.4 |
-| Total gain | 62.76 / 2.6 | 0.9895 / 6.6 | 0.9304 / 18.8 | 5.96 / 3.8 |
-| RFE | 57.95 / 8.2 | 0.9917 / 10.4 | 0.9319 / 33.4 | 5.11 / 7.0 |
-| Null importance | 62.91 / 3.0 | 0.9933 / 11.4 | 0.9002 / 11.2 | 7.31 / 1.4 |
-| Boruta-SHAP | 62.27 / 4.4 | 0.9922 / 9.2 | 0.8486 / 7.8 | 6.35 / 4.8 |
-| CPI | 75.70 / 1.2 | 0.5000 / 0.0 | 0.5000 / 0.0 | 9.04 / 0.2 |
-
-<!-- /gain-real -->
-
-- **Ozone.** RFE improved on average gain in all five test blocks and used seven columns on average, compared with 3.4 for gain. Using all twelve columns also beat gain. The data include same-day weather measurements, so the exercise evaluates retrospective prediction.
-- **Sonar.** Total gain improved on average gain in every fold, while null importance improved on it in three folds. All columns together gave the best mean ROC AUC. The small difference between null importance and gain should be judged alongside the fold variation.
-- **Wisconsin.** Null importance and Boruta-SHAP both improved average ROC AUC relative to average gain, using more columns. The full model still scored highest.
-- **Diabetes.** RFE improved on average gain in four folds. CPI often retained too few features for a useful predictor.
-
-CPI returned an empty set in every Wisconsin and Sonar fold. We used a constant prediction from the training distribution whenever no columns survived. A constant binary score has ROC AUC 0.5. The convenience pipeline's usual one-column minimum would answer a different question.
-
-### Evaluation protocol
-
-Diabetes uses shuffled K-fold splits. Wisconsin and Sonar use stratified shuffled folds. The split seed is 42. Ozone uses expanding training windows followed by the next 33 complete days. Classification metrics use the malignant and metal-cylinder labels as positive. See [dataset sources and preprocessing](real_data.md#examples).
-
-RFE and CPI reserve the last quarter of each Ozone training window or a seeded quarter of each other training fold for validation. RFE removes 20% of remaining features per round and selects by ROC AUC or negative RMSE. Null importance and Boruta-SHAP each run 30 rounds. CPI uses ten repetitions. Outer test rows never enter model fitting or feature selection for their fold. The five scores are descriptive and their training sets overlap. The true conditional signal labels are unknown on these datasets.
-
-[Download the fold records](downloads/gain_real.json) to inspect individual held-out scores and column names. No conclusion about population FDR follows from these predictive metrics.
-
-## Reproduce both comparisons
-
-Install the extras and save [compare_gain.py](downloads/compare_gain.py) and [real_data.py](downloads/real_data.py) in the same directory. The first experiment generates its data locally. The second downloads two public files with pinned checksums.
-
-```bash
-python -m pip install "skselect[xgboost,dataframes]"
-python compare_gain.py --output gain_synthetic.json
-python compare_gain.py --real --output gain_real.json
-```
-
-To reproduce the published environment from a checkout, use `uv sync --locked --no-dev --extra xgboost --extra dataframes` and run the scripts in `examples/` with `uv run --no-sync python`.
 
 ---
 
@@ -1171,6 +1153,158 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 - [Experiment script](downloads/run_benchmark.py) contains the seed formulas and full model settings.
 - [Per-run selections](downloads/replicates.jsonl) include zero-based indices, seed, metrics and elapsed time for each trial.
 - [Summary JSON](downloads/benchmark_results.json) records software versions, aggregate metrics and total runtime. The per-run and Suite C field `fdr` stores a single FDP.
+
+---
+
+# Beyond XGBoost gain
+
+Gain tells you which features improved the splits in a fitted tree. Removing redundant measurements, minimizing prediction error on new rows and keeping a small set of useful variables are different goals. Each calls for a different comparison.
+
+- **Remove noisy copies.** With the same column count in each simulated dataset, conditional permutation importance (CPI) recovered 120 signal columns across 12 runs. Average gain recovered 81.
+- **Improve prediction.** Recursive feature elimination (RFE) lowered ozone prediction error in all five time-ordered test blocks. It kept more columns than gain.
+- **Reduce the input width.** On Sonar, null importance retained 11.2 of 60 columns and achieved a mean ROC AUC of 0.900. Average gain retained 23.4 and achieved 0.887.
+
+The four datasets also include cases where selecting fewer columns hurt predictive performance.
+
+<a id="design"></a>
+
+## One model, three ways to rank columns
+
+For each of 12 seeds at each correlation, we generated 80 columns. Ten signals enter the response. Each signal has one proxy, and another 60 columns are independent noise. Each proxy has the form $X'_j=\rho X_j+\sqrt{1-\rho^2}\,\eta_j$ with independent standard normal noise $\eta_j$.
+
+The default `XGBFeatureSelector` fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as `fitted_estimator_`. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. [Run the first seed](#example) or inspect the [selection records for all 60 datasets](downloads/gain_synthetic.json).
+
+| Label | Rule |
+| --- | --- |
+| Avg. gain | XGBoost's `gain` averages the improvement over splits using each feature. Apply scikit-learn's `SelectFromModel` with the mean threshold. |
+| Total gain | Sum improvements over all splits on a feature and keep scores above the mean. This matches `skselect`'s `method="gain"` for XGBoost. |
+| Gain @ k | Rank by average gain and retain exactly the number of columns CPI selected on that dataset. This isolates the effect of ranking at the same width. |
+| CPI | Permute validation residuals, measure the increase in loss, then apply the BH procedure at 0.10. |
+| Gain, all rows | Refit the same XGBoost configuration with all 1,400 rows before applying the average-gain rule. |
+
+[XGBoost defines both gain scores](https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.get_score). It does not prescribe a selection threshold. We use the [scikit-learn mean cutoff](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html). Features absent from every split receive a score of zero.
+
+<a id="selection-at-correlation-095"></a>
+
+### Which signals and proxies survive?
+
+Switch between **Gain @ k** and **CPI** to compare methods that kept the same number of columns in each run. Focus a pair to see how often each column survived. The chart shows only the ten signal–proxy pairs.
+
+The table fixes the correlation at **0.95** and includes the independent noise columns. Across 12 runs there are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.
+
+<!-- gain-synthetic -->
+
+| Rule | Signals | Proxies | Noise | Empirical FDR |
+| --- | ---: | ---: | ---: | ---: |
+| Avg. gain | 119 | 104 | 28 | 0.525 |
+| Total gain | 120 | 68 | 0 | 0.360 |
+| Gain @ k | 81 | 62 | 0 | 0.434 |
+| CPI | 120 | 3 | 20 | 0.142 |
+| Gain, all rows | 119 | 106 | 13 | 0.498 |
+
+<!-- /gain-synthetic -->
+
+At equal width, CPI retained a mean of **3.25 more signals per dataset** than average gain. An approximate paired 95% t interval runs from 2.43 to 4.07. The independent units are the 12 generated datasets. The interval is exploratory because we examined several settings before choosing examples. It does not adjust for those comparisons.
+
+The 20 independent noise selections under CPI are a reminder that proxy rejection measures just one kind of error. Its empirical FDR exceeded the configured 0.10 target. This simulation favors ridge conditioning because its features have a linear Gaussian relationship. Check the [conditional model assumptions](methods.md#cpi) before applying that interpretation elsewhere.
+
+### Does the pattern persist?
+
+The entries below are **mean signals / mean proxies** selected out of ten of each kind. At correlation zero the designated proxies are independent noise. The [original benchmark suite](benchmarks.md) uses different tree counts across methods. Its `gain` rows refer to total gain.
+
+<!-- gain-sweep -->
+
+| ρ | Avg. gain | Total gain | Gain @ k | CPI | Gain, all rows |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.00 | 10.00 / 0.83 | 10.00 / 0.00 | 9.75 / 0.08 | 10.00 / 0.33 | 10.00 / 0.42 |
+| 0.50 | 10.00 / 2.00 | 10.00 / 0.08 | 9.17 / 0.50 | 10.00 / 0.08 | 10.00 / 1.92 |
+| 0.85 | 9.92 / 7.08 | 10.00 / 3.25 | 7.08 / 3.58 | 10.00 / 0.17 | 10.00 / 6.83 |
+| 0.90 | 10.00 / 7.58 | 10.00 / 4.00 | 6.92 / 4.08 | 10.00 / 0.25 | 10.00 / 7.50 |
+| 0.95 | 9.92 / 8.67 | 10.00 / 5.67 | 6.75 / 5.17 | 10.00 / 0.25 | 9.92 / 8.83 |
+
+<!-- /gain-sweep -->
+
+<a id="prediction"></a>
+
+## Prediction on real data
+
+We compared seven strategies on the same five outer splits of each dataset. In every case the final predictor was an XGBoost model refitted on the selected columns using all outer training rows. This separates the effect of selection from changing the final learner. It is a different experiment from the [scikit-learn pipeline examples](real_data.md).
+
+Each cell gives **mean held-out score / mean columns used**. Lower RMSE is better for Diabetes and Ozone. Higher ROC AUC is better for Wisconsin and Sonar.
+
+<!-- gain-real -->
+
+| Rule | Diabetes RMSE | Wisconsin AUC | Sonar AUC | Ozone RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| All columns | 59.16 / 10.0 | 0.9943 / 30.0 | 0.9503 / 60.0 | 5.24 / 12.0 |
+| Avg. gain | 61.31 / 2.6 | 0.9773 / 5.4 | 0.8870 / 23.4 | 5.95 / 3.4 |
+| Total gain | 62.76 / 2.6 | 0.9895 / 6.6 | 0.9304 / 18.8 | 5.96 / 3.8 |
+| RFE | 57.95 / 8.2 | 0.9917 / 10.4 | 0.9319 / 33.4 | 5.11 / 7.0 |
+| Null importance | 62.91 / 3.0 | 0.9933 / 11.4 | 0.9002 / 11.2 | 7.31 / 1.4 |
+| Boruta-SHAP | 62.27 / 4.4 | 0.9922 / 9.2 | 0.8486 / 7.8 | 6.35 / 4.8 |
+| CPI | 75.70 / 1.2 | 0.5000 / 0.0 | 0.5000 / 0.0 | 9.04 / 0.2 |
+
+<!-- /gain-real -->
+
+- **Ozone.** RFE improved on average gain in all five test blocks and used seven columns on average, compared with 3.4 for gain. Using all twelve columns also beat gain. The data include same-day weather measurements, so the exercise evaluates retrospective prediction.
+- **Sonar.** Total gain improved on average gain in every fold, while null importance improved on it in three folds. All columns together gave the best mean ROC AUC. The small difference between null importance and gain should be judged alongside the fold variation.
+- **Wisconsin.** Null importance and Boruta-SHAP both improved average ROC AUC relative to average gain, using more columns. The full model still scored highest.
+- **Diabetes.** RFE improved on average gain in four folds. CPI often retained too few features for a useful predictor.
+
+CPI returned an empty set in every Wisconsin and Sonar fold. We used a constant prediction from the training distribution whenever no columns survived. A constant binary score has ROC AUC 0.5. The convenience pipeline's usual one-column minimum would answer a different question.
+
+### Evaluation protocol
+
+Diabetes uses shuffled K-fold splits. Wisconsin and Sonar use stratified shuffled folds. The split seed is 42. Ozone uses expanding training windows followed by the next 33 complete days. Classification metrics use the malignant and metal-cylinder labels as positive. See [dataset sources and preprocessing](real_data.md#examples).
+
+RFE and CPI reserve the last quarter of each Ozone training window or a seeded quarter of each other training fold for validation. RFE removes 20% of remaining features per round and selects by ROC AUC or negative RMSE. Null importance and Boruta-SHAP each run 30 rounds. CPI uses ten repetitions. Outer test rows never enter model fitting or feature selection for their fold. The five scores are descriptive and their training sets overlap. The true conditional signal labels are unknown on these datasets.
+
+[Download the fold records](downloads/gain_real.json) to inspect individual held-out scores and column names. No conclusion about population FDR follows from these predictive metrics.
+
+<a id="example"></a>
+
+## Run one paired example
+
+Install `skselect[xgboost]` and run the first seed at correlation 0.95. Both rules below use the same fitted XGBoost model. The three counts are signals, proxies and independent noise, in that order.
+
+```python
+from sklearn.feature_selection import SelectFromModel
+from skselect import XGBFeatureSelector, make_collinear_synthetic
+
+X, y, truth = make_collinear_synthetic(
+    n_samples=1400, rho=0.95, random_state=95000
+)
+cpi = XGBFeatureSelector(
+    method="cpi", fdr=0.10, n_jobs=4, random_state=95000
+)
+cpi.fit(X[:1000], y[:1000], X_val=X[1000:], y_val=y[1000:])
+
+gain = SelectFromModel(
+    cpi.fitted_estimator_, prefit=True, threshold="mean"
+)
+groups = ["signal_indices", "collinear_indices", "noise_indices"]
+for name, rule in [("Gain", gain), ("CPI", cpi)]:
+    mask = rule.get_support()
+    counts = [mask[truth[group]].sum() for group in groups]
+    print(name, *counts)
+```
+
+```text
+Gain 10 10 2
+CPI 10 2 1
+```
+
+## Reproduce both comparisons
+
+Install the extras and save [compare_gain.py](downloads/compare_gain.py) and [real_data.py](downloads/real_data.py) in the same directory. The first experiment generates its data locally. The second downloads two public files with pinned checksums.
+
+```bash
+python -m pip install "skselect[xgboost,dataframes]"
+python compare_gain.py --output gain_synthetic.json
+python compare_gain.py --real --output gain_real.json
+```
+
+To reproduce the published environment from a checkout, use `uv sync --locked --no-dev --extra xgboost --extra dataframes` and run the scripts in `examples/` with `uv run --no-sync python`.
 
 ---
 

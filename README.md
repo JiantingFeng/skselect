@@ -1,67 +1,123 @@
 # skselect
 
-## When is a second measurement redundant?
-
-A sensor records a measurement. A second column contains a noisy copy. A tree can split on either column, so both may earn a high gain score. **Conditional permutation importance (CPI)** asks how much predictive information each column adds once the other columns are known.
-
-In 12 simulated datasets, each with 10 signals and 10 copies at correlation 0.95, CPI retained **120 of 120 signals and 3 of 120 copies**. We also ranked the columns by XGBoost's average split gain and kept exactly as many columns as CPI in each run.
-
-| Across 12 runs | Signals retained | Copies retained | Noise columns retained |
-| --- | ---: | ---: | ---: |
-| XGBoost average gain, mean cutoff | 119 | 104 | 28 |
-| Total gain, mean cutoff | 120 | 68 | 0 |
-| Average gain, same count as CPI | 81 | 62 | 0 |
-| CPI | **120** | **3** | 20 |
-
-Switch between **Gain @ k** and **CPI** in the chart to compare the same column budget. Focus a pair to see its selection counts. The chart omits the 60 independent noise columns per dataset. Those columns matter. CPI's empirical false discovery rate was 0.142, above its 0.10 target.
-
-## Run one paired example
-
-Install the XGBoost extra in a Python 3.12+ environment.
+Use skselect to [choose a subset of inputs](#wine), [compare accuracy with all inputs](#accuracy) or [check whether a correlated feature helps](#correlated). Each example runs independently with Python 3.12+ and the core package.
 
 ```bash
-python -m pip install "skselect[xgboost]"
+python -m pip install skselect
 ```
 
-Start with the first of the 12 seeds. Both rules below use the very same fitted XGBoost model. The first 10 columns generate the response. The next 10 are their copies.
+<a id="wine"></a>
+
+## Which three measurements would you keep?
+
+A lab wants to identify a wine's grape variety with just three tests per sample. The wine dataset bundled with scikit-learn contains 13 chemical measurements. Use the training rows to decide which three to keep.
+
+`select_features` returns the reduced training data. Set `return_selector=True` to also get the fitted selector and apply it to new samples without using their labels.
 
 ```python
-from sklearn.feature_selection import SelectFromModel
-from skselect import XGBFeatureSelector, make_collinear_synthetic
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from skselect import select_features
 
-X, y, truth = make_collinear_synthetic(n_samples=1400, rho=0.95, random_state=95000)
-cpi = XGBFeatureSelector(method="cpi", fdr=0.10, n_jobs=4, random_state=95000)
-cpi.fit(X[:1000], y[:1000], X_val=X[1000:], y_val=y[1000:])
-
-gain = SelectFromModel(cpi.fitted_estimator_, prefit=True, threshold="mean")
-for name, rule in [("Gain", gain), ("CPI", cpi)]:
-    mask = rule.get_support()
-    print(name, mask[truth["signal_indices"]].sum(),
-          mask[truth["collinear_indices"]].sum(), mask[truth["noise_indices"]].sum())
+wine = load_wine()
+train, test, y_train, _ = train_test_split(
+    wine.data, wine.target, stratify=wine.target, random_state=42
+)
+train_small, selector = select_features(
+    train, y_train, method="gain", backend="sklearn",
+    max_features=3, return_selector=True, random_state=42,
+)
+test_small = selector.transform(test)
+print(selector.get_feature_names_out(wine.feature_names).tolist())
+print(train_small.shape, test_small.shape)
 ```
-
-With the published example settings, the three counts are signals, copies and noise.
 
 ```text
-Gain 10 10 2
-CPI 10 2 1
+['flavanoids', 'color_intensity', 'proline']
+(133, 3) (45, 3)
 ```
 
-CPI uses 400 validation rows to estimate changes in loss. Gain uses the training splits alone. The [full comparison](gain_comparison.md) also gives gain all 1,400 rows, checks five correlations and shows how the methods perform on real data.
+Here, `gain` ranks columns by how much they improve splits in a tree ensemble. Four columns scored above the mean, so `max_features=3` kept the three highest-scoring ones. If only two had passed the cutoff, the selector would have kept two.
 
-## What if you care about prediction?
+For NumPy arrays, pass all original columns to `transform` in training order. If the lab will collect only the three chosen measurements, fit the final classifier on `train_small` and give it those three inputs in the order shown.
 
-On Los Angeles ozone data, recursive elimination kept seven of twelve predictors on average. It reduced held-out RMSE from 5.95 with average gain to 5.11. On Sonar, null importance used fewer than half as many columns as gain and slightly increased mean ROC AUC. Using all 60 columns scored higher still. [Compare the outer folds](gain_comparison.md#prediction).
+<a id="accuracy"></a>
 
-| Next step | Guide |
+## How much accuracy do you give up?
+
+Compare the same classifier on the same five splits, first with all 13 measurements and then with smaller limits. Start from the **full input matrix** each time. `make_selection_pipeline` learns which columns to keep inside each training fold, so the held-out labels cannot influence selection.
+
+```python
+from sklearn.datasets import load_wine
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.naive_bayes import GaussianNB
+from skselect import make_selection_pipeline
+
+X, y = load_wine(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+
+def accuracy(model):
+    scores = cross_val_score(model, X, y, cv=cv, scoring="accuracy")
+    return f"{scores.mean():.1%}"
+
+
+print("All 13", accuracy(GaussianNB()))
+for limit in (3, 2, 1):
+    pipe = make_selection_pipeline(
+        GaussianNB(), method="gain", backend="sklearn",
+        max_features=limit, random_state=42,
+    )
+    print(f"Up to {limit}", accuracy(pipe))
+```
+
+```text
+All 13 97.2%
+Up to 3 95.5%
+Up to 2 84.8%
+Up to 1 69.7%
+```
+
+Going from 13 measurements to three cost about **1.7 percentage points** of mean accuracy in these folds. Dropping to two cost another 10.7 points. If you choose a limit from these scores, evaluate that choice on fresh data or with [nested cross-validation](quickstart.md#pipeline).
+
+<a id="correlated"></a>
+
+## Does a second temperature reading help?
+
+A building manager uses an outdoor sensor to predict heating demand. Would a nearby weather station add useful information? In this simulation the station reading tracks the sensor closely, but only the sensor enters the demand equation.
+
+```python
+import numpy as np
+from sklearn.linear_model import Ridge
+from skselect import FeatureSelector
+
+rng = np.random.default_rng(42)
+sensor = rng.normal(10, 4, 1000)
+station = sensor + rng.normal(0, 2, 1000)
+demand = 50 - 2 * sensor + rng.normal(0, 3, 1000)
+
+X = np.column_stack([sensor, station])
+selector = FeatureSelector(Ridge(), method="cpi", random_state=42)
+selector.fit(X, demand)
+print(selector.get_feature_names_out(["sensor", "station"]).tolist())
+```
+
+```text
+['sensor']
+```
+
+**Conditional permutation importance (CPI)** predicts each reading from the other one, then shuffles the unexplained part on validation rows. If the model's error rises, the reading may carry information of its own. Here only the sensor passed the cutoff. The result depends on the [conditional model and its assumptions](methods.md#cpi).
+
+## Where to go next
+
+| If you want to… | Try |
 | --- | --- |
-| Use the core package without XGBoost | [Quickstart](quickstart.md) |
-| Fit a selector inside cross-validation | [Pipelines](quickstart.md#pipeline) |
-| Choose among the seven methods | [Statistical assumptions](methods.md) |
-| Inspect an empty selection or a fallback column | [API reference](api_reference.md) |
-| Check per-run uncertainty and timing | [Synthetic benchmarks](benchmarks.md) |
-| Read code, formulas and signatures as plain text | [For agents](agents.md) |
+| Keep column names and categories when a table arrives in a different order | [pandas and Polars](quickstart.md#frames) |
+| See which predictors survive across folds | [Four real datasets](real_data.md#stability) |
+| Screen a wide table before a more expensive selection step | [Two-stage selection](quickstart.md#stages) |
+| Understand the seven methods and their validation requirements | [Methods](methods.md) |
+| Look up parameters, return values and fitted attributes | [API reference](api_reference.md) |
 
 ## Documentation
 
-[Interactive site](https://jiantingfeng.github.io/skselect/) · [Quickstart](quickstart.md) · [Gain comparison](gain_comparison.md) · [Real data](real_data.md) · [Methods](methods.md) · [API](api_reference.md) · [Benchmarks](benchmarks.md) · [References](references.md) · [For agents](agents.md)
+[Interactive site](https://jiantingfeng.github.io/skselect/) · [Quickstart](quickstart.md) · [Real data](real_data.md) · [Methods](methods.md) · [API](api_reference.md) · [Benchmarks](benchmarks.md) · [References](references.md) · [For agents](agents.md)

@@ -17,10 +17,6 @@
       
       
       
-        <link rel="prev" href="./quickstart.html">
-      
-      
-        <link rel="next" href="./real_data.html">
       
       
         
@@ -31,7 +27,7 @@
     
     
       
-        <title>Gain comparison - skselect</title>
+        <title>Beyond XGBoost gain - skselect</title>
       
     
     
@@ -127,7 +123,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Gain comparison
+              Beyond XGBoost gain
             
           </span>
         </div>
@@ -216,24 +212,6 @@
         
   
   Quickstart
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="gain_comparison.html" class="md-tabs__link">
-        
-  
-  Gain comparison
 
       </a>
     </li>
@@ -422,157 +400,6 @@
   
 
       </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Gain comparison
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="gain_comparison.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Gain comparison
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#design" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        One model, three ways to rank columns
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="One model, three ways to rank columns">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#selection-at-correlation-095" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Selection at correlation 0.95
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#does-the-pattern-persist" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Does the pattern persist?
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#prediction" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Prediction on real data
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Prediction on real data">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#evaluation-protocol" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Evaluation protocol
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reproduce-both-comparisons" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Reproduce both comparisons
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -789,7 +616,7 @@
   <a href="#selection-at-correlation-095" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Selection at correlation 0.95
+        Which signals and proxies survive?
       </span>
     </span>
   </a>
@@ -841,6 +668,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run one paired example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reproduce-both-comparisons" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -875,14 +713,14 @@
 <h1 id="beyond-xgboost-gain">Beyond XGBoost gain<a class="headerlink" href="#beyond-xgboost-gain" title="Permanent link">&para;</a></h1>
 <p>Gain tells you which features improved the splits in a fitted tree. Removing redundant measurements, minimizing prediction error on new rows and keeping a small set of useful variables are different goals. Each calls for a different comparison.</p>
 <ul>
-<li><strong>Remove noisy copies.</strong> With the same column count in each simulated dataset, CPI recovered 120 signal columns across 12 runs. Average gain recovered 81.</li>
+<li><strong>Remove noisy copies.</strong> With the same column count in each simulated dataset, conditional permutation importance (CPI) recovered 120 signal columns across 12 runs. Average gain recovered 81.</li>
 <li><strong>Improve prediction.</strong> Recursive feature elimination (RFE) lowered ozone prediction error in all five time-ordered test blocks. It kept more columns than gain.</li>
 <li><strong>Reduce the input width.</strong> On Sonar, null importance retained 11.2 of 60 columns and achieved a mean ROC AUC of 0.900. Average gain retained 23.4 and achieved 0.887.</li>
 </ul>
 <p>The four datasets also include cases where selecting fewer columns hurt predictive performance.</p>
 <h2 id="design">One model, three ways to rank columns<a class="headerlink" href="#design" title="Permanent link">&para;</a></h2>
 <p>For each of 12 seeds at each correlation, we generated 80 columns. Ten signals enter the response. Each signal has one proxy, and another 60 columns are independent noise. Each proxy has the form <span class="arithmatex">\(X'_j=\rho X_j+\sqrt{1-\rho^2}\,\eta_j\)</span> with independent standard normal noise <span class="arithmatex">\(\eta_j\)</span>.</p>
-<p>The default <code>XGBFeatureSelector</code> fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as <code>fitted_estimator_</code>. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. See the <a href="index.html">runnable first seed</a> and <a href="downloads/gain_synthetic.json">selection records for all 60 datasets</a>.</p>
+<p>The default <code>XGBFeatureSelector</code> fitted a 150-tree XGBoost regressor to 1,000 rows. Its scoring model is available as <code>fitted_estimator_</code>. We extracted both gain rankings from that exact model and used 400 additional rows for CPI. <a href="#example">Run the first seed</a> or inspect the <a href="downloads/gain_synthetic.json">selection records for all 60 datasets</a>.</p>
 <table>
 <thead>
 <tr>
@@ -914,8 +752,9 @@
 </tbody>
 </table>
 <p><a href="https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.get_score">XGBoost defines both gain scores</a>. It does not prescribe a selection threshold. We use the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html">scikit-learn mean cutoff</a>. Features absent from every split receive a score of zero.</p>
-<h3 id="selection-at-correlation-095">Selection at correlation 0.95<a class="headerlink" href="#selection-at-correlation-095" title="Permanent link">&para;</a></h3>
-<p>Each cell counts selected columns across 12 runs. There are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.</p>
+<h3 id="selection-at-correlation-095">Which signals and proxies survive?<a class="headerlink" href="#selection-at-correlation-095" title="Permanent link">&para;</a></h3>
+<p>Switch between <strong>Gain @ k</strong> and <strong>CPI</strong> to compare methods that kept the same number of columns in each run. Focus a pair to see how often each column survived. The chart shows only the ten signal–proxy pairs.</p>
+<p>The table fixes the correlation at <strong>0.95</strong> and includes the independent noise columns. Across 12 runs there are 120 opportunities to select a signal, 120 to select a proxy and 720 to select independent noise. Empirical FDR averages the false discovery proportion of each run, including empty selections.</p>
 <!-- gain-synthetic -->
 
 <table>
@@ -1110,11 +949,36 @@
 <p>Diabetes uses shuffled K-fold splits. Wisconsin and Sonar use stratified shuffled folds. The split seed is 42. Ozone uses expanding training windows followed by the next 33 complete days. Classification metrics use the malignant and metal-cylinder labels as positive. See <a href="real_data.html#examples">dataset sources and preprocessing</a>.</p>
 <p>RFE and CPI reserve the last quarter of each Ozone training window or a seeded quarter of each other training fold for validation. RFE removes 20% of remaining features per round and selects by ROC AUC or negative RMSE. Null importance and Boruta-SHAP each run 30 rounds. CPI uses ten repetitions. Outer test rows never enter model fitting or feature selection for their fold. The five scores are descriptive and their training sets overlap. The true conditional signal labels are unknown on these datasets.</p>
 <p><a href="downloads/gain_real.json">Download the fold records</a> to inspect individual held-out scores and column names. No conclusion about population FDR follows from these predictive metrics.</p>
+<h2 id="example">Run one paired example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
+<p>Install <code>skselect[xgboost]</code> and run the first seed at correlation 0.95. Both rules below use the same fitted XGBoost model. The three counts are signals, proxies and independent noise, in that order.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectFromModel</span>
+</span><span id="__span-0-2"><span class="kn">from</span><span class="w"> </span><span class="nn">skselect</span><span class="w"> </span><span class="kn">import</span> <span class="n">XGBFeatureSelector</span><span class="p">,</span> <span class="n">make_collinear_synthetic</span>
+</span><span id="__span-0-3">
+</span><span id="__span-0-4"><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">truth</span> <span class="o">=</span> <span class="n">make_collinear_synthetic</span><span class="p">(</span>
+</span><span id="__span-0-5">    <span class="n">n_samples</span><span class="o">=</span><span class="mi">1400</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">95000</span>
+</span><span id="__span-0-6"><span class="p">)</span>
+</span><span id="__span-0-7"><span class="n">cpi</span> <span class="o">=</span> <span class="n">XGBFeatureSelector</span><span class="p">(</span>
+</span><span id="__span-0-8">    <span class="n">method</span><span class="o">=</span><span class="s2">"cpi"</span><span class="p">,</span> <span class="n">fdr</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">95000</span>
+</span><span id="__span-0-9"><span class="p">)</span>
+</span><span id="__span-0-10"><span class="n">cpi</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">X_val</span><span class="o">=</span><span class="n">X</span><span class="p">[</span><span class="mi">1000</span><span class="p">:],</span> <span class="n">y_val</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="mi">1000</span><span class="p">:])</span>
+</span><span id="__span-0-11">
+</span><span id="__span-0-12"><span class="n">gain</span> <span class="o">=</span> <span class="n">SelectFromModel</span><span class="p">(</span>
+</span><span id="__span-0-13">    <span class="n">cpi</span><span class="o">.</span><span class="n">fitted_estimator_</span><span class="p">,</span> <span class="n">prefit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="s2">"mean"</span>
+</span><span id="__span-0-14"><span class="p">)</span>
+</span><span id="__span-0-15"><span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"signal_indices"</span><span class="p">,</span> <span class="s2">"collinear_indices"</span><span class="p">,</span> <span class="s2">"noise_indices"</span><span class="p">]</span>
+</span><span id="__span-0-16"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Gain"</span><span class="p">,</span> <span class="n">gain</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CPI"</span><span class="p">,</span> <span class="n">cpi</span><span class="p">)]:</span>
+</span><span id="__span-0-17">    <span class="n">mask</span> <span class="o">=</span> <span class="n">rule</span><span class="o">.</span><span class="n">get_support</span><span class="p">()</span>
+</span><span id="__span-0-18">    <span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="n">mask</span><span class="p">[</span><span class="n">truth</span><span class="p">[</span><span class="n">group</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">]</span>
+</span><span id="__span-0-19">    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">counts</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1">Gain 10 10 2
+</span><span id="__span-1-2">CPI 10 2 1
+</span></code></pre></div>
 <h2 id="reproduce-both-comparisons">Reproduce both comparisons<a class="headerlink" href="#reproduce-both-comparisons" title="Permanent link">&para;</a></h2>
 <p>Install the extras and save <a href="downloads/compare_gain.py">compare_gain.py</a> and <a href="downloads/real_data.py">real_data.py</a> in the same directory. The first experiment generates its data locally. The second downloads two public files with pinned checksums.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"skselect[xgboost,dataframes]"</span>
-</span><span id="__span-0-2">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--output<span class="w"> </span>gain_synthetic.json
-</span><span id="__span-0-3">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--real<span class="w"> </span>--output<span class="w"> </span>gain_real.json
+<div class="highlight"><pre><span></span><code><span id="__span-2-1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"skselect[xgboost,dataframes]"</span>
+</span><span id="__span-2-2">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--output<span class="w"> </span>gain_synthetic.json
+</span><span id="__span-2-3">python<span class="w"> </span>compare_gain.py<span class="w"> </span>--real<span class="w"> </span>--output<span class="w"> </span>gain_real.json
 </span></code></pre></div>
 <p>To reproduce the published environment from a checkout, use <code>uv sync --locked --no-dev --extra xgboost --extra dataframes</code> and run the scripts in <code>examples/</code> with <code>uv run --no-sync python</code>.</p>
 
@@ -1132,6 +996,33 @@
 
 
                 
+  
+    
+<figure class="sk-lab" data-lab="paired">
+  <div class="sk-lab-head">
+    <h2>Signal or noisy copy?</h2>
+    <label>ρ
+      <select aria-label="Correlation between a signal and its proxy">
+        <option>0.00</option><option>0.50</option><option>0.85</option>
+        <option>0.90</option><option selected>0.95</option>
+      </select>
+    </label>
+  </div>
+  <div class="sk-controls" role="group" aria-label="Selection method">
+    
+    <button type="button" data-method="native_gain" aria-pressed="false">Avg. gain</button>
+    <button type="button" data-method="total_gain" aria-pressed="false">Total gain</button>
+    <button type="button" data-method="matched_gain" aria-pressed="false" title="Highest average gain, same number of columns as CPI">Gain @ k</button>
+    
+    <button type="button" data-method="cpi" aria-pressed="true">CPI</button>
+  </div>
+  <div class="sk-chart" role="group" aria-label="Selections per feature pair in 12 runs"></div>
+  <div class="sk-summary" aria-live="polite"></div>
+  <figcaption>12 runs · 10 pairs · <a href="#design">Study design</a></figcaption>
+  <noscript>See the results table for the comparison at ρ = 0.95.</noscript>
+</figure>
+<script src="assets/benchmark-data.js"></script>
+<script src="javascripts/demo.js"></script>
   
 
               </article>
@@ -1151,44 +1042,6 @@
       
         <footer class="md-footer">
   
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="./quickstart.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Quickstart
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="./real_data.html" class="md-footer__link md-footer__link--next" aria-label="Next: Real data">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Real data
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
     
   
   <div class="md-footer-meta md-typeset">
