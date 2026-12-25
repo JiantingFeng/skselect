@@ -6,6 +6,7 @@ site_description: Statistical feature selection for scikit-learn pipelines, XGBo
 use_directory_urls: false
 strict: true
 not_in_nav: |
+  gain_comparison.md
   quickstart_zh.md
 
 theme:
@@ -42,7 +43,6 @@ theme:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
-  - Gain comparison: gain_comparison.md
   - Real data: real_data.md
   - Methods: methods.md
   - API reference: api_reference.md

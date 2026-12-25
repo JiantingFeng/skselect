@@ -2,7 +2,9 @@
 
 [中文入门](quickstart_zh.md)
 
-Each example runs independently. The first three need only the core installation. The remaining recipes identify the extras they use.
+If you already have a train/test split, [fit a selector once](#select). If you're choosing how many features to keep, [tune the limit inside cross-validation](#pipeline). To see what a model loses when you shuffle a feature, [measure the change on validation data](#validation).
+
+Each example runs independently. The first three need only the core installation.
 
 <a id="install"></a>
 
@@ -32,31 +34,40 @@ The [GitHub release](https://github.com/JiantingFeng/skselect/releases/latest) i
 
 ## 1. Reuse a selection on new rows
 
-Set `return_selector=True` to keep the fitted selector. Use `transform` on held-out rows. This example explicitly requests regression because the diabetes dataset has integer-valued responses that could be interpreted as class labels.
+Which of ten baseline measurements should a regression model use? Fit `select_features` on the training rows and keep the fitted selector with `return_selector=True`. The diabetes dataset has a numeric outcome recorded as whole numbers. Use `task="regression"` so the selector treats it as a continuous target.
 
 ```python
 from sklearn.datasets import load_diabetes
 from sklearn.model_selection import train_test_split
 from skselect import select_features
 
-X, y = load_diabetes(return_X_y=True)
-train, test, y_train, y_test = train_test_split(X, y, random_state=7)
-train_kept, sel = select_features(
-    train, y_train, "gain", task="regression", backend="sklearn",
-    random_state=7, return_selector=True
+data = load_diabetes(scaled=False)
+train, test, y_train, _ = train_test_split(
+    data.data, data.target, random_state=7
 )
-test_kept = sel.transform(test)
-assert train_kept.shape[1] == test_kept.shape[1] == sel.n_features_selected_
-print(sel.selected_features_, sel.get_support(indices=True))
+train_small, selector = select_features(
+    train, y_train, method="gain", backend="sklearn",
+    task="regression", random_state=7, return_selector=True,
+)
+test_small = selector.transform(test)
+print(selector.get_feature_names_out(data.feature_names).tolist())
+print(train_small.shape, test_small.shape)
 ```
 
-When no estimator is supplied, `backend="auto"` tries XGBoost first, then LightGBM, then scikit-learn's histogram gradient boosting estimator. Fix the backend, seed and split when comparing runs. See [Beyond XGBoost gain](gain_comparison.md) for a worked comparison at the same column count.
+```text
+['bmi', 'bp', 's5']
+(331, 3) (111, 3)
+```
+
+The selector keeps the same three columns in training and test data. For a NumPy array, `get_feature_names_out` maps positions back to the names you provide. For a [named table](#frames), use `selector.selected_features_` directly.
+
+Setting `backend="sklearn"` makes this example independent of installed extras. Without an explicit estimator, `backend="auto"` tries XGBoost, LightGBM and then scikit-learn's histogram gradient booster, in that order.
 
 <a id="pipeline"></a>
 
-## 2. Select within each fold
+## 2. Tune the number of inputs inside cross-validation
 
-The selector and final model can use different estimators. Here a ridge classifier ranks columns, and a separate pipeline standardizes the retained columns before logistic regression. The selector clones the ranking estimator.
+Should a classifier use up to three or up to five measurements? A ridge classifier ranks the columns. The prediction step standardizes the retained columns and fits logistic regression. Use `select__` to tune the selector and `model__` to tune the predictor.
 
 ```python
 from sklearn.datasets import load_breast_cancer
@@ -66,53 +77,76 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from skselect import make_selection_pipeline
 
-X, y = load_breast_cancer(return_X_y=True)
+data = load_breast_cancer()
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 pipe = make_selection_pipeline(
     model, method="gain", selector_estimator=RidgeClassifier(), random_state=7
 )
-auc = cross_val_score(pipe, X, y, cv=3, scoring="roc_auc", error_score="raise")
-print(auc)
-grid = GridSearchCV(
-    pipe,
-    {"select__max_features": [5, 10], "model__logisticregression__class_weight": [None, "balanced"]},
-    cv=3, scoring="roc_auc", error_score="raise",
-).fit(X, y)
-print(grid.best_estimator_.named_steps["select"].selected_features_)
+params = {
+    "select__max_features": [3, 5],
+    "model__logisticregression__class_weight": [None, "balanced"],
+}
+search = GridSearchCV(
+    pipe, params, cv=3, scoring="roc_auc", error_score="raise"
+)
+scores = cross_val_score(
+    search, data.data, data.target, cv=5,
+    scoring="roc_auc", error_score="raise",
+)
+print("Mean outer ROC AUC", scores.mean().round(3))
+
+search.fit(data.data, data.target)
+selector = search.best_estimator_.named_steps["select"]
+print(", ".join(selector.get_feature_names_out(data.feature_names)))
 ```
 
-Use the `select__` and `model__` prefixes for tuning. Reserve a test set or outer cross-validation loop to evaluate the chosen configuration. The pipeline keeps at least one column by default, which can add a feature that failed the statistical cutoff.
+The three inner folds choose the feature limit and class weights. The five outer folds estimate how well that tuning procedure predicts new cases. The final `search.fit` repeats the search on all available rows to get a model for future use. Its selected columns can differ from those in any one outer fold.
+
+The pipeline keeps at least one column by default. Compare `selector.raw_support_` with `selector.get_support()` to see whether a count limit changed the selection.
 
 <a id="validation"></a>
 
-## 3. Measure a score drop on validation data
+## 3. Measure how much a feature affects prediction error
 
-`permutation` needs an explicit validation set. Higher scores must mean better predictions. Use a scorer name such as `"roc_auc"`, `"neg_log_loss"` or `"neg_root_mean_squared_error"`. To specify prediction type or loss direction, pass a scorer built with `make_scorer`.
+Which measurement would hurt predictions most if its values were shuffled? `permutation` measures the score drop on an explicit validation set. Here we use mean absolute error (MAE). Setting `greater_is_better=False` makes the score negative MAE, so a positive importance is an increase in error.
 
 ```python
 from sklearn.datasets import load_diabetes
 from sklearn.linear_model import Ridge
 from sklearn.metrics import make_scorer, mean_absolute_error
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from skselect import FeatureSelector
 
-X, y = load_diabetes(return_X_y=True)
-Xt, Xv, yt, yv = train_test_split(X, y, test_size=0.3, random_state=11)
-sel = FeatureSelector(
-    Ridge(), method="permutation", n_repeats=10,
+data = load_diabetes(scaled=False)
+train, valid, y_train, y_valid = train_test_split(
+    data.data, data.target, test_size=0.3, random_state=11
+)
+selector = FeatureSelector(
+    make_pipeline(StandardScaler(), Ridge()),
+    method="permutation", task="regression", n_repeats=10,
     scoring=make_scorer(mean_absolute_error, greater_is_better=False),
     random_state=11,
-).fit(Xt, yt, X_val=Xv, y_val=yv)
-print(sel.importances_, sel.importances_std_)
+).fit(train, y_train, X_val=valid, y_val=y_valid)
+
+j = selector.importances_.argmax()
+print(data.feature_names[j], f"{selector.importances_[j]:.2f}")
 ```
 
-The validation rows have influenced selection. Keep them separate from the final test set. Never pass the same validation rows to every outer fold. The [method guide](methods.md#permutation) explains how the score affects the uncertainty calculation.
+```text
+bmi 12.95
+```
+
+Shuffling `bmi` increased MAE by 12.95 outcome units on average over ten shuffles. Use `selector.importances_std_[j]` to see how much the result varied across shuffles. For other metrics, pass a scorer name such as `"roc_auc"` or `"neg_root_mean_squared_error"`.
+
+The validation rows influenced selection. Keep a separate test set for final evaluation, and give each outer fold its own validation split. See [permutation importance](methods.md#permutation) for details on scoring and uncertainty.
 
 <a id="correlated"></a>
 
 ## 4. Compare correlated features
 
-Requires `xgboost`. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare CPI and Knockoff+ using the same training rows.
+Requires `xgboost`. Six columns generate the response, six mimic those signals and the remaining eighteen are noise. Compare conditional permutation importance (CPI) and Knockoff+ using the same training rows. For a smaller example without XGBoost, try the [two temperature readings](index.md#correlated).
 
 ```python
 from skselect import XGBFeatureSelector, make_collinear_synthetic
@@ -132,9 +166,9 @@ CPI evaluates held-out losses. Knockoffs uses only the training rows and may ret
 
 <a id="frames"></a>
 
-## 5. Preserve named columns and categories
+## 5. Handle reordered columns in a new batch
 
-Requires `dataframes`. The selector stores training names and category mappings. Even if new columns arrive in another order, the output follows training order. A Polars `LazyFrame` is collected before fitting or transforming.
+Requires `dataframes`. A courier estimates delivery fees from past orders. Distance and service level determine the simulated fee. Weight is unrelated. The next batch puts weight first and has one missing distance.
 
 ```python
 import numpy as np
@@ -143,21 +177,27 @@ import polars as pl
 from skselect import FeatureSelector
 
 rng = np.random.default_rng(42)
-x = rng.normal(size=300)
-data = {"signal": x, "group": ["north", "south", "east"] * 100,
-        "other": np.where(x > 1, np.nan, rng.normal(size=300))}
-y = x + rng.normal(scale=0.2, size=300)
-for frame in (pd.DataFrame(data), pl.DataFrame(data)):
-    sel = FeatureSelector(
-        method="gain", backend="sklearn", preserve_dataframe=True,
-        min_features_to_select=1, random_state=42,
-    ).fit(frame, y)
-    out = sel.transform(frame[["other", "group", "signal"]])
-    assert list(out.columns) == sel.selected_features_
-    print(type(out).__name__, list(out.columns))
+km = rng.uniform(1, 50, 300)
+service = np.tile(["standard", "express"], 150)
+orders = {"km": km, "service": service, "kg": rng.uniform(0.1, 5, 300)}
+fee = 5 + 0.2 * km + 6 * (service == "express") + rng.normal(0, 0.5, 300)
+incoming = {
+    "kg": [1.2, 3.5], "service": ["express", "standard"], "km": [4.2, np.nan]
+}
+
+for Frame in (pd.DataFrame, pl.DataFrame):
+    selector = FeatureSelector(
+        method="gain", backend="sklearn",
+        preserve_dataframe=True, random_state=42,
+    ).fit(Frame(orders), fee)
+    kept = selector.transform(Frame(incoming))
+    assert list(kept.columns) == selector.selected_features_
+    print(kept)
 ```
 
-Preserving the original frame also preserves its category values and missing entries. Encoded numeric output represents unknown categories as `NaN`. If the final model needs imputation or encoding, add it to the prediction pipeline. For mixed NumPy arrays pass explicit types such as `feature_types=["q", "c", "q"]`.
+Both tables retain `km` and `service` in training order. With `preserve_dataframe=True`, the original service labels and the missing distance pass through unchanged. Add imputation or encoding to the prediction pipeline if the final model needs it.
+
+With numeric output, unknown categories become `NaN`. For mixed NumPy arrays, pass types such as `feature_types=["q", "c", "q"]`. The selector collects a Polars `LazyFrame` before fitting or transforming.
 
 <a id="stages"></a>
 
@@ -195,7 +235,8 @@ X, y = load_diabetes(return_X_y=True)
 sel = FeatureSelector(Ridge(), method="gain", max_features=3).fit(X, y)
 print(sel.report(top_n=5))
 print(sel.summary())
-print("Columns changed by count constraints", (sel.raw_support_ != sel.get_support()).nonzero()[0])
+changed = sel.raw_support_ != sel.get_support()
+print("Columns changed by count limits", changed.nonzero()[0])
 ax = sel.plot_importance(top_n=8)
 ax.figure.savefig("importance.png", dpi=150, bbox_inches="tight")
 ```

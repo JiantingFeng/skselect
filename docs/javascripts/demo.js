@@ -1,8 +1,7 @@
 // The ten signal columns are paired in order with proxies x10 through x19.
 const demo = document.querySelector("[data-lab]");
-if (demo.dataset.lab === "sweep") {
-  document.getElementById("sweep").nextElementSibling.after(demo);
-}
+const section = demo.dataset.lab === "sweep" ? "sweep" : "selection-at-correlation-095";
+document.getElementById(section).nextElementSibling.after(demo);
 const corr = demo.querySelector("select");
 const methods = demo.querySelectorAll("[data-method]");
 const chart = demo.querySelector(".sk-chart");

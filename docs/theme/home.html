@@ -4,13 +4,26 @@
   <div class="sk-intro">
     <div class="sk-kicker">Feature selection for Python</div>
     <h1 id="sk-name">sk<span>select</span></h1>
-    <p>Select features for scikit-learn, XGBoost and LightGBM. In 12 simulations with highly correlated inputs, XGBoost’s average gain kept <strong>104 noisy copies</strong>. Conditional permutation importance kept <strong>3</strong> and recovered all 120 signals.</p>
+    <p>Choose from seven feature selection methods for classification and regression. Add a selector to a <strong>scikit-learn pipeline</strong> so each training fold picks its own columns. XGBoost and LightGBM are optional.</p>
     <div class="sk-actions">
-      <a class="sk-primary" href="quickstart.html">Get started <span aria-hidden="true">→</span></a>
-      <a href="gain_comparison.html">Compare with gain</a>
+      <a class="sk-primary" href="quickstart.html">Quickstart <span aria-hidden="true">→</span></a>
+      <a href="methods.html">Choose a method</a>
     </div>
   </div>
-  {% include "chart.html" %}
+  <figure class="sk-wine" aria-labelledby="sk-wine-title">
+    <h2 id="sk-wine-title">Classifying wine by grape variety</h2>
+    <p>Mean accuracy over five folds for each measurement limit</p>
+    <dl>
+      {% for label, score in [
+        ("All 13", "97.2%"), ("Up to 3", "95.5%"),
+        ("Up to 2", "84.8%"), ("Up to 1", "69.7%")
+      ] %}
+      <dt>{{ label }}</dt>
+      <dd><span aria-hidden="true" style="--score: {{ score }}"></span>{{ score }}</dd>
+      {% endfor %}
+    </dl>
+    <figcaption><a href="#accuracy">See the Python example <span aria-hidden="true">↓</span></a></figcaption>
+  </figure>
 </section>
 <div class="sk-home-body">
   {{ page.content }}

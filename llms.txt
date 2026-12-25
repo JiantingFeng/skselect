@@ -8,10 +8,9 @@ The first positional argument to `FeatureSelector` is an estimator. Pass `method
 
 ## Start here
 
-- [Overview](docs/index.md) — A small example using a bundled dataset.
+- [Overview](docs/index.md) — Limit wine measurements, compare five-fold accuracy and test whether a second temperature reading adds information.
 - [Agent guide](docs/agents.md) — Setup, return values, method routing and checks.
 - [Runnable recipes](docs/quickstart.md) — CV, validation, data frames, two stages, reporting.
-- [Beyond XGBoost gain](docs/gain_comparison.md) — Paired comparisons at equal column counts and outer-fold scores.
 - [Real data](docs/real_data.md) — Four worked datasets and primary-source examples.
 - [Public API](docs/api_reference.md) — Parameters, fitted attributes and methods.
 
@@ -19,6 +18,7 @@ The first positional argument to `FeatureSelector` is an estimator. Pass `method
 
 - [Methods](docs/methods.md) — Formulas, statistical assumptions and limitations.
 - [Benchmark design](docs/benchmarks.md) — Power, mean FDP, uncertainty and runtime.
+- [Beyond XGBoost gain](docs/gain_comparison.md) — Paired comparisons at equal column counts and outer-fold scores.
 - [References](docs/references.md) — Source papers and implementation differences.
 - [BibTeX](docs/references.bib) — Machine-readable bibliography.
 - [Run-level selection masks](benchmarks/results/replicates.jsonl) — Selected zero-based indices per trial.
